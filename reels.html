@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>ИИ-монтаж Reels — Сервисы — CREATORS.KZ</title>
+<title>ИИ-монтаж Reels | Сервисы | CREATORS.KZ</title>
 <meta name="description" content="ИИ-монтаж Reels от Creators.kz: загрузите видео и фото, выберите стиль и получите готовый вертикальный ролик 9:16 с субтитрами и музыкой.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -177,6 +177,73 @@ a.nav-link.is-active,button.nav-link.is-active{color:var(--accent);font-weight:7
 .rsub-c{padding:1.25rem;border-radius:1.25rem;background:#F8F7F5;border:1px solid rgba(var(--accent-rgb),.1)}.rsub-c.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.rsub-c h4{margin:0 0 .8rem;font-size:1.1rem;font-weight:900}
 .rsub-b{display:flex;width:100%;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.5rem;padding:.7rem .9rem;border-radius:.9rem;border:1px solid rgba(var(--accent-rgb),.2);background:#fff;font:600 .78rem 'Montserrat',sans-serif;cursor:pointer;text-align:left;transition:border-color .2s}.rsub-b:hover{border-color:var(--accent)}.rsub-b strong{display:block;font-size:.95rem;color:var(--accent)}.rsub-b small{display:block;font-size:.65rem;color:#6b7280;font-weight:600}.rsub-b em{font-style:normal;font-size:.65rem;font-weight:800;color:var(--accent)}
 
+
+/* ===== КАЛЬКУЛЯТОР ПОДПИСКИ ===== */
+.rsc{display:grid;gap:1.25rem;margin-top:1.5rem}@media(min-width:900px){.rsc{grid-template-columns:1.25fr 1fr;gap:1.75rem}}
+.rsc-l{display:flex;flex-direction:column;gap:1.5rem}
+.rsc-lbl{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:.6rem;display:block}
+.rsc-mode{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.rsc-m{padding:.85rem 1rem;border-radius:1rem;border:1px solid rgba(var(--accent-rgb),.2);background:#fff;text-align:left;cursor:pointer;font:600 .85rem 'Montserrat',sans-serif;color:#1A1A1A;transition:all .2s}
+.rsc-m small{display:block;font-size:.68rem;font-weight:600;color:#6b7280;margin-top:.15rem}
+.rsc-m:hover{border-color:var(--accent)}.rsc-m.on{border-color:var(--accent);background:var(--accent-light,#F3E4EA);box-shadow:0 0 0 1px var(--accent)}
+.rsc-cnt{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
+.rsc-num{display:flex;align-items:baseline;gap:.5rem}.rsc-num b{font-size:2.75rem;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--accent);min-width:2.2ch}.rsc-num span{font-size:.85rem;font-weight:600;color:#6b7280}
+.rsc-step{display:flex;gap:.5rem}.rsc-step button{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid rgba(var(--accent-rgb),.25);background:#fff;color:var(--accent);font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .2s}.rsc-step button:hover{background:var(--accent);color:#fff}
+.rsc-rng{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(to right,var(--accent) var(--p,30%),#E8E4E1 var(--p,30%));outline:0;margin:0}
+.rsc-rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 4px 12px -2px rgba(var(--accent-rgb),.5);cursor:pointer}
+.rsc-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent);cursor:pointer}
+.rsc-scale{display:flex;justify-content:space-between;font-size:.68rem;color:#9ca3af;font-weight:600;margin-top:.5rem}
+.rsc-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.rsc-chip{padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.2);background:#fff;font:700 .75rem 'Montserrat',sans-serif;cursor:pointer;color:#1A1A1A;transition:all .2s}.rsc-chip:hover{border-color:var(--accent);color:var(--accent)}.rsc-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rsc-tiers{display:flex;gap:.4rem;flex-wrap:wrap}.rsc-tier{font-size:.68rem;font-weight:700;padding:.3rem .65rem;border-radius:.6rem;background:#F8F7F5;color:#6b7280;border:1px solid transparent}.rsc-tier.on{background:#fff;border-color:var(--accent);color:var(--accent)}
+.rsc-r{background:#F8F7F5;border:1px solid rgba(var(--accent-rgb),.12);border-radius:1.25rem;padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;align-self:start}
+.rsc-r h4{margin:0;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.rsc-pr{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}.rsc-pr b{font-size:2.4rem;font-weight:900;letter-spacing:-.03em;line-height:1}.rsc-pr span{font-size:.85rem;font-weight:600;color:#6b7280}
+.rsc-row{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;padding:.55rem 0;border-top:1px solid rgba(var(--accent-rgb),.1)}.rsc-row span{color:#6b7280}.rsc-row b{font-weight:800;text-align:right}.rsc-row b.sv{color:#15803d}
+.rsc-r .btn-accent{width:100%;justify-content:center}
+
+
+/* ===== HERO (по референсу) ===== */
+.bc{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-size:1rem;font-weight:600;color:#6b7280;margin-bottom:2.25rem}.bc a:hover{color:var(--accent)}.bc i{font-style:normal;color:#9ca3af}.bc b{color:var(--accent);font-weight:800}
+.nh h1{margin:0 0 1.5rem;font-size:clamp(2.2rem,5cqi,3.7rem);font-weight:900;letter-spacing:-.045em;line-height:1.02}.nh h1 em{display:block;font-style:normal;color:var(--accent)}
+.nh-lead{max-width:30rem;font-size:1.1rem;margin:0 0 1.4rem}
+.nh-free{max-width:30rem;line-height:1.5}
+.nh-act{margin-top:2rem}
+.hero-card{padding:1.1rem;border-radius:2rem;background:#fff;border:1px solid rgba(var(--accent-rgb),.12);box-shadow:0 30px 60px -30px rgba(var(--accent-rgb),.35),0 0 0 8px rgba(var(--accent-rgb),.04)}
+.hc-cap{margin:.1rem .4rem .8rem;font-size:.78rem;color:#6b7280}
+.hc-win{border-radius:1.2rem;border:1px solid #ECE8E5;overflow:hidden;background:#fff}
+.hc-bar{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid #F0ECE9}.hc-bar>i{width:.7rem;height:.7rem;border-radius:50%;background:#FF5F57}.hc-bar>i:nth-child(2){background:#FEBC2E}.hc-bar>i:nth-child(3){background:#28C840}
+.hc-bar span{margin-left:.6rem;flex:1;max-width:15rem;padding:.3rem .8rem;border-radius:999px;background:#F3F1EF;font-size:.72rem;color:#6b7280}
+.hc-body{padding:.9rem .5rem .4rem;background:linear-gradient(180deg,#FDF2F6,#fff 70%)}
+.hc-body .rl-demo{background:none;border:0;box-shadow:none;padding:.4rem .5rem}
+.hc-foot{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-top:1px solid #F0ECE9;font-size:.75rem;font-weight:700}.hc-foot .ok{color:#15803d}.hc-foot .ok::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#16a34a;margin-right:.45rem}.hc-foot span:last-child{color:#6b7280;font-weight:600}
+
+/* ===== ОКНО МОНТАЖЁРА ===== */
+.ed{position:fixed;inset:0;z-index:150;display:none}.ed.open{display:flex;align-items:center;justify-content:center}
+.ed-bg{position:absolute;inset:0;background:rgba(20,10,16,.72);backdrop-filter:blur(6px)}
+.ed-box{position:relative;margin:0;flex:none;width:min(1200px,calc(100vw - 2rem));height:calc(100dvh - 2rem);max-height:900px;background:#fff;border-radius:1.5rem;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.6)}
+.ed-top{display:flex;align-items:center;gap:1rem;padding:.8rem 1.25rem;border-bottom:1px solid #EEE9E6}.ed-top b{font-size:1rem;font-weight:900;display:flex;gap:.5rem;align-items:center}.ed-top b i{color:var(--accent)}.ed-info{flex:1;font-size:.75rem;color:#6b7280}
+.ed-rev{font-size:.72rem;font-weight:800;color:var(--accent)}.ed-x{width:2.1rem;height:2.1rem;border-radius:50%;border:0;background:#F3F1EF;font-size:1.2rem;cursor:pointer}
+.ed-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 22rem}
+.ed-stage{background:#15151C;display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1rem;min-height:0}
+.ed-ph{position:relative;flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;border-radius:1.1rem;overflow:hidden;background:#000}
+.ed-ph video,.ed-ph canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ed-ph canvas{display:none}.ed-ph.busy canvas{display:block}.ed-ph.busy video,.ed-ph.busy .rs-wm{visibility:hidden}
+.ed-ph .rs-wm{display:flex}
+.ed-busy{display:none;position:absolute;left:0;right:0;bottom:0;padding:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.72rem;font-weight:700;text-align:center}.ed-ph.busy .ed-busy{display:block}
+.ed-bb{height:4px;border-radius:9px;background:rgba(255,255,255,.25);margin-top:.4rem;overflow:hidden}.ed-bb i{display:block;height:100%;width:0;background:var(--neon)}
+.ed-ctl{display:flex;align-items:center;gap:.7rem;width:100%;max-width:26rem;color:#fff;font-size:.72rem;font-weight:700}.ed-ctl button{width:2.2rem;height:2.2rem;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;flex:none}.ed-ctl input{flex:1;accent-color:var(--neon)}
+.ed-side{overflow:auto;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.9rem;border-left:1px solid #EEE9E6}
+.ed-l{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#6b7280}.ed-l input[type=text],.ed-l select,.ed-l textarea,.ed-s{width:100%;margin-top:.35rem;border:1px solid rgba(var(--accent-rgb),.2);border-radius:.8rem;padding:.55rem .75rem;font:500 .85rem 'Montserrat',sans-serif;text-transform:none;letter-spacing:0;color:#1A1A1A;background:#fff}
+.ed-sts{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.35rem}.ed-st{padding:.5rem;border-radius:.7rem;border:1px solid rgba(var(--accent-rgb),.2);background:#fff;font:700 .74rem 'Montserrat',sans-serif;cursor:pointer;display:flex;gap:.4rem;align-items:center}.ed-st.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ed-ck{display:flex;gap:.5rem;align-items:center;font-size:.8rem;font-weight:600;text-transform:none;letter-spacing:0;color:#1A1A1A;margin-top:.4rem}.ed-ck input{accent-color:var(--accent)}
+.ed-cl{display:flex;align-items:center;gap:.4rem;font-size:.75rem;padding:.35rem .5rem;border-radius:.6rem;background:#F8F7F5;margin-top:.35rem;text-transform:none;letter-spacing:0;color:#1A1A1A}.ed-cl span{font-weight:900;color:var(--accent)}.ed-cl b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.ed-cl button{border:0;background:#fff;border-radius:.4rem;width:1.5rem;height:1.5rem;cursor:pointer}
+.ed-tl{position:relative;padding:.7rem 1.25rem .5rem;border-top:1px solid #EEE9E6;background:#FBFAF9;cursor:pointer}
+.ed-row{display:flex;gap:2px;height:3.1rem;border-radius:.6rem;overflow:hidden}.ed-seg{background-size:cover;background-position:center;background-color:#6b5560;position:relative;min-width:2rem}.ed-seg span{position:absolute;left:.3rem;bottom:.2rem;font-size:.62rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.ed-trk{margin-top:.3rem;height:1.35rem;border-radius:.4rem;background:rgba(var(--accent-rgb),.12);font-size:.62rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:.4rem;padding:0 .5rem;overflow:hidden;white-space:nowrap}.ed-trk.aud{background:repeating-linear-gradient(90deg,#E8D4DD 0 3px,#F3E4EA 3px 6px)}.ed-trk.off{opacity:.35}
+.ed-head{position:absolute;top:.4rem;bottom:.3rem;width:2px;background:var(--neon);pointer-events:none;left:1.25rem}
+.ed-foot{display:flex;justify-content:space-between;gap:.6rem;padding:.8rem 1.25rem;border-top:1px solid #EEE9E6}
+@media(max-width:820px){.ed-box{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}.ed-main{grid-template-columns:1fr;overflow:auto;display:block}.ed-stage{height:70vh}.ed-side{border-left:0}}
+
 /* ===== NEW SECTION: КЕЙСЫ И ОТЗЫВЫ (по макету из изображения 1) ===== */
 .cr{margin-top:2rem;padding:1.75rem}@media(min-width:768px){.cr{padding:2.75rem}}
 .cr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.25rem;flex-wrap:wrap}
@@ -275,6 +342,10 @@ a.nav-link.is-active,button.nav-link.is-active{color:var(--accent);font-weight:7
 .rf-attach input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .rf-vid-in{flex:1;min-width:180px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:.68rem .95rem;font:500 .85rem 'Montserrat',sans-serif;color:#1A1A1A}
 .rf-vid-in:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.08)}
+
+.rf-cat-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.rf-cat-chip{padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.25);background:#fff;font:700 .72rem 'Montserrat',sans-serif;color:var(--accent);cursor:pointer;transition:all .2s}.rf-cat-chip:hover,.rf-cat-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rf-vid-in.full{width:100%;flex:none}
 .rf-file-tag{display:none;align-items:center;gap:.45rem;margin-top:.65rem;font-size:.75rem;font-weight:600;color:var(--accent);background:#fff;border:1px solid rgba(var(--accent-rgb),.2);border-radius:10px;padding:.35rem .7rem;width:fit-content}
 .rf-file-tag.show{display:inline-flex}
 .rf-file-tag button{border:0;background:none;color:#9ca3af;cursor:pointer;font-size:.9rem;padding:0;line-height:1}.rf-file-tag button:hover{color:#EF233C}
@@ -447,6 +518,24 @@ dialog.lm::backdrop{background:rgba(26,26,26,.55);backdrop-filter:blur(4px)}
 .mob-bar-p b{display:block;font-size:1.15rem;font-weight:900;color:#1A1A1A;line-height:1.1}.mob-bar-p span{font-size:.68rem;color:#6b7280;font-weight:600}
 .mob-bar .btn-accent{padding:.7rem 1.2rem;font-size:.8rem;border-radius:12px}
 
+/* ===== AI PROMPT (STEP 2 & EDITOR) ===== */
+.rs-ai-box{position:relative;border:1.5px solid rgba(var(--accent-rgb),.24);border-radius:16px;background:#FBF9FA;transition:border-color .2s,box-shadow .2s,background .2s}
+.rs-ai-box:focus-within{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.09)}
+.rs-ai-box textarea{width:100%;border:0;background:transparent;padding:.85rem 1rem .4rem;font:500 .875rem/1.5 'Montserrat',sans-serif;color:#1A1A1A;resize:vertical;min-height:5.4rem;display:block}
+.rs-ai-box textarea:focus{outline:0}
+.rs-ai-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.3rem .95rem .65rem;font-size:.7rem;color:#9ca3af}
+.rs-ai-hint{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;color:var(--accent)}
+.rs-ai-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
+.rs-ai-chip{border:1px solid rgba(var(--accent-rgb),.2);background:#fff;color:#374151;font:600 .72rem 'Montserrat',sans-serif;padding:.38rem .78rem;border-radius:999px;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:.35rem}
+.rs-ai-chip:hover{border-color:var(--accent);color:var(--accent);background:#FDF2F6}
+.rs-ai-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rs-ai-parsed{display:none;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.75rem;padding:.6rem .85rem;border-radius:12px;background:#ECFDF5;border:1px solid rgba(16,185,129,.22);font-size:.72rem;color:#065F46;font-weight:700}
+.rs-ai-parsed.show{display:flex}
+.rs-ai-tag{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:999px;background:#fff;color:#065F46;font-weight:700;font-size:.7rem;border:1px solid rgba(16,185,129,.25)}
+.ed-ai-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.ed-ai-chips button{border:1px solid rgba(var(--accent-rgb),.2);background:#FBF9FA;color:#374151;font:600 .66rem 'Montserrat',sans-serif;padding:.24rem .55rem;border-radius:999px;cursor:pointer;transition:all .15s;text-transform:none;letter-spacing:0}
+.ed-ai-chips button:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+
 </style>
 </head>
 <body class="antialiased">
@@ -612,19 +701,9 @@ dialog.lm::backdrop{background:rgba(26,26,26,.55);backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<!-- ================= ЗАГОЛОВОК СТРАНИЦЫ ================= -->
-<section class="pg" id="top">
-  <div class="wrap">
-    <div class="pg-top">
-      <h1>Сервисы<span> / ИИ-монтаж Reels</span></h1>
-      <p id="pg-role-sub">Для бизнеса и блогеров</p>
-    </div>
-  </div>
-</section>
-
 <!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
 <main class="wrap">
-  <div class="layout" id="view"></div>
+  <div class="layout" id="view" style="padding-top:1.5rem"></div>
 </main>
 
 <!-- ================= МОБИЛЬНАЯ ПАНЕЛЬ СТУДИИ ================= -->
@@ -659,7 +738,7 @@ dialog.lm::backdrop{background:rgba(26,26,26,.55);backdrop-filter:blur(4px)}
         </ul>
       </div>
     </div>
-    <div class="copy">© 2026 Creators.kz — Все права защищены</div>
+    <div class="copy">© 2026 Creators.kz. Все права защищены</div>
   </div>
 </footer>
 
@@ -765,16 +844,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
 
 /* ===== ЗАЯВКА НА ПОДПИСКУ ===== */
 var RS_PRICE={auto:{1:1990,5:8950,10:16900,15:23850},pro:{1:4990,5:22500,10:45000,15:60000}};
-function rlName(m,n){return (m==='auto'?'Автомонтаж':'С монтажёром')+' · '+n+' роликов — '+RS_PRICE[m][n].toLocaleString('ru-RU')+' ₸/мес'}
-function rlPk(){var o=[];[5,10,15].forEach(function(n){['auto','pro'].forEach(function(m){o.push(rlName(m,n))})});return o}
+/* Цена за ролик зависит от объёма. В точках 5/10/15 совпадает с прежними пакетами */
+var RSUB_RATE={auto:[[15,1590],[10,1690],[5,1790],[1,1990]],pro:[[15,4000],[10,4500],[5,4500],[1,4990]]};
+var RSUB={mode:'auto',n:10,min:5,max:30};
+function rsubRate(m,n){var r=RSUB_RATE[m];for(var i=0;i<r.length;i++)if(n>=r[i][0])return r[i][1];return r[r.length-1][1]}
+function rsubCalc(m,n){var rate=rsubRate(m,n),total=rate*n,base=RS_PRICE[m][1]*n;return{rate:rate,total:total,save:base-total}}
+function rsubName(m,n){return (m==='auto'?'Автомонтаж':'С монтажёром')+' · '+n+' роликов, '+rsubCalc(m,n).total.toLocaleString('ru-RU')+' ₸/мес'}
 
-function openSubModal(pk){
-  openModal('<div class="lead-f"><div class="kicker"><i></i><b>Подписка</b></div><h3>Оформите подписку на Reels</h3><p class="lead">Подберём пакет под ваш объём и свяжемся в рабочее время.</p>'+
+function openSubModal(){
+  var m=RSUB.mode,n=RSUB.n,c=rsubCalc(m,n),f=function(x){return x.toLocaleString('ru-RU')+' ₸'};
+  openModal('<div class="lead-f"><div class="kicker"><i></i><b>Подписка</b></div><h3>Оформите подписку на Reels</h3>'+
+    '<div class="rsc-sum" style="background:#F8F7F5;border-radius:1rem;padding:.9rem 1.1rem;margin-bottom:1.1rem;font-size:.85rem"><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Формат</span><b>'+(m==='auto'?'Автомонтаж':'С монтажёром')+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Роликов в месяц</span><b>'+n+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Итого в месяц</span><b style="color:var(--accent)">'+f(c.total)+'</b></div></div>'+
     '<form onsubmit="sendLead(event)">'+
+    '<input type="hidden" name="pk" value="'+esc(rsubName(m,n))+'">'+
     '<div class="g2"><label class="fl"><span>Имя *</span><input name="nm" required></label><label class="fl"><span>Телефон / WhatsApp *</span><input name="ph" type="tel" required placeholder="+7"></label></div>'+
     '<label class="fl"><span>Сайт или соцсеть</span><input name="lk" placeholder="https://"></label>'+
-    '<label class="fl"><span>Тариф или пакет</span><select name="pk" id="pk">'+rlPk().map(function(t){return '<option'+(t===pk?' selected':'')+'>'+t+'</option>'}).join('')+'<option>Пока не знаю</option></select></label>'+
-    '<label class="fl"><span>Комментарий</span><textarea name="cm" rows="3" placeholder="Сколько роликов в месяц нужно и о чём"></textarea></label>'+
+    '<label class="fl"><span>Комментарий</span><textarea name="cm" rows="3" placeholder="О чём будут ролики, есть ли пожелания"></textarea></label>'+
     '<button class="btn-accent" type="submit">Оформить подписку</button>'+
     '<p class="disc">Нажимая кнопку, вы соглашаетесь с <a href="/legal#privacy-policy" style="text-decoration:underline">политикой конфиденциальности</a>.</p>'+
     '</form></div>','560px');
@@ -818,11 +903,11 @@ function setHeroMode(m){
   if(lbl)lbl.textContent=m==='before'?'ИСХОДНИК':'REELS';
 }
 function reelsHero(){
-  return '<section class="nh"><div class="nh-grid"><div>'+
-    '<h2>Из ваших видео — <em>готовый Reels</em></h2>'+
-    '<p class="nh-lead">Загрузите видео и фото. ИИ вырежет паузы, добавит субтитры и музыку и соберёт вертикальный ролик 9:16.</p>'+
-    '<p class="nh-free"><b>От 1 990 ₸ за ролик.</b> Первая сборка и проверка файлов — бесплатно.</p>'+
-    '<div class="nh-act"><button type="button" class="btn-accent" onclick="go(\'studio\')">Собрать Reels <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" class="btn-line" onclick="go(\'cases\')">Смотреть кейсы</button></div></div>'+
+  return '<section class="nh" id="top"><nav class="bc" aria-label="Навигация"><a href="/">Главная</a><i>›</i><a href="/services">Сервисы</a><i>›</i><b>ИИ-монтаж Reels</b></nav><div class="nh-grid"><div>'+
+    '<h1>Автоматический монтаж <em>ваших Reels</em></h1>'+
+    '<p class="nh-lead">Загрузите видео и фото, а ИИ вырежет паузы, добавит текст и музыку и соберёт вертикальный ролик 9:16.</p>'+
+    '<p class="nh-free"><b>Первая сборка бесплатно.</b> Платите только за готовый ролик, от 1 990 ₸.</p>'+
+    '<div class="nh-act"><button type="button" class="btn-accent" onclick="go(\'studio\')">Собрать Reels <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" class="btn-line" onclick="go(\'subs\')">Посмотреть тарифы</button></div></div>'+
     '<div class="hero-demo-wrap">'+
       '<div class="ba-tog" role="group" aria-label="Сравнение до и после">'+
         '<button type="button" data-ba="before" onclick="setHeroMode(\'before\')"><i class="fa-regular fa-file-video"></i>До · Исходник</button>'+
@@ -836,16 +921,17 @@ function reelsHero(){
       '<div class="rl-bar"><i></i></div></div>'+
       '<span class="rl-fc a"><i class="fa-solid fa-scissors" aria-hidden="true"></i>Пауз вырезано: 3</span>'+
       '<span class="rl-fc b"><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i>Субтитры RU / KZ</span></div>'+
-    '</div></div>'+
+    '</div>'+
+    '</div>'+
     '<div class="nh-steps">'+
     '<div class="st"><span class="st-n">1</span><span><b>Загрузите видео</b><span>Видео и фото с телефона, до 10 файлов</span></span></div><i class="fa-solid fa-arrow-right st-a" aria-hidden="true"></i>'+
     '<div class="st"><span class="st-n">2</span><span><b>Выберите стиль</b><span>Динамичный, минимализм, экспертный или промо</span></span></div><i class="fa-solid fa-arrow-right st-a" aria-hidden="true"></i>'+
-    '<div class="st"><span class="st-n">3</span><span><b>Получите Reels</b><span>Готовый MP4 в Full HD со звуком и субтитрами</span></span></div></div></section>';
+    '<div class="st"><span class="st-n">3</span><span><b>Получите Reels</b><span>Готовое видео со звуком и текстом на экране</span></span></div></div></section>';
 }
 
 /* ===== 2. СТУДИЯ ЗАКАЗА ===== */
 var RS_ST=[['dyn','Динамичный','Быстрые склейки, крупные субтитры','bolt'],['min','Минимализм','Плавные переходы, чистые титры','leaf'],['exp','Экспертный','Говорящая голова, без пауз','microphone'],['pro','Промо','Продукт, цены, яркий призыв','tag']];
-var RS={files:[],mode:'auto',qty:1,cases:false,notes:[],style:'dyn',subColor:'accent',mood:'Энергичная',dur:30,lang:'Русский',sub:true,mus:true,task:'',hook:'',msg:'',busy:false,done:null,uid:0,pv:null,ck:'',stage:0,built:0,rev:2,sec:0,play:0,cur:0,tm:0,bt:0,payMethod:'kaspi'};
+var RS={files:[],mode:'auto',qty:1,cases:false,notes:[],style:'dyn',subColor:'accent',mood:'Энергичная',dur:30,lang:'Русский',sub:true,mus:true,mm:'lib',musFile:null,cut:true,pauseKeep:0.3,res:null,task:'',hook:'',msg:'',busy:false,done:null,uid:0,pv:null,ck:'',stage:0,built:0,rev:2,sec:0,play:0,cur:0,tm:0,bt:0,payMethod:'kaspi'};
 var RS_BS=['Проверяем файлы…','Составляем план монтажа…','Вырезаем паузы…','Собираем ролик…'];
 
 function rsT(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
@@ -864,19 +950,35 @@ function reelsStudio(){
   <div class="rs-step rs-lk"><div class="rs-t"><span id="st-n1">1</span><b>Видео и фото</b><small>MP4, MOV, JPG, PNG · до 10 файлов</small><button type="button" class="rs-demo-btn" onclick="rsLoadDemo()"><i class="fa-solid fa-wand-sparkles"></i>Демо-клипы</button></div>
     <label class="rs-drop" id="rs-drop"><i class="fa-solid fa-cloud-arrow-up"></i><b>Перетащите файлы сюда</b><span>или <u>выберите на устройстве</u></span><input type="file" id="rs-file" multiple accept=".mp4,.mov,.jpg,.jpeg,.png,video/mp4,video/quicktime,image/jpeg,image/png"></label>
     <div class="rs-clips" id="rs-clips"></div><div class="rs-val" id="rs-val"></div></div>
-  <div class="rs-step rs-lk"><div class="rs-t"><span id="st-n2">2</span><b>Идея ролика</b><small>по желанию</small></div>
-    <label class="fl"><textarea id="rs-task" rows="2" maxlength="500" placeholder="Что должно получиться? Например: динамичный ролик про кофейню с акцией"></textarea></label>
-    <label class="fl" style="margin:0"><span>Текст на экране</span><input id="rs-hook" maxlength="60" placeholder="Например: Утро начинается здесь"></label></div>
+  <div class="rs-step rs-lk"><div class="rs-t"><span id="st-n2">2</span><b>Промпт для ИИ-монтажа</b><small>команды и пожелания</small></div>
+    <div class="rs-ai-box">
+      <textarea id="rs-task" rows="3" maxlength="500" placeholder="Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи фрагменты без речи, оставив секунду, сделай динамичнее»"></textarea>
+      <div class="rs-ai-bar">
+        <span class="rs-ai-hint"><i class="fa-solid fa-wand-magic-sparkles"></i>ИИ понимает команды по паузам, титрам, темпу, языку и музыке</span>
+        <span><span id="rs-task-cnt">0</span>/500</span>
+      </div>
+    </div>
+    <div class="rs-ai-chips" id="rs-ai-chips">${[
+      'Создай субтитры ко всему ролику',
+      'Вырежи фрагменты без речи, оставив 1 сек',
+      'Сделай динамичные склейки под бит',
+      'Убери все паузы и тишину',
+      'Спокойная фоновая музыка',
+      'Без музыки, только оригинальный звук'
+    ].map(function(p){return '<button type="button" class="rs-ai-chip" data-prompt="'+p+'"><i class="fa-solid fa-plus" style="font-size:.6rem"></i>'+p+'</button>'}).join('')}</div>
+    <div class="rs-ai-parsed" id="rs-ai-parsed"></div>
+    <label class="fl" style="margin:.95rem 0 0"><span>Заголовок / хук на экране <small style="display:inline;font-weight:500;color:#9ca3af">(по желанию)</small></span><input id="rs-hook" maxlength="60" placeholder="Например: Утро начинается здесь"></label></div>
   <div class="rs-step rs-lk"><div class="rs-t"><span id="st-n3" class="done"><i class="fa-solid fa-check" style="font-size:.7rem"></i></span><b>Стиль и оформление</b></div><div class="rs-styles">${RS_ST.map(function(s){return '<button type="button" class="rs-st" data-st="'+s[0]+'"><i class="fa-solid fa-'+s[3]+'"></i><b>'+s[1]+'</b><span>'+s[2]+'</span></button>'}).join('')}</div>
     <div class="rs-opts"><label class="rs-opt">Длительность <select id="rs-dur"><option value="15">15 сек</option><option value="30">30 сек</option><option value="45">45 сек</option><option value="60">60 сек</option></select></label>
     <label class="rs-opt">Язык <select id="rs-lang"><option>Русский</option><option>Казахский</option></select></label>
-    <label class="rs-opt"><input type="checkbox" id="rs-sub">Субтитры</label><label class="rs-opt"><input type="checkbox" id="rs-mus">Музыка</label></div>
+    <label class="rs-opt"><input type="checkbox" id="rs-sub">Текст на экране</label><div class="rs-opt rs-mmg">Музыка <button type="button" class="rs-mood" data-mm="none">Без музыки</button><button type="button" class="rs-mood" data-mm="lib">Из библиотеки</button><button type="button" class="rs-mood" data-mm="own">Своя</button></div><label class="rs-opt"><input type="checkbox" id="rs-cut">Вырезать паузы</label></div>
     <div class="rs-sub-ext" id="rs-sub-ext">
       <div class="rs-ext-g" id="rs-col-wrap"><span>Акцент титров:</span>
         <button type="button" class="rs-sw" data-col="accent" style="background:#9C1C4F" aria-label="Бордовый"></button>
         <button type="button" class="rs-sw" data-col="gold" style="background:#F59E0B" aria-label="Жёлтый"></button>
         <button type="button" class="rs-sw" data-col="white" style="background:#ffffff" aria-label="Белый"></button>
       </div>
+      <div class="rs-ext-g" id="rs-own-g"><span>Своя музыка:</span><label class="rs-mood" style="cursor:pointer"><i class="fa-solid fa-upload" style="font-size:.65rem"></i><span id="rs-own-n">Загрузить MP3, WAV, M4A</span><input type="file" id="rs-own" accept="audio/*,.mp3,.wav,.m4a,.aac" style="display:none"></label><button type="button" class="rs-lnk" id="rs-own-x" style="display:none">Убрать</button></div>
       <div class="rs-ext-g" id="rs-mood-wrap"><span>Музыка:</span>
         ${['Энергичная','Спокойная','Тренд','Без слов'].map(function(m){return '<button type="button" class="rs-mood" data-mood="'+m+'"><i class="fa-solid fa-music" style="font-size:.65rem"></i>'+m+'</button>'}).join('')}
       </div>
@@ -894,9 +996,9 @@ function reelsStudio(){
     <p id="rs-cap"></p></div>
   <div class="rs-box" id="rs-box">
     <div class="rs-price"><div><b id="rs-pm"></b><span id="rs-pn"></span></div><strong id="rs-pr"></strong></div>
-    <label class="rs-dsc" id="rs-dsc"><input type="checkbox" id="rs-cs"><span><b>Скидка 5%</b> — если разрешите показать готовый ролик в разделе «Кейсы» на сайте. Без разрешения ролик нигде не публикуется.</span></label>
+    <label class="rs-dsc" id="rs-dsc"><input type="checkbox" id="rs-cs"><span><b>Скидка 5%</b>, если разрешите показать готовый ролик в разделе «Кейсы» на сайте. Без разрешения ролик нигде не публикуется.</span></label>
     <button type="button" class="btn-accent" id="rs-mk" style="width:100%;justify-content:center"><i class="fa-solid fa-wand-magic-sparkles"></i>Создать Reels · бесплатно</button>
-    <div class="rs-ed" id="rs-ed"><div class="rs-edh"><b>Правки</b><span id="rs-rev"></span></div><label class="fl"><textarea id="rs-edt" rows="4" maxlength="300" placeholder="Опишите, что изменить. Например: «сделать динамичнее», «заменить музыку», «субтитры крупнее»"></textarea></label><div class="rs-tips">${['Динамичнее','Убрать паузы','Другая музыка','Крупнее субтитры','Изменить текст на экране','Поменять порядок кадров'].map(function(t){return '<button type="button" data-tip="'+t+'">+ '+t+'</button>'}).join('')}</div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn-line" id="rs-e1">Отправить правку</button><button type="button" class="btn-line" id="rs-e2">Заменить кадр</button></div><button type="button" class="rs-lnk" onclick="rsReset()">Начать заново</button></div>
+    <div class="rs-ed" id="rs-ed"><button type="button" class="btn-accent" style="width:100%;justify-content:center;margin-bottom:.7rem" onclick="edOpen()"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>Открыть монтажёр</button><div class="rs-edh"><b>ИИ-правки</b><span id="rs-rev"></span></div><label class="fl"><textarea id="rs-edt" rows="4" maxlength="300" placeholder="Напишите команду для ИИ. Например: «вырежи паузы, оставив 1 сек», «сделай динамичнее», «без музыки»"></textarea></label><div class="rs-tips">${['Сделай динамичнее','Вырежи паузы, оставив 1 сек','Создай субтитры ко всему ролику','Спокойная музыка','Без музыки','Убрать паузы'].map(function(t){return '<button type="button" data-tip="'+t+'">+ '+t+'</button>'}).join('')}</div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn-line" id="rs-e1">Отправить правку</button><button type="button" class="btn-line" id="rs-e2">Заменить кадр</button></div><button type="button" class="rs-lnk" onclick="rsReset()">Начать заново</button></div>
     <button type="button" class="btn-accent" id="rs-go" disabled style="width:100%;justify-content:center;margin-top:.75rem">Оплатить и скачать</button><div class="rs-prog" id="rs-prog"><i></i></div><p class="rs-err" id="rs-err"></p>
     <p class="disc">Нажимая кнопку, вы соглашаетесь с <a href="/legal#privacy-policy" style="text-decoration:underline">политикой конфиденциальности</a> и передачей материалов сервисам облачной видеообработки (хранение 30 дней).</p></div></aside></div>
     <div class="trust-strip">
@@ -953,8 +1055,10 @@ function rsPaint(){
   [].forEach.call(document.querySelectorAll('[data-mood]'),function(b){b.classList.toggle('on',b.dataset.mood===RS.mood)});
   var ext=$('#rs-sub-ext'),cw=$('#rs-col-wrap'),mw=$('#rs-mood-wrap');
   if(cw)cw.style.display=RS.sub?'flex':'none';
-  if(mw)mw.style.display=RS.mus?'flex':'none';
-  if(ext)ext.style.display=(RS.sub||RS.mus)?'flex':'none';
+  if(mw)mw.style.display=RS.mm==='lib'?'flex':'none';
+  var og=$('#rs-own-g');if(og){og.style.display=RS.mm==='own'?'flex':'none';$('#rs-own-n').textContent=RS.musFile?RS.musFile.name:'Загрузить MP3, WAV, M4A';$('#rs-own-x').style.display=RS.musFile?'':'none'}
+  [].forEach.call(document.querySelectorAll('[data-mm]'),function(b){b.classList.toggle('on',b.dataset.mm===RS.mm)});
+  if(ext)ext.style.display=(RS.sub||RS.mm!=='none')?'flex':'none';
 
   var p0=RS_PRICE[RS.mode][1],p=rsPrice();
   $('#rs-pm').textContent=(RS.mode==='auto'?'Автомонтаж':'С монтажёром')+' · 1 ролик';
@@ -962,8 +1066,8 @@ function rsPaint(){
   $('#rs-pr').innerHTML=(RS.cases?'<span class="rs-old">'+p0.toLocaleString('ru-RU')+' ₸</span>':'')+p.toLocaleString('ru-RU')+' ₸';
   $('#rs-dsc').style.display=RS.built?'none':'';
 
-  var f=RS.files[RS.cur]||RS.files[0],key=f?f.id+(f.thumb?'t':'n'):'0';
-  if(RS.pv!==key){RS.pv=key;$('#rs-scr').innerHTML=f&&f.thumb?'<img src="'+f.thumb+'" alt="Первый кадр">':RL_SC.replace(/rl([AG])/g,'rs$1')}
+  var f=RS.files[RS.cur]||RS.files[0],key=RS.res&&RS.stage===2?'r'+RS.res.id:(f?f.id+(f.thumb?'t':'n'):'0');
+  if(RS.pv!==key){RS.pv=key;$('#rs-scr').innerHTML=RS.res&&RS.stage===2?'<img src="'+RS.res.poster+'" alt="Кадр ролика">':f&&f.thumb?'<img src="'+f.thumb+'" alt="Первый кадр">':RL_SC.replace(/rl([AG])/g,'rs$1')}
   var s=RS_ST.filter(function(x){return x[0]===RS.style})[0],h=RS.hook.trim()||(RS.lang==='Казахский'?'Таң осы жерден басталады':'Утро начинается здесь'),w=h.split(' '),l=w.pop(),t=$('#rs-sub-t');
   t.className='rl-sub '+RS.style+' c-'+RS.subColor;t.style.display=RS.sub?'':'none';t.innerHTML=RS.style==='dyn'?(w.length?esc(w.join(' '))+' ':'')+'<em>'+esc(l)+'</em>':esc(h);
   $('#rs-pst').textContent=s[1];$('#rs-pdur').textContent=(RS.mus?'♪ ':'')+rsT(RS.dur);
@@ -986,7 +1090,7 @@ function rsPaint(){
   bi.style.animation=rd?'none':'';bi.style.transform=rd?'scaleX('+Math.max(.03,RS.sec/RS.dur)+')':'';
   $('#rs-mk').style.display=RS.built?'none':'';$('#rs-mk').disabled=RS.stage===1;$('#rs-ed').style.display=RS.built?'block':'none';
   $('#rs-rev').textContent='Осталось: '+RS.rev+' из 2';$('#rs-e1').disabled=$('#rs-e2').disabled=RS.rev<1||!rd;$('#rs-go').disabled=!rd||RS.busy;
-  $('#rs-cap').textContent=rd?'Черновик с водяным знаком готов. После оплаты знак снимется и откроется Full HD.':'Так будут выглядеть кадр и субтитры. Первая сборка бесплатно.';
+  $('#rs-cap').textContent=rd?'Черновик готов. Откройте монтажёр, чтобы посмотреть ролик крупно и внести правки.':'Так будут выглядеть кадр и субтитры. Первая сборка бесплатно.';
 
   /* Обновление мобильной панели */
   var mbPr=$('#mb-pr'),mbSub=$('#mb-sub'),mbBtn=$('#mb-btn');
@@ -1017,19 +1121,96 @@ function rsMeta(it){
   v.onerror=end;v.src=u;
 }
 function rsDel(id){RS.files=RS.files.filter(function(f){if(f.id===id&&f.type==='image'&&f.thumb)URL.revokeObjectURL(f.thumb);return f.id!==id});RS.msg='';rsPaint()}
-function rsBuild(fast){
-  var st=rsStats(),i=0;if(!st.cnt||st.err){$('#rs-err').textContent=st.err||'Сначала добавьте хотя бы один файл.';go('rs-drop');return}
-  $('#rs-err').textContent='';clearInterval(RS.tm);clearInterval(RS.bt);RS.stage=1;RS.play=0;rsPaint();
-  function say(){var e=$('#rs-bld');if(e)e.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i><span>'+RS_BS[i]+'</span>'}say();
-  RS.bt=setInterval(function(){i++;if(i<RS_BS.length){say();return}clearInterval(RS.bt);RS.stage=2;RS.built=1;RS.sec=0;RS.cur=0;rsPaint()},fast?450:800);
+async function rsBuild(){
+  var st=rsStats();if(!st.cnt||st.err){$('#rs-err').textContent=st.err||'Сначала добавьте хотя бы один файл.';go('rs-drop');return}
+  $('#rs-err').textContent='';RS.stage=1;RS.play=0;rsPaint();
+  var bl=$('#rs-bld');bl.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i><span id="rs-bt">Проверяем файлы…</span><div class="ed-bb" style="width:80%"><i id="rs-bp"></i></div>';
+  try{
+    RS.res=await rnMake(null,function(p,l){var a=$('#rs-bt'),b=$('#rs-bp');if(a)a.textContent=l;if(b)b.style.width=Math.round(p*100)+'%'});
+    RS.stage=2;RS.built=1;RS.pv=null;rsPaint();edOpen();
+  }catch(e){console.error(e);RS.stage=0;rsPaint();$('#rs-err').textContent='Не удалось смонтировать: '+(e&&e.message?e.message:'проверьте файлы')+'. Попробуйте демо-клипы.'}
+}
+function rsParsePrompt(txt,isPartial){
+  var t=(txt||'').trim(),tags=[];
+  if(!isPartial)RS.pauseKeep=0.3;
+  if(!t){if(!isPartial)rsRenderAiTags([]);return tags}
+
+  if(/без\s+субтитр|убер[иь]\s+субтитр|удал[иь]\s+субтитр|без\s+титр/i.test(t)){
+    RS.sub=false;tags.push('💬 Субтитры: выкл');
+  }else if(/субтитр|титр/i.test(t)){
+    RS.sub=true;tags.push(/весь|всему|целиком/i.test(t)?'💬 Субтитры: весь ролик':'💬 Субтитры: вкл');
+  }
+
+  if(/не\s+выреза[йть]\s+пауз|остав[ьи]\s+все\s+пауз|без\s+вырезк/i.test(t)){
+    RS.cut=false;tags.push('✂️ Паузы: не вырезать');
+  }else if(/пауз|тишин|без\s+(?:текста|речи|слов|звука)|фрагмент[а-яё]*\s+без/i.test(t)){
+    RS.cut=true;
+    var m=t.match(/(?:остав[а-яё]*|по)\s*(?:(\d+(?:[.,]\d+)?)\s*(?:сек|с(?=$|[\s.,;!?]))|(полсекунд[а-яё]*)|(секунд[а-яё]*))/i);
+    if(m){
+      RS.pauseKeep=m[1]?Math.min(3,Math.max(0.1,parseFloat(m[1].replace(',','.')))):(m[2]?0.5:1.0);
+      tags.push('✂️ Тишина: вырезать, оставить '+RS.pauseKeep+' сек');
+    }else{
+      if(!isPartial)RS.pauseKeep=0.3;
+      tags.push('✂️ Тишина: вырезать паузы');
+    }
+  }
+
+  if(/без\s+музык|убер[иь]\s+музык|только\s+оригинальн/i.test(t)){
+    rsSetMM('none');tags.push('🔇 Без музыки');
+  }else if(/спокойн[а-яё]*(?:\s+фонов[а-яё]*)?\s+музык|тих[а-яё]*\s+музык/i.test(t)){
+    rsSetMM('lib');RS.mood='Спокойная';tags.push('🎵 Музыка: спокойная');
+  }else if(/тренд[а-яё]*\s+музык/i.test(t)){
+    rsSetMM('lib');RS.mood='Тренд';tags.push('🎵 Музыка: тренд');
+  }else if(/энергичн[а-яё]*\s+музык|под\s+бит/i.test(t)){
+    rsSetMM('lib');RS.mood='Энергичная';tags.push('🎵 Музыка: под бит');
+  }
+
+  if(/динамич|быстр|под\s+бит|резк/i.test(t)){RS.style='dyn';tags.push('⚡ Темп: динамичный')}
+  else if(/минимал|плавн|эстетич/i.test(t)){RS.style='min';tags.push('🌿 Стиль: минимализм')}
+  else if(/эксперт|говорящ/i.test(t)){RS.style='exp';tags.push('🎙️ Стиль: экспертный')}
+  else if(/промо|акци|скидк/i.test(t)){RS.style='pro';tags.push('🏷️ Стиль: промо')}
+
+  if(/казахск|қазақ/i.test(t)){RS.lang='Казахский';tags.push('🌐 Язык: казахский')}
+  else if(/на\s+русском|русск[а-яё]*\s+субтитр/i.test(t)){RS.lang='Русский';tags.push('🌐 Язык: русский')}
+
+  var dm=t.match(/(?:ролик|длин[а-яё]*|до|на)\s*(\d{2})\s*сек/i);
+  if(dm){
+    var target=+dm[1],opts=[15,30,45,60],best=opts.reduce(function(a,b){return Math.abs(b-target)<Math.abs(a-target)?b:a});
+    RS.dur=best;tags.push('⏱️ Длительность: '+best+' сек');
+  }
+
+  if($('#rs-sub'))$('#rs-sub').checked=RS.sub;
+  if($('#rs-cut'))$('#rs-cut').checked=RS.cut;
+  if($('#rs-dur'))$('#rs-dur').value=RS.dur;
+  if($('#rs-lang'))$('#rs-lang').value=RS.lang;
+  if(!isPartial)rsRenderAiTags(tags);
+  return tags;
+}
+function rsRenderAiTags(tags){
+  var box=$('#rs-ai-parsed'),cnt=$('#rs-task-cnt');
+  if(cnt)cnt.textContent=RS.task.length;
+  if(!box)return;
+  if(!tags.length){box.classList.remove('show');box.innerHTML='';return}
+  box.classList.add('show');
+  box.innerHTML='<span><i class="fa-solid fa-check-double"></i> ИИ понял:</span>'+
+    tags.map(function(x){return '<span class="rs-ai-tag">'+esc(x)+'</span>'}).join('');
+}
+function rsSyncPromptChips(){
+  var low=(RS.task||'').toLowerCase();
+  [].forEach.call(document.querySelectorAll('[data-prompt]'),function(b){
+    var on=low.indexOf(b.dataset.prompt.toLowerCase())>-1;
+    b.classList.toggle('on',on);
+    var ic=b.querySelector('i');
+    if(ic)ic.className='fa-solid fa-'+(on?'check':'plus');
+  });
 }
 function rsEdit(k){
   if(RS.stage!==2||RS.rev<1)return;var er=$('#rs-err');
-  if(k==='txt'){var t=$('#rs-edt').value.trim();if(t.length<3){er.textContent='Опишите правку: что именно изменить.';return}RS.notes.push(t)}
+  if(k==='txt'){var t=$('#rs-edt').value.trim();if(t.length<3){er.textContent='Опишите правку: что именно изменить.';return}RS.notes.push(t);rsParsePrompt(t,true)}
   else if(RS.files.length>1)RS.files.push(RS.files.shift());else{er.textContent='Для замены кадра нужно минимум 2 файла.';return}
-  er.textContent='';RS.rev--;$('#rs-edt').value='';RS.pv=null;rsBuild(1);
+  er.textContent='';RS.rev--;$('#rs-edt').value='';RS.pv=null;rsBuild();
 }
-function rsPlay(){
+function rsPlay(){edOpen();return;
   if(RS.stage!==2)return;RS.play=RS.play?0:1;clearInterval(RS.tm);
   if(RS.play)RS.tm=setInterval(function(){RS.sec=(RS.sec+1)%RS.dur;RS.cur=Math.floor(RS.sec/RS.dur*RS.files.length);rsPaint()},400);
   rsPaint();
@@ -1038,7 +1219,7 @@ function rsDone(id,r){
   clearInterval(RS.tm);RS.done=1;
   $('#rs-box').innerHTML='<div class="rs-ok"><div style="font-size:2.5rem">✅</div><b>Заказ №'+id+(r.url?': ролик готов':' принят')+'</b><p>'+(r.url?'Файл можно скачать по кнопке ниже.':'Мы пришлём ссылку на оплату и скачивание готового ролика.')+'</p>'+(r.url?'<a class="btn-accent" style="justify-content:center;margin-bottom:.6rem" href="'+esc(r.url)+'" download>Скачать MP4</a><br>':'')+'<button type="button" class="btn-line" onclick="rsReset()">Создать ещё один</button></div>';
 }
-function rsReset(){clearInterval(RS.tm);clearInterval(RS.bt);RS.done=null;RS.busy=false;RS.files=[];RS.task=RS.hook=RS.msg='';RS.stage=RS.built=RS.sec=RS.play=RS.cur=0;RS.rev=2;RS.notes=[];RS.pv=null;RS.ck='';renderPage();
+function rsReset(){clearInterval(RS.tm);clearInterval(RS.bt);RS.done=null;RS.busy=false;RS.files=[];RS.task=RS.hook=RS.msg='';RS.pauseKeep=0.3;RS.stage=RS.built=RS.sec=RS.play=RS.cur=0;RS.rev=2;RS.notes=[];RS.pv=null;RS.ck='';renderPage();
 try{syncRoleCopy(localStorage.getItem('ck_role')||'customer')}catch(e){}
 updateMobBar();go('studio')}
 function setPayMethod(m){
@@ -1083,7 +1264,7 @@ function rsSubmit(){
     er.classList.remove('show');
     var id='R'+Date.now().toString(36).slice(-5).toUpperCase();
     $('#md-in').innerHTML='<div style="text-align:center;padding:1.25rem 0"><div style="font-size:2.2rem;color:var(--accent)"><i class="fa-solid fa-clapperboard fa-bounce"></i></div><h3 style="margin:.75rem 0 .25rem;font-size:1.35rem;font-weight:900">Оплата прошла · Рендерим Full HD</h3><p id="rnd-st" style="margin:0;font-size:.85rem;color:#6b7280">Снимаем водяной знак…</p><div class="rnd-bar"><i id="rnd-i"></i></div><span style="font-size:.74rem;color:#9ca3af">Заказ №'+id+' · 1080×1920 · 60 fps</span></div>';
-    var steps=[[25,'Снимаем водяной знак…'],[58,'Сводим субтитры и звук…'],[86,'Кодируем MP4 Full HD…'],[100,'Готово!']],si=0;
+    var steps=[[25,'Снимаем водяной знак…'],[58,'Сводим субтитры и звук…'],[86,'Сводим готовый файл…'],[100,'Готово!']],si=0;
     var iv=setInterval(function(){
       var bar=$('#rnd-i'),stEl=$('#rnd-st');
       if(!bar){clearInterval(iv);return}
@@ -1092,7 +1273,7 @@ function rsSubmit(){
       if(si>=steps.length){
         clearInterval(iv);
         setTimeout(function(){
-          $('#md-in').innerHTML='<div class="okmsg"><div style="font-size:2.75rem;margin-bottom:.4rem">🎬</div><b style="font-size:1.3rem;display:block;margin-bottom:.35rem">Reels готов к публикации!</b><p class="lead" style="margin-bottom:1.25rem;font-size:.88rem">Заказ <b>№'+id+'</b> оплачен. Водяной знак снят, копия отправлена на <b>'+esc(c)+'</b>.</p><div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><button type="button" class="btn-accent" onclick="alert(\'В рабочем режиме здесь запускается скачивание готового MP4-файла заказа №'+id+'\')"><i class="fa-solid fa-download"></i>Скачать MP4 (Full HD)</button><button type="button" class="btn-line" onclick="closeModal()">Закрыть</button></div></div>';
+          $('#md-in').innerHTML='<div class="okmsg"><div style="font-size:2.75rem;margin-bottom:.4rem">🎬</div><b style="font-size:1.3rem;display:block;margin-bottom:.35rem">Reels готов к публикации!</b><p class="lead" style="margin-bottom:1.25rem;font-size:.88rem">Заказ <b>№'+id+'</b> оплачен. Водяной знак снят, копия отправлена на <b>'+esc(c)+'</b>.</p><div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><a class="btn-accent" href="'+(RS.res?RS.res.url:'#')+'" download="reels-'+id+'.'+(RS.res?RS.res.ext:'webm')+'"><i class="fa-solid fa-download"></i>Скачать видео</a><button type="button" class="btn-line" onclick="closeModal()">Закрыть</button></div></div>';
           rsDone(id,{});
         },380);
       }
@@ -1100,15 +1281,258 @@ function rsSubmit(){
   };
 }
 
-/* ===== 3. ПОДПИСКИ ===== */
+/* ===== 3. ПОДПИСКА (КАЛЬКУЛЯТОР) ===== */
 function reelsSubs(){
-  var f=function(x){return x.toLocaleString('ru-RU')+' ₸'};
-  return '<section class="card-panel rsub" id="subs"><div class="kicker"><i></i><b>Подписка</b></div><h3>Нужно много роликов? Не платите за каждый отдельно</h3><p class="lead">В студии выше вы платите за один ролик. Если снимаете регулярно, оформите подписку: оплата одним пакетом в месяц и цена за ролик ниже.</p><div class="rsub-g">'+[5,10,15].map(function(n,i){
-    return '<div class="rsub-c'+(i===1?' pop':'')+'">'+(i===1?'<span class="rsub-badge">Выгоднее всего</span>':'')+'<h4>'+n+' роликов в месяц</h4>'+[['auto','Автомонтаж'],['pro','С монтажёром']].map(function(m){
-      var p=RS_PRICE[m[0]][n],sv=RS_PRICE[m[0]][1]*n-p;
-      return '<button type="button" class="rsub-b" data-sub="'+m[0]+'|'+n+'"><span>'+m[1]+'<small>≈ '+f(Math.round(p/n))+' за ролик</small></span><span style="text-align:right"><strong>'+f(p)+'</strong><em>экономия '+f(sv)+'</em></span></button>';
-    }).join('')+'</div>';
-  }).join('')+'</div><p class="rsub-note"><i class="fa-regular fa-calendar-check"></i>Ролики можно тратить в любой день месяца, неиспользованные переносятся на 14 дней.</p></section>';
+  return '<section class="card-panel rsub" id="subs"><div class="kicker"><i></i><b>Подписка</b></div><h3>Нужно много роликов? Посчитайте свою подписку</h3><p class="lead">Выберите формат и сколько роликов в месяц нужно. Чем больше объём, тем ниже цена за ролик.</p>'+
+  '<div class="rsc"><div class="rsc-l">'+
+    '<div><span class="rsc-lbl">Формат</span><div class="rsc-mode">'+
+      '<button type="button" class="rsc-m on" data-rsc-mode="auto">Автомонтаж<small>ИИ собирает ролик сам</small></button>'+
+      '<button type="button" class="rsc-m" data-rsc-mode="pro">С монтажёром<small>Живой монтажёр доводит результат</small></button></div></div>'+
+    '<div><span class="rsc-lbl">Сколько роликов в месяц</span>'+
+      '<div class="rsc-cnt"><div class="rsc-num"><b id="rsc-n">10</b><span>роликов</span></div><div class="rsc-step"><button type="button" data-rsc-step="-1" aria-label="Меньше">−</button><button type="button" data-rsc-step="1" aria-label="Больше">+</button></div></div>'+
+      '<input type="range" class="rsc-rng" id="rsc-rng" min="'+RSUB.min+'" max="'+RSUB.max+'" step="1" value="10" aria-label="Количество роликов в месяц">'+
+      '<div class="rsc-scale"><span>'+RSUB.min+'</span><span>10</span><span>15</span><span>20</span><span>25</span><span>'+RSUB.max+'</span></div>'+
+      '<div class="rsc-chips">'+[5,10,15,20,30].map(function(v){return '<button type="button" class="rsc-chip" data-rsc-set="'+v+'">'+v+'</button>'}).join('')+'</div></div>'+
+    '<div><span class="rsc-lbl">Скидка за объём</span><div class="rsc-tiers" id="rsc-tiers"></div></div>'+
+  '</div>'+
+  '<div class="rsc-r"><h4>Ваша подписка</h4>'+
+    '<div class="rsc-pr"><b id="rsc-total">0 ₸</b><span>в месяц</span></div>'+
+    '<div><div class="rsc-row"><span>Цена за ролик</span><b id="rsc-rate">0 ₸</b></div><div class="rsc-row"><span>Разово это стоило бы</span><b id="rsc-base">0 ₸</b></div><div class="rsc-row"><span>Экономия в месяц</span><b class="sv" id="rsc-save">0 ₸</b></div></div>'+
+    '<button type="button" class="btn-accent" data-rsc-go>Оформить подписку</button>'+
+    '<p class="rsub-note" style="margin:0"><i class="fa-regular fa-calendar-check"></i>Ролики можно тратить в любой день месяца, неиспользованные переносятся на 14 дней.</p>'+
+  '</div></div></section>';
+}
+
+function rsubPaint(){
+  var f=function(x){return x.toLocaleString('ru-RU')+' ₸'},m=RSUB.mode,n=RSUB.n,c=rsubCalc(m,n),g=function(id){return document.getElementById(id)};
+  if(!g('rsc-n'))return;
+  g('rsc-n').textContent=n;
+  g('rsc-total').textContent=f(c.total);g('rsc-rate').textContent=f(c.rate);
+  g('rsc-base').textContent=f(RS_PRICE[m][1]*n);g('rsc-save').textContent=f(Math.max(0,c.save));
+  var r=g('rsc-rng');r.value=n;r.style.setProperty('--p',((n-RSUB.min)/(RSUB.max-RSUB.min)*100)+'%');
+  [].forEach.call(document.querySelectorAll('[data-rsc-mode]'),function(b){b.classList.toggle('on',b.dataset.rscMode===m)});
+  [].forEach.call(document.querySelectorAll('[data-rsc-set]'),function(b){b.classList.toggle('on',+b.dataset.rscSet===n)});
+  var tiers=[[1,'1–4'],[5,'от 5'],[10,'от 10'],[15,'от 15']],cur=0;tiers.forEach(function(x,i){if(n>=x[0])cur=i});
+  g('rsc-tiers').innerHTML=tiers.map(function(x,i){return '<span class="rsc-tier'+(i===cur?' on':'')+'">'+x[1]+' · '+f(rsubRate(m,x[0]))+'</span>'}).join('');
+}
+function rsubSet(n){RSUB.n=Math.max(RSUB.min,Math.min(RSUB.max,n));rsubPaint()}
+
+
+/* ===== РЕАЛЬНЫЙ МОНТАЖ В БРАУЗЕРЕ (canvas + WebAudio + MediaRecorder) ===== */
+var RW=720,RH=1280,FPS=30,RN_F={dyn:'contrast(1.12) saturate(1.25)',min:'saturate(.85) brightness(1.04)',exp:'contrast(1.05)',pro:'saturate(1.3) brightness(1.05)'};
+function rnMime(){var c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];if(!window.MediaRecorder)return null;for(var i=0;i<c.length;i++)if(MediaRecorder.isTypeSupported(c[i]))return c[i];return ''}
+/* поиск пауз: считаем громкость каждые 50 мс, тишину дольше 0.7 с вырезаем */
+async function rnPauses(file,keepSec){
+  keepSec=typeof keepSec==='number'&&!isNaN(keepSec)?keepSec:0.3;
+  try{
+    if(file.size>150*1048576)throw 0;
+    var ac=new (window.AudioContext||window.webkitAudioContext)(),buf=await ac.decodeAudioData(await file.arrayBuffer());ac.close();
+    var d=buf.getChannelData(0),w=Math.floor(buf.sampleRate*.05),n=Math.floor(d.length/w),r=[],i,j,s;
+    for(i=0;i<n;i++){s=0;for(j=i*w;j<(i+1)*w;j+=4)s+=d[j]*d[j];r.push(Math.sqrt(s/(w/4)))}
+    var so=r.slice().sort(function(a,b){return a-b}),thr=Math.max(.008,so[Math.floor(n*.9)]*.12),keep=[],cut=0,cs=0,st=0,run=0;
+    var pad=keepSec/2,minRun=Math.max(8,Math.ceil((keepSec+0.35)/0.05));
+    for(i=0;i<=n;i++){
+      if(i<n&&r[i]<thr){run++;continue}
+      if(run>=minRun){var a=(i-run)*.05+pad,b=i*.05-pad;if(b>a){if(a>st)keep.push([st,a]);st=b;cut++;cs+=b-a}}
+      run=0;
+    }
+    var end=n*.05;if(end>st)keep.push([st,end]);
+    return {keep:keep.length?keep:[[0,end]],cut:cut,cutSec:cs};
+  }catch(e){return null}
+}
+async function rnPrep(it,o){
+  var c={it:it,name:it.name};
+  if(it.type==='video'&&it.file){
+    var v=document.createElement('video');v.src=URL.createObjectURL(it.file);v.playsInline=true;v.preload='auto';
+    await new Promise(function(ok,no){v.onloadedmetadata=ok;v.onerror=function(){no(new Error('не читается '+it.name))}});
+    var d=v.duration||it.dur||5,k=o.cut?(it.silKey===o.pauseKeep&&it.sil?it.sil:(it.silKey=o.pauseKeep,it.sil=await rnPauses(it.file,o.pauseKeep))):null;
+    c.v=v;c.keep=k?k.keep:[[0,d]];c.cut=k?k.cut:0;c.cutSec=k?k.cutSec:0;c.want=c.keep.reduce(function(a,r){return a+r[1]-r[0]},0);
+  }else{
+    var im=new Image();im.src=it.thumb;await im.decode();c.img=im;c.want=it.type==='video'?(it.dur||10):3;c.demo=it.type==='video';
+  }
+  return c;
+}
+function rnMusic(ac,dest,mood,total){
+  var m=ac.createGain();m.gain.value=.5;m.connect(dest);
+  var bpm={'Энергичная':124,'Спокойная':72,'Тренд':100,'Без слов':84}[mood]||110,b=60/bpm,t=ac.currentTime+.05,end=t+total,roots=[220,174.6,261.6,196],nb=null;
+  function osc(ty,f,s,d,v,tg){var o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,s);if(tg)o.frequency.exponentialRampToValueAtTime(tg,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(m);o.start(s);o.stop(s+d+.02)}
+  function noise(s,d,v,hp){if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var a=nb.getChannelData(0);for(var i=0;i<a.length;i++)a[i]=Math.random()*2-1}var n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nb;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);n.connect(f);f.connect(g);g.connect(m);n.start(s,0,d+.02)}
+  for(var i=0,s=t;s<end;i++,s+=b){
+    var r=roots[Math.floor(i/4)%4];
+    if(mood==='Энергичная'||mood==='Тренд'){
+      if(mood==='Энергичная'||i%2===0)osc('sine',150,s,.25,.9,45);
+      if(mood==='Тренд'&&i%2===1)noise(s,.12,.5,1800);
+      noise(s+b/2,.05,.25,7000);osc('sawtooth',r/2,s+b/2,b*.45,.2);
+    }else{
+      if(i%4===0)[1,1.5,2].forEach(function(k){osc('triangle',r*k,s,b*4,.18)});
+      osc('sine',r*2*[1,1.25,1.5,1.25][i%4],s,b*.9,.12);
+    }
+  }
+}
+function rnDraw(g,c,lt,o){
+  var src=c.v||c.img,sw=c.v?c.v.videoWidth:c.img.naturalWidth,sh=c.v?c.v.videoHeight:c.img.naturalHeight;if(!sw)return;
+  var z=1;
+  if(!c.v){var p=lt/c.alloc;z=1+.12*(o.style==='dyn'?Math.abs(Math.sin(p*Math.PI*2)):p)}else if(o.style==='dyn')z=1+.05*Math.max(0,1-lt*4);
+  var s=Math.max(RW/sw,RH/sh)*z,w=sw*s,h=sh*s;
+  g.save();g.fillStyle='#000';g.fillRect(0,0,RW,RH);try{g.filter=RN_F[o.style]||'none'}catch(e){}
+  g.drawImage(src,(RW-w)/2,(RH-h)/2,w,h);g.restore();
+  if(o.style!=='dyn'&&lt<.3){g.fillStyle='rgba(0,0,0,'+(1-lt/.3)+')';g.fillRect(0,0,RW,RH)}
+}
+function rnText(g,t,o){
+  if(!o.sub||t<.2)return;
+  var dyn=o.style==='dyn',fs=dyn?72:54,col={accent:'#FF2E93',gold:'#F59E0B',white:'#fff'}[o.subColor]||'#FF2E93',ws=(o.hook||'Утро начинается здесь').split(/\s+/);
+  var n=dyn?Math.min(ws.length,Math.floor((t-.2)/.28)+1):ws.length;ws=ws.slice(0,n);
+  g.save();g.globalAlpha=dyn?1:Math.min(1,(t-.2)/.4);g.font='900 '+fs+'px Montserrat,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  var ls=[],cur='';ws.forEach(function(w){w=dyn?w.toUpperCase():w;var x=cur?cur+' '+w:w;if(g.measureText(x).width>RW-100&&cur){ls.push(cur);cur=w}else cur=x});ls.push(cur);
+  var y=RH*.72-(ls.length-1)*fs*.55;
+  ls.forEach(function(l,i){var yy=y+i*fs*1.12;g.lineWidth=14;g.strokeStyle='rgba(0,0,0,.72)';g.strokeText(l,RW/2,yy);g.fillStyle=(dyn&&i===ls.length-1)?col:'#fff';g.fillText(l,RW/2,yy)});
+  g.restore();
+}
+function rnSnap(cv){var s=document.createElement('canvas');s.width=108;s.height=192;s.getContext('2d').drawImage(cv,0,0,108,192);return s.toDataURL('image/jpeg',.7)}
+function rnRender(cl,o,cv,onP){
+  return new Promise(function(res,rej){
+    var g=cv.getContext('2d'),total=cl.reduce(function(a,c){c.t0=a;return a+c.alloc},0),AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),dest=ac.createMediaStreamDestination();
+    ac.resume();
+    if(o.mus&&o.ownBuf){var ms=ac.createBufferSource(),mg=ac.createGain(),n0=ac.currentTime+.05;ms.buffer=o.ownBuf;ms.loop=true;mg.gain.setValueAtTime(.9,n0);mg.gain.setValueAtTime(.9,n0+Math.max(0,total-1.2));mg.gain.linearRampToValueAtTime(0,n0+total);ms.connect(mg);mg.connect(dest);ms.start(n0);ms.stop(n0+total+.1)}
+    else if(o.mus)rnMusic(ac,dest,o.mood,total);
+    cl.forEach(function(c){if(c.v){try{var s=ac.createMediaElementSource(c.v),gn=ac.createGain();gn.gain.value=o.mus?.5:1;s.connect(gn);gn.connect(dest)}catch(e){}}});
+    var stream=cv.captureStream(FPS);dest.stream.getAudioTracks().forEach(function(x){stream.addTrack(x)});
+    var mime=rnMime();if(mime===null)return rej(new Error('браузер не поддерживает запись видео'));
+    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:{}),ch=[],t0=0,ci=0,poster='',fail=0;
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+    rec.onerror=function(e){rej(new Error('ошибка записи'))};
+    rec.onstop=function(){
+      ac.close();cl.forEach(function(c){if(c.v){c.v.pause();URL.revokeObjectURL(c.v.src);c.v.removeAttribute('src')}});
+      var type=(rec.mimeType||mime||'video/webm').split(';')[0];
+      res({blob:new Blob(ch,{type:type}),ext:type.indexOf('mp4')>-1?'mp4':'webm',dur:total,poster:poster,
+        segs:cl.map(function(c){return{len:c.alloc,th:c.th||'',name:c.name}}),cut:cl.reduce(function(a,c){return a+(c.cut||0)},0),cutSec:cl.reduce(function(a,c){return a+(c.cutSec||0)},0)});
+    };
+    function enter(i){var c=cl[i];c.ri=0;if(c.v){c.v.currentTime=c.keep[0][0];c.v.play().catch(function(){})}}
+    function frame(now){
+      if(!t0){t0=now;rec.start(250);enter(0)}
+      var t=(now-t0)/1000;
+      if(t>=total){cl[ci].th=cl[ci].th||rnSnap(cv);rec.stop();return}
+      while(ci<cl.length-1&&t>=cl[ci+1].t0){var p=cl[ci];if(p.v)p.v.pause();ci++;enter(ci)}
+      var c=cl[ci],lt=t-c.t0;
+      rnDraw(g,c,lt,o);
+      if(c.v){var r=c.keep[c.ri];if(c.v.currentTime>=r[1]-.04){if(c.ri<c.keep.length-1){c.ri++;c.v.currentTime=c.keep[c.ri][0]}else c.v.pause()}}
+      rnText(g,t,o);
+      if(!c.th&&lt>c.alloc*.4)c.th=rnSnap(cv);
+      if(!poster&&t>.9)poster=cv.toDataURL('image/jpeg',.8);
+      onP(t/total,'Собираем ролик… '+Math.round(t/total*100)+'%');
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+async function rnMake(cv,onP){
+  var o={hook:RS.hook.trim(),style:RS.style,sub:RS.sub,subColor:RS.subColor,mus:RS.mus,mood:RS.mood,cut:RS.cut,pauseKeep:RS.pauseKeep},cl=[],i;
+  if(RS.mm==='own'&&RS.musFile){onP(0,'Читаем вашу музыку…');try{var dc=new (window.AudioContext||window.webkitAudioContext)();o.ownBuf=await dc.decodeAudioData(await RS.musFile.arrayBuffer());dc.close()}catch(e){throw new Error('не удалось прочитать аудиофайл')}}
+  for(i=0;i<RS.files.length;i++){onP(0,'Проверяем и режем файл '+(i+1)+' из '+RS.files.length+'…');cl.push(await rnPrep(RS.files[i],o))}
+  var sum=cl.reduce(function(a,c){return a+c.want},0),k=sum>RS.dur?RS.dur/sum:1;
+  cl.forEach(function(c){c.alloc=Math.max(1.2,c.want*k)});
+  cv=cv||document.createElement('canvas');cv.width=RW;cv.height=RH;
+  var r=await rnRender(cl,o,cv,onP);
+  r.url=URL.createObjectURL(r.blob);r.id=Date.now();return r;
+}
+
+
+/* ===== МУЗЫКА: без музыки / из библиотеки / своя ===== */
+function rsMusSync(){RS.mus=RS.mm==='lib'||(RS.mm==='own'&&!!RS.musFile)}
+function rsSetMM(m){RS.mm=m;rsMusSync()}
+function rsOwn(f){
+  if(f&&f.size>20*1048576){alert('Файл больше 20 МБ. Выберите трек поменьше.');return}
+  RS.musFile=f||null;rsMusSync();rsPaint();
+  if($('#ed-side'))$('#ed-side').innerHTML=edSide();
+}
+
+/* ===== ОКНО МОНТАЖЁРА ===== */
+function edSide(){
+  var st=RS_ST.map(function(s){return '<button type="button" class="ed-st'+(RS.style===s[0]?' on':'')+'" data-edst="'+s[0]+'"><i class="fa-solid fa-'+s[3]+'"></i>'+s[1]+'</button>'}).join('');
+  var cl=RS.files.map(function(f,i){return '<div class="ed-cl"><span>'+(i+1)+'</span><b>'+esc(f.name)+'</b><button type="button" data-edmv="'+i+'|-1" aria-label="Выше">↑</button><button type="button" data-edmv="'+i+'|1" aria-label="Ниже">↓</button>'+(RS.files.length>1?'<button type="button" data-eddel="'+f.id+'" aria-label="Убрать">×</button>':'')+'</div>'}).join('');
+  var sw=[['accent','#9C1C4F'],['gold','#F59E0B'],['white','#ffffff']].map(function(c){return '<button type="button" class="rs-sw'+(RS.subColor===c[0]?' on':'')+'" data-edcol="'+c[0]+'" style="background:'+c[1]+'" aria-label="Цвет"></button>'}).join('');
+  var pkOpts=[0.3,0.5,1,1.5,2];if(pkOpts.indexOf(RS.pauseKeep)<0)pkOpts.push(RS.pauseKeep);pkOpts.sort(function(a,b){return a-b});
+  var edTips=['Вырежи паузы, оставив 1 сек','Создай субтитры ко всему ролику','Сделай динамичнее','Без музыки'].map(function(t){return '<button type="button" data-edtip="'+t+'">+ '+t+'</button>'}).join('');
+  return '<label class="ed-l">Заголовок / хук на экране<input type="text" id="ed-hook" maxlength="60" value="'+esc(RS.hook)+'" placeholder="Утро начинается здесь"></label>'+
+  '<div class="ed-l">Стиль<div class="ed-sts">'+st+'</div></div>'+
+  '<div class="ed-l">Параметры<label class="ed-ck"><input type="checkbox" id="ed-sub"'+(RS.sub?' checked':'')+'>Показывать текст / субтитры</label><div style="display:flex;gap:.4rem;align-items:center;margin-top:.3rem">Цвет акцента '+sw+'</div>'+
+  '<label class="ed-ck"><input type="checkbox" id="ed-cut"'+(RS.cut?' checked':'')+'>Вырезать паузы без речи</label>'+
+  (RS.cut?'<select class="ed-s" id="ed-pkeep">'+pkOpts.map(function(v){return '<option value="'+v+'"'+(v===RS.pauseKeep?' selected':'')+'>Оставлять паузы: '+v+' сек</option>'}).join('')+'</select>':'')+
+  '<select class="ed-s" id="ed-mm"><option value="none"'+(RS.mm==='none'?' selected':'')+'>Без музыки</option><option value="lib"'+(RS.mm==='lib'?' selected':'')+'>Музыка из библиотеки</option><option value="own"'+(RS.mm==='own'?' selected':'')+'>Своя музыка</option></select>'+
+  (RS.mm==='lib'?'<select class="ed-s" id="ed-mood">'+['Энергичная','Спокойная','Тренд','Без слов'].map(function(m){return '<option'+(m===RS.mood?' selected':'')+'>'+m+'</option>'}).join('')+'</select>':'')+
+  (RS.mm==='own'?'<label class="ed-s" style="display:block;cursor:pointer;text-align:center;font-weight:700;color:var(--accent)"><i class="fa-solid fa-upload"></i> '+(RS.musFile?esc(RS.musFile.name):'Загрузить MP3, WAV, M4A')+'<input type="file" id="ed-own" accept="audio/*,.mp3,.wav,.m4a,.aac" style="display:none"></label>':'')+
+  '<select class="ed-s" id="ed-dur">'+[15,30,45,60].map(function(d){return '<option value="'+d+'"'+(d===RS.dur?' selected':'')+'>Длительность до '+d+' сек</option>'}).join('')+'</select></div>'+
+  '<div class="ed-l">Порядок клипов'+cl+'</div>'+
+  '<div class="ed-l">ИИ-промпт для правки<textarea id="ed-note" rows="3" placeholder="Например: «вырежи фрагменты без речи, оставив 1 сек» или «сделай динамичнее»"></textarea><div class="ed-ai-chips">'+edTips+'</div></div>'+
+  '<button type="button" class="btn-accent" id="ed-apply" style="justify-content:center">Применить правки и пересобрать</button>';
+}
+function edTl(){
+  var r=RS.res;if(!r||!$('#ed-tl'))return;
+  $('#ed-tl').innerHTML='<div class="ed-row">'+r.segs.map(function(s,i){return '<div class="ed-seg" style="flex:'+s.len+';background-image:url('+s.th+')" title="'+esc(s.name)+'"><span>'+(i+1)+' · '+rsT(Math.round(s.len))+'</span></div>'}).join('')+'</div>'+
+  '<div class="ed-trk'+(RS.sub?'':' off')+'"><i class="fa-solid fa-font"></i>Текст: '+esc(RS.hook||'по умолчанию')+'</div><div class="ed-trk aud'+(RS.mus?'':' off')+'"><i class="fa-solid fa-music"></i>'+(RS.mus?(RS.mm==='own'?'своя: '+esc(RS.musFile.name):esc(RS.mood)):'без музыки')+'</div><div class="ed-head" id="ed-head"></div>';
+  $('#ed-info').textContent=rsT(Math.round(r.dur))+' · '+RW+'×'+RH+' · '+r.ext.toUpperCase()+(RS.cut?' · вырезано пауз: '+r.cut+(r.cutSec?' ('+r.cutSec.toFixed(1)+' с)':''):'');
+  $('#ed-rev').textContent='Правок осталось: '+RS.rev+' из 2';$('#ed-apply').disabled=RS.rev<1;
+}
+function edVideo(){
+  var v=$('#ed-v'),r=RS.res;v.src=r.url;v.onloadedmetadata=function(){if(v.duration===Infinity){v.currentTime=1e7;v.ontimeupdate=function(){v.ontimeupdate=edTick;v.currentTime=0}}};v.ontimeupdate=edTick;
+  v.play().catch(function(){});
+}
+function edTick(){
+  var v=$('#ed-v'),r=RS.res;if(!v||!r)return;var p=Math.min(1,v.currentTime/r.dur);
+  $('#ed-seek').value=Math.round(p*1000);$('#ed-t').textContent=rsT(Math.floor(v.currentTime))+' / '+rsT(Math.round(r.dur));
+  var h=$('#ed-head'),tl=$('#ed-tl');if(h&&tl)h.style.left='calc(1.25rem + '+p+' * (100% - 2.5rem))';
+  $('#ed-pp i').className='fa-solid fa-'+(v.paused?'play':'pause');
+}
+function edOpen(){
+  if(!RS.res)return;
+  var e=$('#ed');
+  if(!e){e=document.createElement('div');e.id='ed';e.className='ed';document.body.appendChild(e);
+    e.addEventListener('click',edClick);e.addEventListener('input',edInput);e.addEventListener('change',edInput)}
+  e.innerHTML='<div class="ed-bg" data-edx></div><div class="ed-box" role="dialog" aria-label="Монтажёр"><div class="ed-top"><b><i class="fa-solid fa-clapperboard"></i>Монтажёр</b><span class="ed-info" id="ed-info"></span><span class="ed-rev" id="ed-rev"></span><button type="button" class="ed-x" data-edx aria-label="Закрыть">×</button></div>'+
+  '<div class="ed-main"><div class="ed-stage"><div class="ed-ph" id="ed-ph"><video id="ed-v" playsinline loop></video><canvas id="ed-live"></canvas><div class="rs-wm"><span>ЧЕРНОВИК · CREATORS.KZ</span><span>ЧЕРНОВИК · CREATORS.KZ</span><span>ЧЕРНОВИК · CREATORS.KZ</span></div><div class="ed-busy"><span id="ed-bt">Собираем…</span><div class="ed-bb"><i id="ed-bp"></i></div></div></div>'+
+  '<div class="ed-ctl"><button type="button" id="ed-pp" aria-label="Пуск"><i class="fa-solid fa-pause"></i></button><input type="range" id="ed-seek" min="0" max="1000" value="0"><span id="ed-t">0:00</span><button type="button" id="ed-mute" aria-label="Звук"><i class="fa-solid fa-volume-high"></i></button></div></div>'+
+  '<div class="ed-side" id="ed-side">'+edSide()+'</div></div><div class="ed-tl" id="ed-tl"></div>'+
+  '<div class="ed-foot"><button type="button" class="btn-line" data-edx>Закрыть</button><button type="button" class="btn-accent" id="ed-pay">Оплатить и скачать</button></div></div>';
+  e.classList.add('open');document.body.style.overflow='hidden';edVideo();edTl();
+}
+function edClose(){var e=$('#ed');if(e){e.classList.remove('open');var v=$('#ed-v');if(v)v.pause()}document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')edClose()});
+function edClick(e){
+  var q=function(s){return e.target.closest(s)},v=$('#ed-v');
+  if(q('[data-edx]')){edClose();return}
+  if(q('#ed-pp')){v.paused?v.play():v.pause();return}
+  if(q('#ed-mute')){v.muted=!v.muted;$('#ed-mute i').className='fa-solid fa-volume-'+(v.muted?'xmark':'high');return}
+  var tl=q('#ed-tl');if(tl&&RS.res){var r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-r.left-20)/(r.width-40)));v.currentTime=p*RS.res.dur;return}
+  var s=q('[data-edst]');if(s){RS.style=s.dataset.edst;$('#ed-side').innerHTML=edSide();return}
+  var c=q('[data-edcol]');if(c){RS.subColor=c.dataset.edcol;$('#ed-side').innerHTML=edSide();return}
+  var m=q('[data-edmv]');if(m){var a=m.dataset.edmv.split('|'),i=+a[0],j=i+ +a[1];if(j>=0&&j<RS.files.length){var x=RS.files[i];RS.files[i]=RS.files[j];RS.files[j]=x;$('#ed-side').innerHTML=edSide()}return}
+  var d=q('[data-eddel]');if(d){RS.files=RS.files.filter(function(f){return f.id!==+d.dataset.eddel});$('#ed-side').innerHTML=edSide();return}
+  var tp=q('[data-edtip]');if(tp){var nt=$('#ed-note');if(nt){var cur=nt.value.trim();nt.value=cur?(cur.replace(/[.,;]+$/,'')+'. '+tp.dataset.edtip):tp.dataset.edtip;nt.focus()}return}
+  if(q('#ed-apply')){edApply();return}
+  if(q('#ed-pay')){edClose();rsSubmit()}
+}
+function edInput(e){
+  var id=e.target.id;
+  if(id==='ed-seek'){var v=$('#ed-v');v.currentTime=e.target.value/1000*RS.res.dur}
+  else if(id==='ed-hook')RS.hook=e.target.value;
+  else if(id==='ed-sub')RS.sub=e.target.checked;
+  else if(id==='ed-cut'){RS.cut=e.target.checked;$('#ed-side').innerHTML=edSide()}
+  else if(id==='ed-pkeep')RS.pauseKeep=+e.target.value;
+  else if(id==='ed-mm'){rsSetMM(e.target.value);$('#ed-side').innerHTML=edSide()}
+  else if(id==='ed-own'){rsOwn(e.target.files[0])}
+  else if(id==='ed-mood')RS.mood=e.target.value;
+  else if(id==='ed-dur')RS.dur=+e.target.value;
+}
+async function edApply(){
+  if(RS.rev<1||RS.busy)return;
+  var n=$('#ed-note').value.trim();if(n){RS.notes.push(n);rsParsePrompt(n,true)}
+  RS.rev--;RS.busy=true;var ph=$('#ed-ph'),v=$('#ed-v');v.pause();ph.classList.add('busy');$('#ed-apply').disabled=true;
+  try{
+    var r=await rnMake($('#ed-live'),function(p,l){$('#ed-bt').textContent=l;$('#ed-bp').style.width=Math.round(p*100)+'%'});
+    URL.revokeObjectURL(RS.res.url);RS.res=r;RS.pv=null;edVideo();
+  }catch(err){RS.rev++;alert('Не удалось пересобрать: '+(err&&err.message||'ошибка'))}
+  RS.busy=false;ph.classList.remove('busy');if($('#ed-hook'))$('#ed-side').innerHTML=edSide();edTl();rsPaint();
+  var h=$('#rs-hook');if(h)h.value=RS.hook;
 }
 
 /* ===== 4. ПРЕИМУЩЕСТВА ===== */
@@ -1157,7 +1581,7 @@ var crFilter='all';
 function reelsCasesAndReviews(){
   var casesHtml=CASES.map(function(c,idx){
     return '<div class="cr-item">'+
-      '<button type="button" class="cr-card" onclick="openCasePreview('+idx+')" aria-label="Смотреть кейс: '+esc(c.tag)+' — '+esc(c.title)+'">'+
+      '<button type="button" class="cr-card" onclick="openCasePreview('+idx+')" aria-label="Смотреть кейс: '+esc(c.tag)+': '+esc(c.title)+'">'+
         (c.video?'<video src="'+esc(c.video)+'" muted loop playsinline preload="metadata"></video>':caseScene(c.id))+
         '<span class="cr-badge" style="background:'+c.tagBg+'">'+esc(c.tag)+'</span>'+
         '<span class="cr-play"><i class="fa-solid fa-play"></i></span>'+
@@ -1251,10 +1675,10 @@ function useCaseStyle(st,cap){
 }
 
 /* ===== МОДАЛЬНОЕ ОКНО «ОСТАВИТЬ ОТЗЫВ» (ОБНОВЛЕНО ПО ИЗОБРАЖЕНИЮ 2) ===== */
-var rvRating=0,rvHover=0,rvFile=null;
+var rvRating=0,rvHover=0;
 
 function openReviewModal(){
-  rvRating=0;rvHover=0;rvFile=null;
+  rvRating=0;rvHover=0;
   var stars='';
   for(var i=1;i<=5;i++){
     stars+='<button type="button" class="rf-star" data-star="'+i+'" aria-label="Оценка '+i+' из 5"><i class="fa-regular fa-star"></i></button>';
@@ -1262,7 +1686,7 @@ function openReviewModal(){
   openModal(
     '<div class="rf-head">'+
       '<h3>Оставить отзыв</h3>'+
-      '<p>Расскажите, как прошла работа с нами. При желании добавьте ролик для кейса.</p>'+
+      '<p>Расскажите, как прошла работа с нами. При желании добавьте ссылку на ролик для кейса.</p>'+
     '</div>'+
     '<form id="rf-form" novalidate>'+
       '<div class="g2">'+
@@ -1285,12 +1709,12 @@ function openReviewModal(){
       '</div>'+
       '<div class="rf-box">'+
         '<div class="rf-box-h">Добавить ролик в кейсы <span class="rf-opt">Необязательно</span></div>'+
-        '<p class="rf-box-d">Прикрепите видео или укажите ссылку на публикацию</p>'+
-        '<div class="rf-vid-row">'+
-          '<label class="rf-attach"><i class="fa-solid fa-paperclip"></i><span>Прикрепить видео</span><input type="file" id="rf-file" accept="video/mp4,video/quicktime,video/*"></label>'+
-          '<input type="url" class="rf-vid-in" id="rf-vlink" name="video_link" placeholder="Ссылка на ролик">'+
-        '</div>'+
-        '<div class="rf-file-tag" id="rf-ftag"><i class="fa-solid fa-film"></i><span id="rf-fname"></span><button type="button" id="rf-fclear" aria-label="Удалить файл">×</button></div>'+
+        '<p class="rf-box-d">Вставьте ссылку на опубликованный ролик (Instagram, TikTok, YouTube, Google Drive). Файлы не загружаем.</p>'+
+        '<input type="url" class="rf-vid-in full" id="rf-vlink" name="video_link" placeholder="https://instagram.com/reel/…">'+
+        '<div style="margin-top:.85rem"><label class="rf-lbl" for="rf-cat" style="margin-bottom:.35rem">Категория или хештег</label>'+
+        '<input type="text" class="rf-vid-in full" id="rf-cat" name="category" maxlength="30" placeholder="Например: Кофейня или #кофейня">'+
+        '<div class="rf-cat-chips" id="rf-cat-chips">'+['Кофейня','Барбершоп','Фитнес-клуб','Салон красоты','Ресторан','Блогер'].map(function(c){return '<button type="button" class="rf-cat-chip" data-cat="'+c+'">'+c+'</button>'}).join('')+'</div>'+
+        '<small class="rf-hint">Покажем на карточке кейса, как метку на превью</small></div>'+
       '</div>'+
       '<div class="rf-f">'+
         '<label class="rf-lbl" for="rf-prof">Ссылка на ваш профиль <span class="rf-opt">Необязательно</span></label>'+
@@ -1299,7 +1723,7 @@ function openReviewModal(){
       '</div>'+
       '<div class="rf-checks">'+
         '<label class="rf-ck"><input type="checkbox" id="rf-ok-name" name="allow_name"><span>Разрешаю опубликовать отзыв с моим именем</span></label>'+
-        '<label class="rf-ck"><input type="checkbox" id="rf-ok-case" name="allow_case"><span>Разрешаю использовать прикреплённый ролик в разделе «Кейсы»</span></label>'+
+        '<label class="rf-ck"><input type="checkbox" id="rf-ok-case" name="allow_case"><span>Разрешаю использовать ролик по ссылке в разделе «Кейсы»</span></label>'+
       '</div>'+
       '<p class="rf-err" id="rf-err"></p>'+
       '<button type="submit" class="rf-submit">Отправить отзыв</button>'+
@@ -1326,14 +1750,14 @@ function initReviewModal(){
     });
     wrap.addEventListener('mouseleave',function(){rvHover=0;paintStars()});
   }
-  var fi=$('#rf-file'),ft=$('#rf-ftag'),fn=$('#rf-fname'),fc=$('#rf-fclear');
-  if(fi){
-    fi.addEventListener('change',function(){
-      rvFile=fi.files&&fi.files[0]?fi.files[0]:null;
-      if(rvFile){fn.textContent=rvFile.name+' ('+rsMB(rvFile.size)+')';ft.classList.add('show')}
-      else{ft.classList.remove('show')}
+  var cw=$('#rf-cat-chips'),ci=$('#rf-cat');
+  if(cw&&ci){
+    cw.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cat]');if(!b)return;
+      ci.value=b.dataset.cat;
+      [].forEach.call(cw.children,function(x){x.classList.toggle('on',x===b)});
     });
-    fc.addEventListener('click',function(){rvFile=null;fi.value='';ft.classList.remove('show')});
+    ci.addEventListener('input',function(){[].forEach.call(cw.children,function(x){x.classList.toggle('on',x.dataset.cat===ci.value)})});
   }
   var form=$('#rf-form');
   if(form){
@@ -1351,14 +1775,14 @@ function initReviewModal(){
         company:$('#rf-comp').value.trim(),
         rating:rvRating,
         text:text,
-        video_file:rvFile?rvFile.name:'',
         video_link:$('#rf-vlink').value.trim(),
+        category:$('#rf-cat').value.trim(),
         profile:$('#rf-prof').value.trim(),
         allow_name:$('#rf-ok-name').checked?'да':'нет',
         allow_case:$('#rf-ok-case').checked?'да':'нет',
         date:new Date().toISOString()
       };
-      var doneHtml='<div class="okmsg"><div style="font-size:2.75rem;margin-bottom:.5rem">✅</div><b style="font-size:1.2rem;display:block;margin-bottom:.4rem">Спасибо за отзыв!</b><p class="lead" style="margin-bottom:1.25rem">Мы получили ваш отзыв'+(rvFile||payload.video_link?' и материал для кейса':'')+'. После модерации он появится на сайте.</p><button type="button" class="btn-accent" onclick="closeModal()">Закрыть</button></div>';
+      var doneHtml='<div class="okmsg"><div style="font-size:2.75rem;margin-bottom:.5rem">✅</div><b style="font-size:1.2rem;display:block;margin-bottom:.4rem">Спасибо за отзыв!</b><p class="lead" style="margin-bottom:1.25rem">Мы получили ваш отзыв'+(payload.video_link?' и материал для кейса':'')+'. После модерации он появится на сайте.</p><button type="button" class="btn-accent" onclick="closeModal()">Закрыть</button></div>';
       if(LEAD_URL){
         fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
           .then(function(r){if(!r.ok)throw 0;$('#md-in').innerHTML=doneHtml})
@@ -1379,14 +1803,30 @@ function reelsFaq(){
     ['Что со скидкой 5% за кейсы?','Если вы разрешили, готовый ролик может появиться в разделе «Кейсы». Если не разрешили, он нигде не публикуется.'],
     ['Как хранятся мои материалы?','Исходники и готовые ролики хранятся 30 дней на сервисах облачной видеообработки, затем удаляются.']
   ];
-  return '<section class="card-panel faq"><div class="kicker"><i></i><b>Вопросы</b></div><h3>Частые вопросы</h3>'+Q.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('')+'<div class="faq-wa"><div><b>Остались вопросы или нужен нестандартный монтаж?</b><p>Напишите нам в WhatsApp — ответим за 10 минут в рабочее время.</p></div><a href="https://wa.me/77071771199" target="_blank" rel="noopener" class="btn-wa"><i class="fa-brands fa-whatsapp" style="font-size:1rem"></i>Написать в WhatsApp</a></div></section>';
+  return '<section class="card-panel faq"><div class="kicker"><i></i><b>Вопросы</b></div><h3>Частые вопросы</h3>'+Q.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('')+'<div class="faq-wa"><div><b>Остались вопросы или нужен нестандартный монтаж?</b><p>Напишите нам в WhatsApp, ответим за 10 минут в рабочее время.</p></div><a href="https://wa.me/77071771199" target="_blank" rel="noopener" class="btn-wa"><i class="fa-brands fa-whatsapp" style="font-size:1rem"></i>Написать в WhatsApp</a></div></section>';
 }
 
 /* ===== ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ ===== */
 function initStudio(){
   var f=$('#rs-file'),dz=$('#rs-drop');if(!f)return;
   function bind(id,k,ev){var el=$(id);if(el.type==='checkbox')el.checked=RS[k];else el.value=RS[k];el.addEventListener(ev||'input',function(){RS[k]=el.type==='checkbox'?el.checked:(el.tagName==='SELECT'&&k==='dur'?+el.value:el.value);rsPaint()})}
-  bind('#rs-task','task');bind('#rs-hook','hook');bind('#rs-dur','dur','change');bind('#rs-lang','lang','change');bind('#rs-sub','sub','change');bind('#rs-mus','mus','change');
+  bind('#rs-task','task');bind('#rs-hook','hook');bind('#rs-dur','dur','change');bind('#rs-lang','lang','change');bind('#rs-sub','sub','change');bind('#rs-cut','cut','change');
+  $('#rs-task').addEventListener('input',function(){rsParsePrompt(RS.task,false);rsSyncPromptChips();rsPaint()});
+  [].forEach.call(document.querySelectorAll('[data-prompt]'),function(b){
+    b.onclick=function(){
+      var ta=$('#rs-task'),p=b.dataset.prompt,cur=ta.value.trim(),escP=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('(?:^|[.,;]\\s*)'+escP+'(?=\\s*(?:[.,;]|$))','i');
+      if(re.test(cur)){
+        ta.value=cur.replace(re,'').replace(/^[.,;\s]+|[.,;\s]+$/g,'').replace(/\s*[.,;]\s*[.,;]+/g,'. ');
+      }else{
+        ta.value=cur?(cur.replace(/[.,;]+$/,'')+'. '+p):p;
+      }
+      RS.task=ta.value;
+      rsParsePrompt(RS.task,false);
+      rsSyncPromptChips();
+      rsPaint();
+      ta.focus();
+    };
+  });
   f.addEventListener('change',function(){rsAdd(f.files);f.value=''});
   ['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('over')})});
   ['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('over')})});
@@ -1397,6 +1837,8 @@ function initStudio(){
   [].forEach.call(document.querySelectorAll('[data-tip]'),function(b){b.onclick=function(){var t=$('#rs-edt');t.value=(t.value.trim()?t.value.trim().replace(/[.]$/,'')+'. ':'')+b.dataset.tip;t.focus()}});
   [].forEach.call(document.querySelectorAll('[data-col]'),function(b){b.onclick=function(){RS.subColor=b.dataset.col;rsPaint()}});
   [].forEach.call(document.querySelectorAll('[data-mood]'),function(b){b.onclick=function(){RS.mood=b.dataset.mood;rsPaint()}});
+  [].forEach.call(document.querySelectorAll('[data-mm]'),function(b){b.onclick=function(){rsSetMM(b.dataset.mm);rsPaint()}});
+  var ow=$('#rs-own');ow.onchange=function(){rsOwn(ow.files[0]);ow.value=''};$('#rs-own-x').onclick=function(){rsOwn(null)};
   $('#rs-go').onclick=rsSubmit;
   $('#rs-mk').onclick=function(){rsBuild()};
   $('#rs-pl').onclick=rsPlay;
@@ -1404,15 +1846,15 @@ function initStudio(){
   $('#rs-e2').onclick=function(){rsEdit('clip')};
   var mb=$('#mb-btn');
   if(mb)mb.onclick=function(){if(RS.stage===2)rsSubmit();else if(!RS.files.length){go('rs-drop');rsLoadDemo()}else rsBuild()};
-  RS.pv=null;RS.ck='';rsPaint();
+  rsParsePrompt(RS.task,false);rsSyncPromptChips();RS.pv=null;RS.ck='';rsPaint();
 }
 
 function syncRoleCopy(role){
   var sub=$('#pg-role-sub'),task=$('#rs-task'),hook=$('#rs-hook');
   if(sub)sub.textContent=role==='blogger'?'Сервис для блогеров и экспертов':'Сервис для бизнеса и брендов';
   if(task)task.placeholder=role==='blogger'
-    ?'Что должно получиться? Например: динамичный влог из поездки или экспертный разбор без пауз'
-    :'Что должно получиться? Например: динамичный ролик про кофейню с акцией';
+    ?'Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи фрагменты без речи, оставив секунду, сделай динамичнее»'
+    :'Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи паузы, оставь 1 сек, добавь энергичную музыку»';
   if(hook)hook.placeholder=role==='blogger'?'Например: 3 ошибки, которые делают все':'Например: Утро начинается здесь';
 }
 document.addEventListener('rolechange',function(e){syncRoleCopy(e.detail.role)});
@@ -1432,12 +1874,17 @@ window.addEventListener('resize',updateMobBar);
 function renderPage(){
   $('#view').innerHTML='<div class="fade">'+reelsHero()+reelsStudio()+reelsSubs()+reelsBen()+reelsCasesAndReviews()+reelsFaq()+'</div>';
   initStudio();
+  rsubPaint();
   applyCrFilter(crFilter);
 }
 
+document.addEventListener('input',function(e){if(e.target.id==='rsc-rng')rsubSet(+e.target.value)});
+
 document.addEventListener('click',function(e){
-  var sub=e.target.closest('[data-sub]');
-  if(sub){var a=sub.dataset.sub.split('|');openSubModal(rlName(a[0],+a[1]));return}
+  var md=e.target.closest('[data-rsc-mode]');if(md){RSUB.mode=md.dataset.rscMode;rsubPaint();return}
+  var st=e.target.closest('[data-rsc-step]');if(st){rsubSet(RSUB.n+(+st.dataset.rscStep));return}
+  var sv=e.target.closest('[data-rsc-set]');if(sv){rsubSet(+sv.dataset.rscSet);return}
+  if(e.target.closest('[data-rsc-go]')){openSubModal();return}
   var tab=e.target.closest('[data-cr-tab]');
   if(tab){applyCrFilter(tab.dataset.crTab);return}
 });

@@ -536,6 +536,58 @@ dialog.lm::backdrop{background:rgba(26,26,26,.55);backdrop-filter:blur(4px)}
 .ed-ai-chips button{border:1px solid rgba(var(--accent-rgb),.2);background:#FBF9FA;color:#374151;font:600 .66rem 'Montserrat',sans-serif;padding:.24rem .55rem;border-radius:999px;cursor:pointer;transition:all .15s;text-transform:none;letter-spacing:0}
 .ed-ai-chips button:hover{border-color:var(--accent);color:var(--accent);background:#fff}
 
+
+/* ===== ПРАВКИ v10 ===== */
+/* подсказки в одну строку */
+.rs-tipbar{display:flex;align-items:center;gap:.7rem;margin-top:.85rem;min-width:0}
+.rs-tipbar-l,.ed-tipbar>span{flex:none;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9ca3af}
+.rs-ai-chips,.rs-tips,.ed-ai-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(156,28,79,.25) transparent;padding-bottom:.4rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.rs-ai-chips{margin-top:0;flex:1;min-width:0}
+.rs-ai-chips>*,.rs-tips>button,.ed-ai-chips>button{flex:none;white-space:nowrap}
+.ed-tipbar{margin-top:.8rem}.ed-tipbar>span{display:block;margin-bottom:.5rem}
+.ed-ai-chips{margin-top:0}
+/* монтажёр: больше воздуха */
+.ed-main{grid-template-columns:minmax(0,1fr) 24rem}
+.ed-side{padding:1.4rem 1.6rem;gap:1.75rem}
+.ed-l{line-height:1.35}
+.ed-l input[type=text],.ed-l select,.ed-l textarea,.ed-s{margin-top:.6rem;padding:.72rem .95rem}
+.ed-l .ed-s{margin-top:.85rem}
+.ed-l textarea{line-height:1.5}
+.ed-sts{gap:.65rem;margin-top:.65rem}.ed-st{padding:.75rem .8rem}
+.ed-ck{margin-top:.85rem;gap:.65rem}
+.ed-colrow{display:flex;gap:.65rem;align-items:center;margin-top:1rem;font-size:.8rem;font-weight:600;text-transform:none;letter-spacing:0;color:#1A1A1A}
+.ed-cl{margin-top:.6rem;padding:.6rem .75rem;gap:.6rem}.ed-cl button{width:1.8rem;height:1.8rem}
+#ed-apply{margin-top:.35rem}
+.ed-tl{padding:1rem 1.25rem .85rem}
+.ed-row{height:3.5rem}.ed-trk{margin-top:.6rem;height:1.7rem}
+.ed-foot{padding:1rem 1.25rem}
+/* цена в студии */
+.rs-calc{margin:-.2rem 0 1rem;padding:.75rem .9rem;border-radius:.9rem;background:#F8F7F5;font-size:.74rem;color:#6b7280;display:flex;flex-direction:column;gap:.4rem}
+.rs-calc div{display:flex;justify-content:space-between;gap:.6rem}.rs-calc b{color:#1A1A1A;font-weight:800;white-space:nowrap}.rs-calc small{color:var(--accent);font-weight:600}
+/* калькулятор */
+.rsc-nin{font:900 2.75rem 'Montserrat',sans-serif;color:var(--accent);width:4.4ch;min-width:0;border:0;border-bottom:2px dashed rgba(var(--accent-rgb),.35);background:transparent;padding:0;letter-spacing:-.04em;line-height:1.1;-moz-appearance:textfield;appearance:textfield}
+.rsc-nin::-webkit-outer-spin-button,.rsc-nin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rsc-nin:focus{outline:0;border-bottom-style:solid}
+.rsc-hint{font-size:.7rem;color:#9ca3af;margin:.6rem 0 0;line-height:1.4}
+.rsc-pers{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;padding-top:.4rem}
+@media(max-width:560px){.rsc-pers{grid-template-columns:1fr 1fr}}
+.rsc-per{position:relative;padding:.75rem .7rem;border-radius:1rem;border:1px solid rgba(var(--accent-rgb),.2);background:#fff;text-align:left;cursor:pointer;font:600 .8rem 'Montserrat',sans-serif;color:#1A1A1A;display:flex;flex-direction:column;gap:.25rem;transition:all .2s}
+.rsc-per b{font-size:.92rem;font-weight:800}
+.rsc-per em{position:absolute;top:-.6rem;right:.55rem;font-style:normal;font-size:.62rem;font-weight:800;background:#15803d;color:#fff;padding:.12rem .5rem;border-radius:99px}
+.rsc-per small{font-size:.66rem;color:#6b7280;font-weight:600;line-height:1.35}.rsc-per small s{color:#9ca3af}
+.rsc-per:hover{border-color:var(--accent)}.rsc-per.on{border-color:var(--accent);background:var(--accent-light,#F3E4EA);box-shadow:0 0 0 1px var(--accent)}
+.rsc-oldline{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem}.rsc-oldline s{font-size:1.1rem;font-weight:700;color:#9ca3af}
+.rsc-oldline em{font-style:normal;font-size:.7rem;font-weight:800;background:#DCFCE7;color:#15803d;padding:.15rem .55rem;border-radius:99px}
+.rsc-tot{background:#fff;border:1px solid rgba(var(--accent-rgb),.25);border-radius:1rem;padding:.6rem 1rem}.rsc-tot .rsc-row{border:0;padding:.3rem 0}.rsc-tot .rsc-row b{font-size:1rem}
+/* отзыв / видео */
+.rf-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.25rem}
+@media(max-width:560px){.rf-kinds{grid-template-columns:1fr}}
+.rf-kind{text-align:left;border:1.5px solid #E5E7EB;border-radius:14px;background:#fff;padding:.85rem .9rem;cursor:pointer;font-family:'Montserrat',sans-serif;display:flex;flex-direction:column;gap:.25rem;transition:all .2s}
+.rf-kind i{color:var(--accent);font-size:1.05rem;margin-bottom:.2rem}.rf-kind b{font-size:.85rem;font-weight:800;color:#1A1A1A}.rf-kind span{font-size:.7rem;color:#6b7280;font-weight:500;line-height:1.35}
+.rf-kind:hover{border-color:var(--accent)}.rf-kind.on{border-color:var(--accent);background:#FDF2F6;box-shadow:0 0 0 1px var(--accent)}
+.rf-or{font-size:.75rem;color:#9ca3af;font-weight:600}
+.rf-vid-row .rf-vid-in{flex:1;min-width:160px}
+.cr-cta-b{display:flex;gap:.6rem;flex-wrap:wrap}
 </style>
 </head>
 <body class="antialiased">
@@ -845,16 +897,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
 /* ===== ЗАЯВКА НА ПОДПИСКУ ===== */
 var RS_PRICE={auto:{1:1990,5:8950,10:16900,15:23850},pro:{1:4990,5:22500,10:45000,15:60000}};
 /* Цена за ролик зависит от объёма. В точках 5/10/15 совпадает с прежними пакетами */
-var RSUB_RATE={auto:[[15,1590],[10,1690],[5,1790],[1,1990]],pro:[[15,4000],[10,4500],[5,4500],[1,4990]]};
-var RSUB={mode:'auto',n:10,min:5,max:30};
+var RSUB_RATE={auto:[[30,1490],[15,1590],[10,1690],[5,1790],[1,1990]],pro:[[30,3700],[15,4000],[10,4500],[5,4500],[1,4990]]};
+var RSUB={mode:'auto',n:10,min:5,max:30,cap:500,months:1};
+var RSUB_DISC={1:0,3:.05,6:.10,12:.15};
 function rsubRate(m,n){var r=RSUB_RATE[m];for(var i=0;i<r.length;i++)if(n>=r[i][0])return r[i][1];return r[r.length-1][1]}
-function rsubCalc(m,n){var rate=rsubRate(m,n),total=rate*n,base=RS_PRICE[m][1]*n;return{rate:rate,total:total,save:base-total}}
-function rsubName(m,n){return (m==='auto'?'Автомонтаж':'С монтажёром')+' · '+n+' роликов, '+rsubCalc(m,n).total.toLocaleString('ru-RU')+' ₸/мес'}
+function rsubCalc(m,n,mo){
+  mo=mo||RSUB.months;
+  var rate=rsubRate(m,n),vol=rate*n,d=RSUB_DISC[mo]||0,month=d?Math.round(vol*(1-d)/10)*10:vol,base=RS_PRICE[m][1]*n;
+  return{rate:rate,vol:vol,disc:d,months:mo,month:month,perRoll:Math.round(month/n),total:month*mo,base:base,save:base-month}
+}
+function rsubName(m,n){var c=rsubCalc(m,n);return (m==='auto'?'Автомонтаж':'С монтажёром')+' · '+n+' роликов/мес · '+c.months+' мес · '+c.month.toLocaleString('ru-RU')+' ₸/мес (всего '+c.total.toLocaleString('ru-RU')+' ₸)'}
 
 function openSubModal(){
   var m=RSUB.mode,n=RSUB.n,c=rsubCalc(m,n),f=function(x){return x.toLocaleString('ru-RU')+' ₸'};
   openModal('<div class="lead-f"><div class="kicker"><i></i><b>Подписка</b></div><h3>Оформите подписку на Reels</h3>'+
-    '<div class="rsc-sum" style="background:#F8F7F5;border-radius:1rem;padding:.9rem 1.1rem;margin-bottom:1.1rem;font-size:.85rem"><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Формат</span><b>'+(m==='auto'?'Автомонтаж':'С монтажёром')+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Роликов в месяц</span><b>'+n+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Итого в месяц</span><b style="color:var(--accent)">'+f(c.total)+'</b></div></div>'+
+    '<div class="rsc-sum" style="background:#F8F7F5;border-radius:1rem;padding:.9rem 1.1rem;margin-bottom:1.1rem;font-size:.85rem"><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Формат</span><b>'+(m==='auto'?'Автомонтаж':'С монтажёром')+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Роликов в месяц</span><b>'+n+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Срок</span><b>'+c.months+' мес'+(c.disc?' · −'+Math.round(c.disc*100)+'%':'')+'</b></div><div class="rsc-row" style="border:0;padding:.2rem 0"><span>Итого в месяц</span><b style="color:var(--accent)">'+f(c.month)+'</b></div>'+(c.months>1?'<div class="rsc-row" style="border:0;padding:.2rem 0"><span>К оплате за весь срок</span><b>'+f(c.total)+'</b></div>':'')+'</div>'+
     '<form onsubmit="sendLead(event)">'+
     '<input type="hidden" name="pk" value="'+esc(rsubName(m,n))+'">'+
     '<div class="g2"><label class="fl"><span>Имя *</span><input name="nm" required></label><label class="fl"><span>Телефон / WhatsApp *</span><input name="ph" type="tel" required placeholder="+7"></label></div>'+
@@ -905,7 +962,7 @@ function setHeroMode(m){
 function reelsHero(){
   return '<section class="nh" id="top"><nav class="bc" aria-label="Навигация"><a href="/">Главная</a><i>›</i><a href="/services">Сервисы</a><i>›</i><b>ИИ-монтаж Reels</b></nav><div class="nh-grid"><div>'+
     '<h1>Автоматический монтаж <em>ваших Reels</em></h1>'+
-    '<p class="nh-lead">Загрузите видео и фото, а ИИ вырежет паузы, добавит текст и музыку и соберёт вертикальный ролик 9:16.</p>'+
+    '<p class="nh-lead">Загрузите видео и фото, а ИИ вырежет паузы, добавит текст и вашу музыку и соберёт вертикальный ролик 9:16.</p>'+
     '<p class="nh-free"><b>Первая сборка бесплатно.</b> Платите только за готовый ролик, от 1 990 ₸.</p>'+
     '<div class="nh-act"><button type="button" class="btn-accent" onclick="go(\'studio\')">Собрать Reels <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" class="btn-line" onclick="go(\'subs\')">Посмотреть тарифы</button></div></div>'+
     '<div class="hero-demo-wrap">'+
@@ -931,7 +988,7 @@ function reelsHero(){
 
 /* ===== 2. СТУДИЯ ЗАКАЗА ===== */
 var RS_ST=[['dyn','Динамичный','Быстрые склейки, крупные субтитры','bolt'],['min','Минимализм','Плавные переходы, чистые титры','leaf'],['exp','Экспертный','Говорящая голова, без пауз','microphone'],['pro','Промо','Продукт, цены, яркий призыв','tag']];
-var RS={files:[],mode:'auto',qty:1,cases:false,notes:[],style:'dyn',subColor:'accent',mood:'Энергичная',dur:30,lang:'Русский',sub:true,mus:true,mm:'lib',musFile:null,cut:true,pauseKeep:0.3,res:null,task:'',hook:'',msg:'',busy:false,done:null,uid:0,pv:null,ck:'',stage:0,built:0,rev:2,sec:0,play:0,cur:0,tm:0,bt:0,payMethod:'kaspi'};
+var RS={files:[],mode:'auto',qty:1,cases:false,notes:[],style:'dyn',subColor:'accent',mood:'Энергичная',dur:30,lang:'Русский',sub:true,mus:false,mm:'none',musFile:null,cut:true,pauseKeep:0.3,res:null,task:'',hook:'',msg:'',busy:false,done:null,uid:0,pv:null,ck:'',stage:0,built:0,rev:2,sec:0,play:0,cur:0,tm:0,bt:0,payMethod:'kaspi'};
 var RS_BS=['Проверяем файлы…','Составляем план монтажа…','Вырезаем паузы…','Собираем ролик…'];
 
 function rsT(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
@@ -943,7 +1000,15 @@ function rsStats(){
   else if(sz>1073741824)err='Общий объём больше 1 ГБ ('+rsMB(sz)+'). Уберите лишнее.';
   return {cnt:RS.files.length,sec:sec,sz:sz,err:err};
 }
-function rsPrice(){var p=RS_PRICE[RS.mode][1];return RS.cases?Math.round(p*.95/10)*10:p}
+/* Цена = длительность × ставка за секунду + число файлов × ставка за файл.
+   Стандартный ролик (30 сек, 4 файла) = 1 990 ₸ / 4 990 ₸ */
+var RS_RATE={auto:{sec:45,file:160},pro:{sec:105,file:460}};
+function rsFiles(){return Math.max(1,RS.files.length)}
+function rsParts(m,d,n){var r=RS_RATE[m||RS.mode];d=d||RS.dur;n=n||rsFiles();return{s:Math.round(r.sec*d/10)*10,f:r.file*n,n:n,d:d}}
+function rsCost(m,d,n){var p=rsParts(m,d,n);return p.s+p.f}
+function rsBase(){return rsCost(RS.mode)}
+function rsPlF(n){var a=n%10,b=n%100;return b>10&&b<15?'файлов':a===1?'файл':a>1&&a<5?'файла':'файлов'}
+function rsPrice(){var p=rsBase();return RS.cases?Math.round(p*.95/10)*10:p}
 
 function reelsStudio(){
   return `<section class="card-panel rs" id="studio"><div class="kicker"><i></i><b>Студия монтажа</b></div><h3>Соберите свой Reels</h3><div class="rs-grid"><div>
@@ -954,24 +1019,22 @@ function reelsStudio(){
     <div class="rs-ai-box">
       <textarea id="rs-task" rows="3" maxlength="500" placeholder="Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи фрагменты без речи, оставив секунду, сделай динамичнее»"></textarea>
       <div class="rs-ai-bar">
-        <span class="rs-ai-hint"><i class="fa-solid fa-wand-magic-sparkles"></i>ИИ понимает команды по паузам, титрам, темпу, языку и музыке</span>
+        <span class="rs-ai-hint"><i class="fa-solid fa-wand-magic-sparkles"></i>ИИ понимает команды по паузам, титрам, темпу и языку</span>
         <span><span id="rs-task-cnt">0</span>/500</span>
       </div>
     </div>
-    <div class="rs-ai-chips" id="rs-ai-chips">${[
+    <div class="rs-tipbar"><span class="rs-tipbar-l">Подсказки</span><div class="rs-ai-chips" id="rs-ai-chips">${[
       'Создай субтитры ко всему ролику',
-      'Вырежи фрагменты без речи, оставив 1 сек',
-      'Сделай динамичные склейки под бит',
-      'Убери все паузы и тишину',
-      'Спокойная фоновая музыка',
-      'Без музыки, только оригинальный звук'
-    ].map(function(p){return '<button type="button" class="rs-ai-chip" data-prompt="'+p+'"><i class="fa-solid fa-plus" style="font-size:.6rem"></i>'+p+'</button>'}).join('')}</div>
+      'Вырежи паузы, оставив 1 сек',
+      'Сделай динамичнее',
+      'Без музыки'
+    ].map(function(p){return '<button type="button" class="rs-ai-chip" data-prompt="'+p+'"><i class="fa-solid fa-plus" style="font-size:.6rem"></i>'+p+'</button>'}).join('')}</div></div>
     <div class="rs-ai-parsed" id="rs-ai-parsed"></div>
     <label class="fl" style="margin:.95rem 0 0"><span>Заголовок / хук на экране <small style="display:inline;font-weight:500;color:#9ca3af">(по желанию)</small></span><input id="rs-hook" maxlength="60" placeholder="Например: Утро начинается здесь"></label></div>
   <div class="rs-step rs-lk"><div class="rs-t"><span id="st-n3" class="done"><i class="fa-solid fa-check" style="font-size:.7rem"></i></span><b>Стиль и оформление</b></div><div class="rs-styles">${RS_ST.map(function(s){return '<button type="button" class="rs-st" data-st="'+s[0]+'"><i class="fa-solid fa-'+s[3]+'"></i><b>'+s[1]+'</b><span>'+s[2]+'</span></button>'}).join('')}</div>
     <div class="rs-opts"><label class="rs-opt">Длительность <select id="rs-dur"><option value="15">15 сек</option><option value="30">30 сек</option><option value="45">45 сек</option><option value="60">60 сек</option></select></label>
     <label class="rs-opt">Язык <select id="rs-lang"><option>Русский</option><option>Казахский</option></select></label>
-    <label class="rs-opt"><input type="checkbox" id="rs-sub">Текст на экране</label><div class="rs-opt rs-mmg">Музыка <button type="button" class="rs-mood" data-mm="none">Без музыки</button><button type="button" class="rs-mood" data-mm="lib">Из библиотеки</button><button type="button" class="rs-mood" data-mm="own">Своя</button></div><label class="rs-opt"><input type="checkbox" id="rs-cut">Вырезать паузы</label></div>
+    <label class="rs-opt"><input type="checkbox" id="rs-sub">Текст на экране</label><div class="rs-opt rs-mmg">Музыка <button type="button" class="rs-mood" data-mm="none">Без музыки</button><button type="button" class="rs-mood" data-mm="own"><i class="fa-solid fa-upload" style="font-size:.65rem"></i>Загрузить свою</button></div><label class="rs-opt"><input type="checkbox" id="rs-cut">Вырезать паузы</label></div>
     <div class="rs-sub-ext" id="rs-sub-ext">
       <div class="rs-ext-g" id="rs-col-wrap"><span>Акцент титров:</span>
         <button type="button" class="rs-sw" data-col="accent" style="background:#9C1C4F" aria-label="Бордовый"></button>
@@ -979,9 +1042,6 @@ function reelsStudio(){
         <button type="button" class="rs-sw" data-col="white" style="background:#ffffff" aria-label="Белый"></button>
       </div>
       <div class="rs-ext-g" id="rs-own-g"><span>Своя музыка:</span><label class="rs-mood" style="cursor:pointer"><i class="fa-solid fa-upload" style="font-size:.65rem"></i><span id="rs-own-n">Загрузить MP3, WAV, M4A</span><input type="file" id="rs-own" accept="audio/*,.mp3,.wav,.m4a,.aac" style="display:none"></label><button type="button" class="rs-lnk" id="rs-own-x" style="display:none">Убрать</button></div>
-      <div class="rs-ext-g" id="rs-mood-wrap"><span>Музыка:</span>
-        ${['Энергичная','Спокойная','Тренд','Без слов'].map(function(m){return '<button type="button" class="rs-mood" data-mood="'+m+'"><i class="fa-solid fa-music" style="font-size:.65rem"></i>'+m+'</button>'}).join('')}
-      </div>
     </div></div>
   <div class="rs-step"><div class="rs-t"><span id="st-n4" class="done"><i class="fa-solid fa-check" style="font-size:.7rem"></i></span><b>Как собрать</b></div><div class="rs-modes">
     <button type="button" class="rs-mode" data-md="auto"><b>Автомонтаж</b><strong>1 990 ₸ <small>/ ролик</small></strong>
@@ -996,9 +1056,10 @@ function reelsStudio(){
     <p id="rs-cap"></p></div>
   <div class="rs-box" id="rs-box">
     <div class="rs-price"><div><b id="rs-pm"></b><span id="rs-pn"></span></div><strong id="rs-pr"></strong></div>
+    <div class="rs-calc" id="rs-calc"></div>
     <label class="rs-dsc" id="rs-dsc"><input type="checkbox" id="rs-cs"><span><b>Скидка 5%</b>, если разрешите показать готовый ролик в разделе «Кейсы» на сайте. Без разрешения ролик нигде не публикуется.</span></label>
     <button type="button" class="btn-accent" id="rs-mk" style="width:100%;justify-content:center"><i class="fa-solid fa-wand-magic-sparkles"></i>Создать Reels · бесплатно</button>
-    <div class="rs-ed" id="rs-ed"><button type="button" class="btn-accent" style="width:100%;justify-content:center;margin-bottom:.7rem" onclick="edOpen()"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>Открыть монтажёр</button><div class="rs-edh"><b>ИИ-правки</b><span id="rs-rev"></span></div><label class="fl"><textarea id="rs-edt" rows="4" maxlength="300" placeholder="Напишите команду для ИИ. Например: «вырежи паузы, оставив 1 сек», «сделай динамичнее», «без музыки»"></textarea></label><div class="rs-tips">${['Сделай динамичнее','Вырежи паузы, оставив 1 сек','Создай субтитры ко всему ролику','Спокойная музыка','Без музыки','Убрать паузы'].map(function(t){return '<button type="button" data-tip="'+t+'">+ '+t+'</button>'}).join('')}</div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn-line" id="rs-e1">Отправить правку</button><button type="button" class="btn-line" id="rs-e2">Заменить кадр</button></div><button type="button" class="rs-lnk" onclick="rsReset()">Начать заново</button></div>
+    <div class="rs-ed" id="rs-ed"><button type="button" class="btn-accent" style="width:100%;justify-content:center;margin-bottom:.7rem" onclick="edOpen()"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>Открыть монтажёр</button><div class="rs-edh"><b>ИИ-правки</b><span id="rs-rev"></span></div><label class="fl"><textarea id="rs-edt" rows="4" maxlength="300" placeholder="Напишите команду для ИИ. Например: «вырежи паузы, оставив 1 сек», «сделай динамичнее», «без музыки»"></textarea></label><div class="rs-tips">${['Сделай динамичнее','Вырежи паузы, оставив 1 сек','Создай субтитры ко всему ролику','Без музыки'].map(function(t){return '<button type="button" data-tip="'+t+'">+ '+t+'</button>'}).join('')}</div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn-line" id="rs-e1">Отправить правку</button><button type="button" class="btn-line" id="rs-e2">Заменить кадр</button></div><button type="button" class="rs-lnk" onclick="rsReset()">Начать заново</button></div>
     <button type="button" class="btn-accent" id="rs-go" disabled style="width:100%;justify-content:center;margin-top:.75rem">Оплатить и скачать</button><div class="rs-prog" id="rs-prog"><i></i></div><p class="rs-err" id="rs-err"></p>
     <p class="disc">Нажимая кнопку, вы соглашаетесь с <a href="/legal#privacy-policy" style="text-decoration:underline">политикой конфиденциальности</a> и передачей материалов сервисам облачной видеообработки (хранение 30 дней).</p></div></aside></div>
     <div class="trust-strip">
@@ -1053,16 +1114,19 @@ function rsPaint(){
   [].forEach.call(document.querySelectorAll('[data-md]'),function(b){b.classList.toggle('on',b.dataset.md===RS.mode)});
   [].forEach.call(document.querySelectorAll('[data-col]'),function(b){b.classList.toggle('on',b.dataset.col===RS.subColor)});
   [].forEach.call(document.querySelectorAll('[data-mood]'),function(b){b.classList.toggle('on',b.dataset.mood===RS.mood)});
-  var ext=$('#rs-sub-ext'),cw=$('#rs-col-wrap'),mw=$('#rs-mood-wrap');
+  var ext=$('#rs-sub-ext'),cw=$('#rs-col-wrap'),mw=null;
   if(cw)cw.style.display=RS.sub?'flex':'none';
-  if(mw)mw.style.display=RS.mm==='lib'?'flex':'none';
   var og=$('#rs-own-g');if(og){og.style.display=RS.mm==='own'?'flex':'none';$('#rs-own-n').textContent=RS.musFile?RS.musFile.name:'Загрузить MP3, WAV, M4A';$('#rs-own-x').style.display=RS.musFile?'':'none'}
   [].forEach.call(document.querySelectorAll('[data-mm]'),function(b){b.classList.toggle('on',b.dataset.mm===RS.mm)});
   if(ext)ext.style.display=(RS.sub||RS.mm!=='none')?'flex':'none';
 
-  var p0=RS_PRICE[RS.mode][1],p=rsPrice();
+  var p0=rsBase(),p=rsPrice();
   $('#rs-pm').textContent=(RS.mode==='auto'?'Автомонтаж':'С монтажёром')+' · 1 ролик';
   $('#rs-pn').textContent=RS.cases?'Скидка 5% учтена · 2 правки включены':'2 правки включены';
+  var pt=rsParts(RS.mode),rt=RS_RATE[RS.mode],cq=$('#rs-calc');
+  if(cq)cq.innerHTML='<div><span>Длительность: '+RS.dur+' сек × '+rt.sec+' ₸</span><b>'+pt.s.toLocaleString('ru-RU')+' ₸</b></div><div><span>'+pt.n+' '+rsPlF(pt.n)+' × '+rt.file+' ₸</span><b>'+pt.f.toLocaleString('ru-RU')+' ₸</b></div>'+(RS.files.length?'':'<small>Добавьте файлы — цена пересчитается</small>');
+  [].forEach.call(document.querySelectorAll('[data-md]'),function(b){var sg=b.querySelector('strong');if(sg)sg.innerHTML=rsCost(b.dataset.md).toLocaleString('ru-RU')+' ₸ <small>/ ролик</small>'});
+  var dsel=$('#rs-dur');if(dsel&&+dsel.value!==RS.dur)dsel.value=RS.dur;
   $('#rs-pr').innerHTML=(RS.cases?'<span class="rs-old">'+p0.toLocaleString('ru-RU')+' ₸</span>':'')+p.toLocaleString('ru-RU')+' ₸';
   $('#rs-dsc').style.display=RS.built?'none':'';
 
@@ -1157,12 +1221,6 @@ function rsParsePrompt(txt,isPartial){
 
   if(/без\s+музык|убер[иь]\s+музык|только\s+оригинальн/i.test(t)){
     rsSetMM('none');tags.push('🔇 Без музыки');
-  }else if(/спокойн[а-яё]*(?:\s+фонов[а-яё]*)?\s+музык|тих[а-яё]*\s+музык/i.test(t)){
-    rsSetMM('lib');RS.mood='Спокойная';tags.push('🎵 Музыка: спокойная');
-  }else if(/тренд[а-яё]*\s+музык/i.test(t)){
-    rsSetMM('lib');RS.mood='Тренд';tags.push('🎵 Музыка: тренд');
-  }else if(/энергичн[а-яё]*\s+музык|под\s+бит/i.test(t)){
-    rsSetMM('lib');RS.mood='Энергичная';tags.push('🎵 Музыка: под бит');
   }
 
   if(/динамич|быстр|под\s+бит|резк/i.test(t)){RS.style='dyn';tags.push('⚡ Темп: динамичный')}
@@ -1229,14 +1287,15 @@ function setPayMethod(m){
 }
 function rsSubmit(){
   if(RS.busy||RS.stage!==2)return;
-  var s=RS_ST.filter(function(x){return x[0]===RS.style})[0][1],p=rsPrice(),p0=RS_PRICE[RS.mode][1];
+  var s=RS_ST.filter(function(x){return x[0]===RS.style})[0][1],p=rsPrice(),p0=rsBase();
   var qrSvg='<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#fff"/><path d="M4 4h18v18H4zm4 4v10h10V8zm2 2h6v6h-6zM38 4h18v18H38zm4 4v10h10V8zm2 2h6v6h-6zM4 38h18v18H4zm4 4v10h10V42zm2 2h6v6h-6zM26 6h4v4h-4zm4 8h4v8h-4zm-4 12h8v4h-8zm12 0h6v6h-6zm10 0h8v4h-8zM26 34h6v6h-6zm12 4h6v6h-6zm10-4h8v8h-8zM26 46h4v10h-4zm8 4h8v6h-8zm12-2h10v8H46z" fill="#1A1A1A"/></svg>';
   openModal(
     '<div class="rf-head"><h3>Оплата и скачивание</h3><p>После оплаты водяной знак снимется и начнётся рендер в Full HD 1080×1920.</p></div>'+
     '<div class="ck-sum">'+
       '<div class="ck-row"><span>Тариф</span><b>'+(RS.mode==='auto'?'Автомонтаж':'С монтажёром')+'</b></div>'+
       '<div class="ck-row"><span>Стиль и формат</span><b>'+esc(s)+' · '+RS.dur+' сек · '+esc(RS.lang)+'</b></div>'+
-      '<div class="ck-row"><span>Оформление</span><b>'+(RS.sub?'Субтитры':'Без титров')+' · '+(RS.mus?esc(RS.mood):'Без музыки')+'</b></div>'+
+      '<div class="ck-row"><span>Файлов в ролике</span><b>'+rsFiles()+'</b></div>'+
+      '<div class="ck-row"><span>Оформление</span><b>'+(RS.sub?'Субтитры':'Без титров')+' · '+(RS.mus?'Своя музыка':'Без музыки')+'</b></div>'+
       (RS.cases?'<div class="ck-row" style="color:var(--accent)"><span>Скидка за публикацию в кейсах</span><b>−5% (−'+(p0-p).toLocaleString('ru-RU')+' ₸)</b></div>':'')+
       '<div class="ck-tot"><span>К оплате</span><strong>'+p.toLocaleString('ru-RU')+' ₸</strong></div>'+
     '</div>'+
@@ -1283,21 +1342,26 @@ function rsSubmit(){
 
 /* ===== 3. ПОДПИСКА (КАЛЬКУЛЯТОР) ===== */
 function reelsSubs(){
-  return '<section class="card-panel rsub" id="subs"><div class="kicker"><i></i><b>Подписка</b></div><h3>Нужно много роликов? Посчитайте свою подписку</h3><p class="lead">Выберите формат и сколько роликов в месяц нужно. Чем больше объём, тем ниже цена за ролик.</p>'+
+  var per=[1,3,6,12].map(function(mo){return '<button type="button" class="rsc-per" data-rsc-mo="'+mo+'"></button>'}).join('');
+  return '<section class="card-panel rsub" id="subs"><div class="kicker"><i></i><b>Подписка</b></div><h3>Нужно много роликов? Посчитайте свою подписку</h3><p class="lead">Выберите формат, количество роликов и срок. Чем больше объём и дольше срок, тем ниже цена за ролик.</p>'+
   '<div class="rsc"><div class="rsc-l">'+
     '<div><span class="rsc-lbl">Формат</span><div class="rsc-mode">'+
       '<button type="button" class="rsc-m on" data-rsc-mode="auto">Автомонтаж<small>ИИ собирает ролик сам</small></button>'+
       '<button type="button" class="rsc-m" data-rsc-mode="pro">С монтажёром<small>Живой монтажёр доводит результат</small></button></div></div>'+
     '<div><span class="rsc-lbl">Сколько роликов в месяц</span>'+
-      '<div class="rsc-cnt"><div class="rsc-num"><b id="rsc-n">10</b><span>роликов</span></div><div class="rsc-step"><button type="button" data-rsc-step="-1" aria-label="Меньше">−</button><button type="button" data-rsc-step="1" aria-label="Больше">+</button></div></div>'+
+      '<div class="rsc-cnt"><div class="rsc-num"><input type="number" class="rsc-nin" id="rsc-n" min="1" max="'+RSUB.cap+'" value="10" inputmode="numeric" aria-label="Количество роликов в месяц"><span>роликов</span></div><div class="rsc-step"><button type="button" data-rsc-step="-1" aria-label="Меньше">−</button><button type="button" data-rsc-step="1" aria-label="Больше">+</button></div></div>'+
       '<input type="range" class="rsc-rng" id="rsc-rng" min="'+RSUB.min+'" max="'+RSUB.max+'" step="1" value="10" aria-label="Количество роликов в месяц">'+
-      '<div class="rsc-scale"><span>'+RSUB.min+'</span><span>10</span><span>15</span><span>20</span><span>25</span><span>'+RSUB.max+'</span></div>'+
-      '<div class="rsc-chips">'+[5,10,15,20,30].map(function(v){return '<button type="button" class="rsc-chip" data-rsc-set="'+v+'">'+v+'</button>'}).join('')+'</div></div>'+
-    '<div><span class="rsc-lbl">Скидка за объём</span><div class="rsc-tiers" id="rsc-tiers"></div></div>'+
+      '<div class="rsc-scale"><span>'+RSUB.min+'</span><span>10</span><span>15</span><span>20</span><span>25</span><span>'+RSUB.max+'+</span></div>'+
+      '<div class="rsc-chips">'+[5,10,15,20,30].map(function(v){return '<button type="button" class="rsc-chip" data-rsc-set="'+v+'">'+v+'</button>'}).join('')+'<button type="button" class="rsc-chip" data-rsc-own><i class="fa-solid fa-pen" style="font-size:.65rem;margin-right:.3rem"></i>Своё число</button></div>'+
+      '<p class="rsc-hint">Нужно больше 30? Введите своё число в поле выше, до '+RSUB.cap+' роликов в месяц.</p></div>'+
+    '<div><span class="rsc-lbl">Срок подписки</span><div class="rsc-pers">'+per+'</div></div>'+
+    '<div><span class="rsc-lbl">Скидка за объём</span><div class="rsc-tiers" id="rsc-tiers"></div><p class="rsc-hint">Цены указаны за стандартный ролик: до 30 сек и до 4 файлов.</p></div>'+
   '</div>'+
   '<div class="rsc-r"><h4>Ваша подписка</h4>'+
-    '<div class="rsc-pr"><b id="rsc-total">0 ₸</b><span>в месяц</span></div>'+
+    '<div><div class="rsc-oldline"><s id="rsc-old"></s><em id="rsc-badge"></em></div>'+
+    '<div class="rsc-pr"><b id="rsc-total">0 ₸</b><span>в месяц</span></div></div>'+
     '<div><div class="rsc-row"><span>Цена за ролик</span><b id="rsc-rate">0 ₸</b></div><div class="rsc-row"><span>Разово это стоило бы</span><b id="rsc-base">0 ₸</b></div><div class="rsc-row"><span>Экономия в месяц</span><b class="sv" id="rsc-save">0 ₸</b></div></div>'+
+    '<div class="rsc-tot" id="rsc-tot-row"><div class="rsc-row"><span id="rsc-tot-l">К оплате</span><b id="rsc-tot">0 ₸</b></div><div class="rsc-row"><span>Экономия за весь срок</span><b class="sv" id="rsc-saveall">0 ₸</b></div></div>'+
     '<button type="button" class="btn-accent" data-rsc-go>Оформить подписку</button>'+
     '<p class="rsub-note" style="margin:0"><i class="fa-regular fa-calendar-check"></i>Ролики можно тратить в любой день месяца, неиспользованные переносятся на 14 дней.</p>'+
   '</div></div></section>';
@@ -1305,17 +1369,27 @@ function reelsSubs(){
 
 function rsubPaint(){
   var f=function(x){return x.toLocaleString('ru-RU')+' ₸'},m=RSUB.mode,n=RSUB.n,c=rsubCalc(m,n),g=function(id){return document.getElementById(id)};
-  if(!g('rsc-n'))return;
-  g('rsc-n').textContent=n;
-  g('rsc-total').textContent=f(c.total);g('rsc-rate').textContent=f(c.rate);
-  g('rsc-base').textContent=f(RS_PRICE[m][1]*n);g('rsc-save').textContent=f(Math.max(0,c.save));
-  var r=g('rsc-rng');r.value=n;r.style.setProperty('--p',((n-RSUB.min)/(RSUB.max-RSUB.min)*100)+'%');
+  var inp=g('rsc-n');if(!inp)return;
+  if(document.activeElement!==inp)inp.value=n;
+  g('rsc-total').textContent=f(c.month);g('rsc-rate').textContent=f(c.perRoll);
+  g('rsc-old').textContent=f(c.base);g('rsc-badge').textContent='−'+Math.max(0,Math.round((1-c.month/c.base)*100))+'%';
+  g('rsc-base').textContent=f(c.base);g('rsc-save').textContent=f(Math.max(0,c.save));
+  g('rsc-tot-row').style.display=c.months>1?'':'none';
+  g('rsc-tot-l').textContent='К оплате за '+c.months+' мес';g('rsc-tot').textContent=f(c.total);g('rsc-saveall').textContent=f(Math.max(0,c.base*c.months-c.total));
+  var r=g('rsc-rng'),pc=Math.max(0,Math.min(100,(n-RSUB.min)/(RSUB.max-RSUB.min)*100));r.value=Math.min(n,RSUB.max);r.style.setProperty('--p',pc+'%');
   [].forEach.call(document.querySelectorAll('[data-rsc-mode]'),function(b){b.classList.toggle('on',b.dataset.rscMode===m)});
+  var presets=[5,10,15,20,30];
   [].forEach.call(document.querySelectorAll('[data-rsc-set]'),function(b){b.classList.toggle('on',+b.dataset.rscSet===n)});
-  var tiers=[[1,'1–4'],[5,'от 5'],[10,'от 10'],[15,'от 15']],cur=0;tiers.forEach(function(x,i){if(n>=x[0])cur=i});
+  var oc=document.querySelector('[data-rsc-own]');if(oc)oc.classList.toggle('on',presets.indexOf(n)<0);
+  [].forEach.call(document.querySelectorAll('[data-rsc-mo]'),function(b){
+    var mo=+b.dataset.rscMo,cc=rsubCalc(m,n,mo);
+    b.classList.toggle('on',mo===RSUB.months);
+    b.innerHTML='<b>'+mo+' мес</b>'+(cc.disc?'<em>−'+Math.round(cc.disc*100)+'%</em>':'')+'<small>'+(cc.disc?'<s>'+f(cc.vol)+'</s> ':'')+f(cc.month)+' / мес</small>';
+  });
+  var tiers=[[1,'1–4'],[5,'от 5'],[10,'от 10'],[15,'от 15'],[30,'от 30']],cur=0;tiers.forEach(function(x,i){if(n>=x[0])cur=i});
   g('rsc-tiers').innerHTML=tiers.map(function(x,i){return '<span class="rsc-tier'+(i===cur?' on':'')+'">'+x[1]+' · '+f(rsubRate(m,x[0]))+'</span>'}).join('');
 }
-function rsubSet(n){RSUB.n=Math.max(RSUB.min,Math.min(RSUB.max,n));rsubPaint()}
+function rsubSet(n){n=Math.round(+n)||1;RSUB.n=Math.max(1,Math.min(RSUB.cap,n));rsubPaint()}
 
 
 /* ===== РЕАЛЬНЫЙ МОНТАЖ В БРАУЗЕРЕ (canvas + WebAudio + MediaRecorder) ===== */
@@ -1437,8 +1511,8 @@ async function rnMake(cv,onP){
 }
 
 
-/* ===== МУЗЫКА: без музыки / из библиотеки / своя ===== */
-function rsMusSync(){RS.mus=RS.mm==='lib'||(RS.mm==='own'&&!!RS.musFile)}
+/* ===== МУЗЫКА: без музыки / только своя ===== */
+function rsMusSync(){RS.mus=RS.mm==='own'&&!!RS.musFile}
 function rsSetMM(m){RS.mm=m;rsMusSync()}
 function rsOwn(f){
   if(f&&f.size>20*1048576){alert('Файл больше 20 МБ. Выберите трек поменьше.');return}
@@ -1455,21 +1529,20 @@ function edSide(){
   var edTips=['Вырежи паузы, оставив 1 сек','Создай субтитры ко всему ролику','Сделай динамичнее','Без музыки'].map(function(t){return '<button type="button" data-edtip="'+t+'">+ '+t+'</button>'}).join('');
   return '<label class="ed-l">Заголовок / хук на экране<input type="text" id="ed-hook" maxlength="60" value="'+esc(RS.hook)+'" placeholder="Утро начинается здесь"></label>'+
   '<div class="ed-l">Стиль<div class="ed-sts">'+st+'</div></div>'+
-  '<div class="ed-l">Параметры<label class="ed-ck"><input type="checkbox" id="ed-sub"'+(RS.sub?' checked':'')+'>Показывать текст / субтитры</label><div style="display:flex;gap:.4rem;align-items:center;margin-top:.3rem">Цвет акцента '+sw+'</div>'+
+  '<div class="ed-l">Параметры<label class="ed-ck"><input type="checkbox" id="ed-sub"'+(RS.sub?' checked':'')+'>Показывать текст / субтитры</label><div class="ed-colrow">Цвет акцента '+sw+'</div>'+
   '<label class="ed-ck"><input type="checkbox" id="ed-cut"'+(RS.cut?' checked':'')+'>Вырезать паузы без речи</label>'+
   (RS.cut?'<select class="ed-s" id="ed-pkeep">'+pkOpts.map(function(v){return '<option value="'+v+'"'+(v===RS.pauseKeep?' selected':'')+'>Оставлять паузы: '+v+' сек</option>'}).join('')+'</select>':'')+
-  '<select class="ed-s" id="ed-mm"><option value="none"'+(RS.mm==='none'?' selected':'')+'>Без музыки</option><option value="lib"'+(RS.mm==='lib'?' selected':'')+'>Музыка из библиотеки</option><option value="own"'+(RS.mm==='own'?' selected':'')+'>Своя музыка</option></select>'+
-  (RS.mm==='lib'?'<select class="ed-s" id="ed-mood">'+['Энергичная','Спокойная','Тренд','Без слов'].map(function(m){return '<option'+(m===RS.mood?' selected':'')+'>'+m+'</option>'}).join('')+'</select>':'')+
+  '<select class="ed-s" id="ed-mm"><option value="none"'+(RS.mm==='none'?' selected':'')+'>Без музыки</option><option value="own"'+(RS.mm==='own'?' selected':'')+'>Своя музыка</option></select>'+
   (RS.mm==='own'?'<label class="ed-s" style="display:block;cursor:pointer;text-align:center;font-weight:700;color:var(--accent)"><i class="fa-solid fa-upload"></i> '+(RS.musFile?esc(RS.musFile.name):'Загрузить MP3, WAV, M4A')+'<input type="file" id="ed-own" accept="audio/*,.mp3,.wav,.m4a,.aac" style="display:none"></label>':'')+
-  '<select class="ed-s" id="ed-dur">'+[15,30,45,60].map(function(d){return '<option value="'+d+'"'+(d===RS.dur?' selected':'')+'>Длительность до '+d+' сек</option>'}).join('')+'</select></div>'+
+  '<select class="ed-s" id="ed-dur">'+[15,30,45,60].map(function(d){return '<option value="'+d+'"'+(d===RS.dur?' selected':'')+'>До '+d+' сек · '+rsCost(RS.mode,d).toLocaleString('ru-RU')+' ₸</option>'}).join('')+'</select></div>'+
   '<div class="ed-l">Порядок клипов'+cl+'</div>'+
-  '<div class="ed-l">ИИ-промпт для правки<textarea id="ed-note" rows="3" placeholder="Например: «вырежи фрагменты без речи, оставив 1 сек» или «сделай динамичнее»"></textarea><div class="ed-ai-chips">'+edTips+'</div></div>'+
+  '<div class="ed-l">ИИ-промпт для правки<textarea id="ed-note" rows="3" placeholder="Например: «вырежи фрагменты без речи, оставив 1 сек» или «сделай динамичнее»"></textarea><div class="ed-tipbar"><span>Подсказки</span><div class="ed-ai-chips">'+edTips+'</div></div></div>'+
   '<button type="button" class="btn-accent" id="ed-apply" style="justify-content:center">Применить правки и пересобрать</button>';
 }
 function edTl(){
   var r=RS.res;if(!r||!$('#ed-tl'))return;
   $('#ed-tl').innerHTML='<div class="ed-row">'+r.segs.map(function(s,i){return '<div class="ed-seg" style="flex:'+s.len+';background-image:url('+s.th+')" title="'+esc(s.name)+'"><span>'+(i+1)+' · '+rsT(Math.round(s.len))+'</span></div>'}).join('')+'</div>'+
-  '<div class="ed-trk'+(RS.sub?'':' off')+'"><i class="fa-solid fa-font"></i>Текст: '+esc(RS.hook||'по умолчанию')+'</div><div class="ed-trk aud'+(RS.mus?'':' off')+'"><i class="fa-solid fa-music"></i>'+(RS.mus?(RS.mm==='own'?'своя: '+esc(RS.musFile.name):esc(RS.mood)):'без музыки')+'</div><div class="ed-head" id="ed-head"></div>';
+  '<div class="ed-trk'+(RS.sub?'':' off')+'"><i class="fa-solid fa-font"></i>Текст: '+esc(RS.hook||'по умолчанию')+'</div><div class="ed-trk aud'+(RS.mus?'':' off')+'"><i class="fa-solid fa-music"></i>'+(RS.mus?'своя: '+esc(RS.musFile.name):'без музыки')+'</div><div class="ed-head" id="ed-head"></div>';
   $('#ed-info').textContent=rsT(Math.round(r.dur))+' · '+RW+'×'+RH+' · '+r.ext.toUpperCase()+(RS.cut?' · вырезано пауз: '+r.cut+(r.cutSec?' ('+r.cutSec.toFixed(1)+' с)':''):'');
   $('#ed-rev').textContent='Правок осталось: '+RS.rev+' из 2';$('#ed-apply').disabled=RS.rev<1;
 }
@@ -1492,9 +1565,10 @@ function edOpen(){
   '<div class="ed-main"><div class="ed-stage"><div class="ed-ph" id="ed-ph"><video id="ed-v" playsinline loop></video><canvas id="ed-live"></canvas><div class="rs-wm"><span>ЧЕРНОВИК · CREATORS.KZ</span><span>ЧЕРНОВИК · CREATORS.KZ</span><span>ЧЕРНОВИК · CREATORS.KZ</span></div><div class="ed-busy"><span id="ed-bt">Собираем…</span><div class="ed-bb"><i id="ed-bp"></i></div></div></div>'+
   '<div class="ed-ctl"><button type="button" id="ed-pp" aria-label="Пуск"><i class="fa-solid fa-pause"></i></button><input type="range" id="ed-seek" min="0" max="1000" value="0"><span id="ed-t">0:00</span><button type="button" id="ed-mute" aria-label="Звук"><i class="fa-solid fa-volume-high"></i></button></div></div>'+
   '<div class="ed-side" id="ed-side">'+edSide()+'</div></div><div class="ed-tl" id="ed-tl"></div>'+
-  '<div class="ed-foot"><button type="button" class="btn-line" data-edx>Закрыть</button><button type="button" class="btn-accent" id="ed-pay">Оплатить и скачать</button></div></div>';
+  '<div class="ed-foot"><button type="button" class="btn-line" data-edx>Закрыть</button><button type="button" class="btn-accent" id="ed-pay">Оплатить и скачать · '+rsPrice().toLocaleString('ru-RU')+' ₸</button></div></div>';
   e.classList.add('open');document.body.style.overflow='hidden';edVideo();edTl();
 }
+function edPrice(){var b=$('#ed-pay');if(b)b.textContent='Оплатить и скачать · '+rsPrice().toLocaleString('ru-RU')+' ₸'}
 function edClose(){var e=$('#ed');if(e){e.classList.remove('open');var v=$('#ed-v');if(v)v.pause()}document.body.style.overflow=''}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')edClose()});
 function edClick(e){
@@ -1506,7 +1580,7 @@ function edClick(e){
   var s=q('[data-edst]');if(s){RS.style=s.dataset.edst;$('#ed-side').innerHTML=edSide();return}
   var c=q('[data-edcol]');if(c){RS.subColor=c.dataset.edcol;$('#ed-side').innerHTML=edSide();return}
   var m=q('[data-edmv]');if(m){var a=m.dataset.edmv.split('|'),i=+a[0],j=i+ +a[1];if(j>=0&&j<RS.files.length){var x=RS.files[i];RS.files[i]=RS.files[j];RS.files[j]=x;$('#ed-side').innerHTML=edSide()}return}
-  var d=q('[data-eddel]');if(d){RS.files=RS.files.filter(function(f){return f.id!==+d.dataset.eddel});$('#ed-side').innerHTML=edSide();return}
+  var d=q('[data-eddel]');if(d){RS.files=RS.files.filter(function(f){return f.id!==+d.dataset.eddel});$('#ed-side').innerHTML=edSide();edPrice();rsPaint();return}
   var tp=q('[data-edtip]');if(tp){var nt=$('#ed-note');if(nt){var cur=nt.value.trim();nt.value=cur?(cur.replace(/[.,;]+$/,'')+'. '+tp.dataset.edtip):tp.dataset.edtip;nt.focus()}return}
   if(q('#ed-apply')){edApply();return}
   if(q('#ed-pay')){edClose();rsSubmit()}
@@ -1520,8 +1594,7 @@ function edInput(e){
   else if(id==='ed-pkeep')RS.pauseKeep=+e.target.value;
   else if(id==='ed-mm'){rsSetMM(e.target.value);$('#ed-side').innerHTML=edSide()}
   else if(id==='ed-own'){rsOwn(e.target.files[0])}
-  else if(id==='ed-mood')RS.mood=e.target.value;
-  else if(id==='ed-dur')RS.dur=+e.target.value;
+  else if(id==='ed-dur'){RS.dur=+e.target.value;edPrice();rsPaint()}
 }
 async function edApply(){
   if(RS.rev<1||RS.busy)return;
@@ -1540,7 +1613,7 @@ function reelsBen(){
   var I='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
     B=[[I+'<circle cx="13" cy="13" r="5"/><circle cx="13" cy="35" r="5"/><path d="M17 16l23 19M17 32L40 13"/></svg>','Без пауз и оговорок','ИИ вырезает тишину и оставляет самые живые моменты'],
       [I+'<rect x="5" y="9" width="38" height="30" rx="5"/><path d="M12 22h12M28 22h8M12 30h8M24 30h12"/></svg>','Субтитры на двух языках','Крупные и читаемые, на русском или казахском'],
-      [I+'<path d="M18 34V10l22-5v24"/><circle cx="12" cy="35" r="6"/><circle cx="34" cy="29" r="6"/></svg>','Музыка и звук','Музыка сама становится тише, когда звучит речь'],
+      [I+'<path d="M18 34V10l22-5v24"/><circle cx="12" cy="35" r="6"/><circle cx="34" cy="29" r="6"/></svg>','Музыка и звук','Ваша музыка сама становится тише, когда звучит речь'],
       [I+'<path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9"/><path d="M18 28l5 5 9-10"/></svg>','Проверка до оплаты','Смотрим формат, звук и объём файлов, пока вы ничего не заплатили']];
   return '<section class="card-panel nh-ben"><h3>Вы снимаете. <em>Мы монтируем.</em></h3><div class="ben-g">'+B.map(function(x){return '<div class="ben"><span class="ben-i">'+x[0]+'</span><div><b>'+x[1]+'</b><p>'+x[2]+'</p></div></div>'}).join('')+'</div></section>';
 }
@@ -1613,8 +1686,8 @@ function reelsCasesAndReviews(){
         '<p class="cr-sub">Смотрите готовые ролики и впечатления от работы с нами</p>'+
       '</div>'+
       '<div class="cr-cta">'+
-        '<button type="button" class="btn-accent" onclick="openReviewModal()">Оставить отзыв</button>'+
-        '<small>Оставить отзыв или предложить ролик в кейсы</small>'+
+        '<button type="button" class="btn-accent" onclick="openReviewModal(\'review\')">Оставить отзыв или видео</button>'+
+        '<small>Можно только отзыв, только видео для кейса или всё вместе</small>'+
       '</div>'+
     '</div>'+
     '<div class="cr-tabs" role="tablist" aria-label="Фильтр кейсов и отзывов">'+
@@ -1630,7 +1703,7 @@ function reelsCasesAndReviews(){
         '<div class="cr-ban-ic"><i class="fa-solid fa-clapperboard"></i></div>'+
         '<div><b>Ваш результат может стать следующим кейсом</b><p>Поделитесь впечатлениями или пришлите свой ролик. Опубликуем с вашего согласия и укажем автора.</p></div>'+
       '</div>'+
-      '<button type="button" class="cr-ban-btn" onclick="openReviewModal()">Оставить отзыв</button>'+
+      '<button type="button" class="cr-ban-btn" onclick="openReviewModal(\'both\')">Отзыв или видео</button>'+
     '</div>'+
   '</section>';
 }
@@ -1677,17 +1750,22 @@ function useCaseStyle(st,cap){
 /* ===== МОДАЛЬНОЕ ОКНО «ОСТАВИТЬ ОТЗЫВ» (ОБНОВЛЕНО ПО ИЗОБРАЖЕНИЮ 2) ===== */
 var rvRating=0,rvHover=0;
 
-function openReviewModal(){
-  rvRating=0;rvHover=0;
+var rvKind='review',rvFile=null;
+function openReviewModal(kind){
+  rvRating=0;rvHover=0;rvFile=null;rvKind=kind||'review';
   var stars='';
   for(var i=1;i<=5;i++){
     stars+='<button type="button" class="rf-star" data-star="'+i+'" aria-label="Оценка '+i+' из 5"><i class="fa-regular fa-star"></i></button>';
   }
+  var kinds=[['review','fa-comment-dots','Отзыв','Расскажите, как прошла работа'],['case','fa-film','Видео для кейса','Пришлите свой ролик, покажем его в кейсах'],['both','fa-star','Отзыв и видео','И то и другое вместе']].map(function(k){
+    return '<button type="button" class="rf-kind" data-kind="'+k[0]+'"><i class="fa-solid '+k[1]+'"></i><b>'+k[2]+'</b><span>'+k[3]+'</span></button>';
+  }).join('');
   openModal(
     '<div class="rf-head">'+
-      '<h3>Оставить отзыв</h3>'+
-      '<p>Расскажите, как прошла работа с нами. При желании добавьте ссылку на ролик для кейса.</p>'+
+      '<h3>Отзыв или видео для кейса</h3>'+
+      '<p>Выберите, чем хотите поделиться: только отзывом, только своим видео или сразу обоими.</p>'+
     '</div>'+
+    '<div class="rf-kinds" id="rf-kinds" role="radiogroup" aria-label="Что отправить">'+kinds+'</div>'+
     '<form id="rf-form" novalidate>'+
       '<div class="g2">'+
         '<div class="rf-f">'+
@@ -1699,35 +1777,39 @@ function openReviewModal(){
           '<input type="text" id="rf-comp" name="company" placeholder="Название проекта">'+
         '</div>'+
       '</div>'+
-      '<div class="rf-f">'+
-        '<div class="rf-lbl">Ваша оценка</div>'+
-        '<div class="rf-stars" id="rf-stars" role="radiogroup" aria-label="Ваша оценка">'+stars+'</div>'+
+      '<div id="rf-blk-review">'+
+        '<div class="rf-f">'+
+          '<div class="rf-lbl">Ваша оценка</div>'+
+          '<div class="rf-stars" id="rf-stars" role="radiogroup" aria-label="Ваша оценка">'+stars+'</div>'+
+        '</div>'+
+        '<div class="rf-f">'+
+          '<label class="rf-lbl" for="rf-text">Отзыв</label>'+
+          '<textarea id="rf-text" name="text" placeholder="Что понравилось и что мы можем улучшить?" required></textarea>'+
+        '</div>'+
       '</div>'+
-      '<div class="rf-f">'+
-        '<label class="rf-lbl" for="rf-text">Отзыв</label>'+
-        '<textarea id="rf-text" name="text" placeholder="Что понравилось и что мы можем улучшить?" required></textarea>'+
-      '</div>'+
-      '<div class="rf-box">'+
-        '<div class="rf-box-h">Добавить ролик в кейсы <span class="rf-opt">Необязательно</span></div>'+
-        '<p class="rf-box-d">Вставьте ссылку на опубликованный ролик (Instagram, TikTok, YouTube, Google Drive). Файлы не загружаем.</p>'+
-        '<input type="url" class="rf-vid-in full" id="rf-vlink" name="video_link" placeholder="https://instagram.com/reel/…">'+
+      '<div class="rf-box" id="rf-blk-case">'+
+        '<div class="rf-box-h"><i class="fa-solid fa-film" style="color:var(--accent)"></i>Ваше видео для кейса</div>'+
+        '<p class="rf-box-d">Загрузите свой ролик или вставьте ссылку на него. Покажем в разделе «Кейсы» после модерации.</p>'+
+        '<div class="rf-vid-row">'+
+          '<label class="rf-attach"><i class="fa-solid fa-cloud-arrow-up"></i>Загрузить видео<input type="file" id="rf-vfile" accept="video/*,.mp4,.mov"></label>'+
+          '<span class="rf-or">или</span>'+
+          '<input type="url" class="rf-vid-in" id="rf-vlink" name="video_link" placeholder="Ссылка: Instagram, TikTok, YouTube">'+
+        '</div>'+
+        '<div class="rf-file-tag" id="rf-ftag"><i class="fa-solid fa-film"></i><span id="rf-fname"></span><button type="button" id="rf-fx" aria-label="Убрать файл">×</button></div>'+
+        '<small class="rf-hint">MP4 или MOV, до 300 МБ</small>'+
         '<div style="margin-top:.85rem"><label class="rf-lbl" for="rf-cat" style="margin-bottom:.35rem">Категория или хештег</label>'+
         '<input type="text" class="rf-vid-in full" id="rf-cat" name="category" maxlength="30" placeholder="Например: Кофейня или #кофейня">'+
-        '<div class="rf-cat-chips" id="rf-cat-chips">'+['Кофейня','Барбершоп','Фитнес-клуб','Салон красоты','Ресторан','Блогер'].map(function(c){return '<button type="button" class="rf-cat-chip" data-cat="'+c+'">'+c+'</button>'}).join('')+'</div>'+
-        '<small class="rf-hint">Покажем на карточке кейса, как метку на превью</small></div>'+
-      '</div>'+
-      '<div class="rf-f">'+
-        '<label class="rf-lbl" for="rf-prof">Ссылка на ваш профиль <span class="rf-opt">Необязательно</span></label>'+
-        '<input type="text" id="rf-prof" name="profile" placeholder="@username или ссылка">'+
-        '<small class="rf-hint">Укажем вас как автора кейса</small>'+
+        '<div class="rf-cat-chips" id="rf-cat-chips">'+['Кофейня','Барбершоп','Фитнес-клуб','Салон красоты','Ресторан','Блогер'].map(function(c){return '<button type="button" class="rf-cat-chip" data-cat="'+c+'">'+c+'</button>'}).join('')+'</div></div>'+
+        '<div style="margin-top:.85rem"><label class="rf-lbl" for="rf-prof">Ссылка на ваш профиль <span class="rf-opt">Необязательно</span></label>'+
+        '<input type="text" class="rf-vid-in full" id="rf-prof" name="profile" placeholder="@username или ссылка"><small class="rf-hint">Укажем вас как автора кейса</small></div>'+
       '</div>'+
       '<div class="rf-checks">'+
-        '<label class="rf-ck"><input type="checkbox" id="rf-ok-name" name="allow_name"><span>Разрешаю опубликовать отзыв с моим именем</span></label>'+
-        '<label class="rf-ck"><input type="checkbox" id="rf-ok-case" name="allow_case"><span>Разрешаю использовать ролик по ссылке в разделе «Кейсы»</span></label>'+
+        '<label class="rf-ck" id="rf-ck-name"><input type="checkbox" id="rf-ok-name" name="allow_name"><span>Разрешаю опубликовать отзыв с моим именем</span></label>'+
+        '<label class="rf-ck" id="rf-ck-case"><input type="checkbox" id="rf-ok-case" name="allow_case"><span>Разрешаю использовать моё видео в разделе «Кейсы»</span></label>'+
       '</div>'+
       '<p class="rf-err" id="rf-err"></p>'+
-      '<button type="submit" class="rf-submit">Отправить отзыв</button>'+
-      '<p class="rf-note">Отзыв и ролик появятся на сайте после модерации</p>'+
+      '<button type="submit" class="rf-submit" id="rf-sub">Отправить</button>'+
+      '<p class="rf-note">Отзыв и видео появятся на сайте после модерации</p>'+
     '</form>','600px');
 
   initReviewModal();
@@ -1741,6 +1823,17 @@ function paintStars(){
   });
 }
 
+function rvKindSet(k){
+  rvKind=k;
+  var hasR=k!=='case',hasC=k!=='review',g=function(id){return document.getElementById(id)};
+  [].forEach.call(document.querySelectorAll('#rf-kinds .rf-kind'),function(b){b.classList.toggle('on',b.dataset.kind===k)});
+  g('rf-blk-review').style.display=hasR?'':'none';
+  g('rf-blk-case').style.display=hasC?'':'none';
+  g('rf-ck-name').style.display=hasR?'':'none';
+  g('rf-ck-case').style.display=hasC?'':'none';
+  g('rf-sub').textContent=k==='review'?'Отправить отзыв':k==='case'?'Отправить видео для кейса':'Отправить отзыв и видео';
+  g('rf-err').classList.remove('show');
+}
 function initReviewModal(){
   var wrap=$('#rf-stars');
   if(wrap){
@@ -1750,6 +1843,16 @@ function initReviewModal(){
     });
     wrap.addEventListener('mouseleave',function(){rvHover=0;paintStars()});
   }
+  var kw=$('#rf-kinds');
+  if(kw)kw.addEventListener('click',function(e){var b=e.target.closest('[data-kind]');if(b)rvKindSet(b.dataset.kind)});
+  var vf=$('#rf-vfile');
+  function paintFile(){var t=$('#rf-ftag');if(rvFile){$('#rf-fname').textContent=rvFile.name;t.classList.add('show')}else t.classList.remove('show')}
+  if(vf)vf.addEventListener('change',function(){
+    var f=vf.files[0];vf.value='';if(!f)return;
+    if(f.size>300*1048576){var er0=$('#rf-err');er0.textContent='Видео больше 300 МБ. Загрузите файл поменьше или вставьте ссылку.';er0.classList.add('show');return}
+    $('#rf-err').classList.remove('show');rvFile=f;paintFile();
+  });
+  var fx=$('#rf-fx');if(fx)fx.addEventListener('click',function(){rvFile=null;paintFile()});
   var cw=$('#rf-cat-chips'),ci=$('#rf-cat');
   if(cw&&ci){
     cw.addEventListener('click',function(e){
@@ -1763,35 +1866,42 @@ function initReviewModal(){
   if(form){
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      var er=$('#rf-err'),name=$('#rf-name').value.trim(),text=$('#rf-text').value.trim();
-      if(!name){er.textContent='Укажите ваше имя.';er.classList.add('show');$('#rf-name').focus();return}
-      if(!rvRating){er.textContent='Пожалуйста, поставьте оценку от 1 до 5 звёзд.';er.classList.add('show');return}
-      if(text.length<5){er.textContent='Напишите пару слов в отзыве.';er.classList.add('show');$('#rf-text').focus();return}
+      var er=$('#rf-err'),name=$('#rf-name').value.trim(),text=$('#rf-text').value.trim(),link=$('#rf-vlink').value.trim();
+      var hasR=rvKind!=='case',hasC=rvKind!=='review';
+      var fail=function(m,el){er.textContent=m;er.classList.add('show');if(el)el.focus()};
+      if(!name){fail('Укажите ваше имя.',$('#rf-name'));return}
+      if(hasR&&!rvRating){fail('Пожалуйста, поставьте оценку от 1 до 5 звёзд.');return}
+      if(hasR&&text.length<5){fail('Напишите пару слов в отзыве.',$('#rf-text'));return}
+      if(hasC&&!rvFile&&!link){fail('Загрузите видео или вставьте ссылку на него.',$('#rf-vlink'));return}
+      if(hasC&&!$('#rf-ok-case').checked){fail('Подтвердите, что разрешаете показать видео в кейсах.');return}
       er.classList.remove('show');
       var payload={
-        type:'review',
+        type:rvKind,
         service:'ИИ-монтаж Reels',
         name:name,
         company:$('#rf-comp').value.trim(),
-        rating:rvRating,
-        text:text,
-        video_link:$('#rf-vlink').value.trim(),
-        category:$('#rf-cat').value.trim(),
-        profile:$('#rf-prof').value.trim(),
-        allow_name:$('#rf-ok-name').checked?'да':'нет',
-        allow_case:$('#rf-ok-case').checked?'да':'нет',
+        rating:hasR?rvRating:'',
+        text:hasR?text:'',
+        video_file:hasC&&rvFile?rvFile.name:'',
+        video_link:hasC?link:'',
+        category:hasC?$('#rf-cat').value.trim():'',
+        profile:hasC?$('#rf-prof').value.trim():'',
+        allow_name:hasR&&$('#rf-ok-name').checked?'да':'нет',
+        allow_case:hasC?'да':'нет',
         date:new Date().toISOString()
       };
-      var doneHtml='<div class="okmsg"><div style="font-size:2.75rem;margin-bottom:.5rem">✅</div><b style="font-size:1.2rem;display:block;margin-bottom:.4rem">Спасибо за отзыв!</b><p class="lead" style="margin-bottom:1.25rem">Мы получили ваш отзыв'+(payload.video_link?' и материал для кейса':'')+'. После модерации он появится на сайте.</p><button type="button" class="btn-accent" onclick="closeModal()">Закрыть</button></div>';
+      var what=rvKind==='review'?'ваш отзыв':rvKind==='case'?'ваше видео для кейса':'ваш отзыв и видео для кейса';
+      var doneHtml='<div class="okmsg"><div style="font-size:2.75rem;margin-bottom:.5rem">✅</div><b style="font-size:1.2rem;display:block;margin-bottom:.4rem">Спасибо!</b><p class="lead" style="margin-bottom:1.25rem">Мы получили '+what+'. После модерации публикация появится на сайте.</p><button type="button" class="btn-accent" onclick="closeModal()">Закрыть</button></div>';
       if(LEAD_URL){
         fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
           .then(function(r){if(!r.ok)throw 0;$('#md-in').innerHTML=doneHtml})
-          .catch(function(){er.textContent='Не удалось отправить. Попробуйте ещё раз.';er.classList.add('show')});
+          .catch(function(){fail('Не удалось отправить. Попробуйте ещё раз.')});
       }else{
         $('#md-in').innerHTML=doneHtml;
       }
     });
   }
+  rvKindSet(rvKind);
 }
 
 /* ===== 6. FAQ ===== */
@@ -1837,7 +1947,7 @@ function initStudio(){
   [].forEach.call(document.querySelectorAll('[data-tip]'),function(b){b.onclick=function(){var t=$('#rs-edt');t.value=(t.value.trim()?t.value.trim().replace(/[.]$/,'')+'. ':'')+b.dataset.tip;t.focus()}});
   [].forEach.call(document.querySelectorAll('[data-col]'),function(b){b.onclick=function(){RS.subColor=b.dataset.col;rsPaint()}});
   [].forEach.call(document.querySelectorAll('[data-mood]'),function(b){b.onclick=function(){RS.mood=b.dataset.mood;rsPaint()}});
-  [].forEach.call(document.querySelectorAll('[data-mm]'),function(b){b.onclick=function(){rsSetMM(b.dataset.mm);rsPaint()}});
+  [].forEach.call(document.querySelectorAll('[data-mm]'),function(b){b.onclick=function(){rsSetMM(b.dataset.mm);rsPaint();if(b.dataset.mm==='own'&&!RS.musFile)$('#rs-own').click()}});
   var ow=$('#rs-own');ow.onchange=function(){rsOwn(ow.files[0]);ow.value=''};$('#rs-own-x').onclick=function(){rsOwn(null)};
   $('#rs-go').onclick=rsSubmit;
   $('#rs-mk').onclick=function(){rsBuild()};
@@ -1854,7 +1964,7 @@ function syncRoleCopy(role){
   if(sub)sub.textContent=role==='blogger'?'Сервис для блогеров и экспертов':'Сервис для бизнеса и брендов';
   if(task)task.placeholder=role==='blogger'
     ?'Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи фрагменты без речи, оставив секунду, сделай динамичнее»'
-    :'Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи паузы, оставь 1 сек, добавь энергичную музыку»';
+    :'Напишите команды для ИИ. Например: «создай субтитры ко всему ролику, вырежи паузы, оставь 1 сек, сделай динамичнее»';
   if(hook)hook.placeholder=role==='blogger'?'Например: 3 ошибки, которые делают все':'Например: Утро начинается здесь';
 }
 document.addEventListener('rolechange',function(e){syncRoleCopy(e.detail.role)});
@@ -1878,12 +1988,18 @@ function renderPage(){
   applyCrFilter(crFilter);
 }
 
-document.addEventListener('input',function(e){if(e.target.id==='rsc-rng')rsubSet(+e.target.value)});
+document.addEventListener('input',function(e){
+  if(e.target.id==='rsc-rng')rsubSet(+e.target.value);
+  else if(e.target.id==='rsc-n'){var v=parseInt(e.target.value,10);if(v>=1)rsubSet(v)}
+});
+document.addEventListener('change',function(e){if(e.target.id==='rsc-n'){rsubSet(+e.target.value||RSUB.n);e.target.value=RSUB.n}});
 
 document.addEventListener('click',function(e){
   var md=e.target.closest('[data-rsc-mode]');if(md){RSUB.mode=md.dataset.rscMode;rsubPaint();return}
   var st=e.target.closest('[data-rsc-step]');if(st){rsubSet(RSUB.n+(+st.dataset.rscStep));return}
   var sv=e.target.closest('[data-rsc-set]');if(sv){rsubSet(+sv.dataset.rscSet);return}
+  var mo=e.target.closest('[data-rsc-mo]');if(mo){RSUB.months=+mo.dataset.rscMo;rsubPaint();return}
+  if(e.target.closest('[data-rsc-own]')){if(RSUB.n<=RSUB.max)rsubSet(50);var ni=document.getElementById('rsc-n');if(ni){ni.focus();ni.select()}return}
   if(e.target.closest('[data-rsc-go]')){openSubModal();return}
   var tab=e.target.closest('[data-cr-tab]');
   if(tab){applyCrFilter(tab.dataset.crTab);return}

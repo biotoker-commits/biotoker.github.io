@@ -1,0 +1,3633 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KAF 3D Gallery — Виртуальные 3D-выставки и арт-маркетплейс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — LIGHT MUSEUM & KAF ECOSYSTEM (DEFAULT) + LUXURY DARK
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg: #F6F6F8;
+      --surface: #FFFFFF;
+      --surface-2: #EFEFF3;
+      --surface-hover: #E6E7EE;
+      --border: rgba(17, 19, 24, 0.08);
+      --border-strong: rgba(17, 19, 24, 0.16);
+      --text: #111318;
+      --text-2: #525866;
+      --text-muted: #868C9B;
+
+      --kaf-red: #E12D39;
+      --kaf-red-hover: #C8212C;
+      --kaf-red-soft: rgba(225, 45, 57, 0.10);
+
+      --gold: #B88A44;
+      --gold-dark: #946B2D;
+      --gold-soft: #FBF5EA;
+      --gold-border: #E8D5B5;
+
+      --green: #129456;
+      --green-bg: #E7F7EF;
+      --danger: #D92D20;
+      --danger-bg: #FEF3F2;
+
+      --cta-bg: #111318;
+      --cta-text: #FFFFFF;
+      --cta-hover: #262934;
+
+      --shadow-sm: 0 2px 10px rgba(17, 19, 24, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 19, 24, 0.08);
+      --shadow-lg: 0 24px 60px rgba(17, 19, 24, 0.14);
+
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --tabbar-bg: rgba(255, 255, 255, 0.94);
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.55);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0A0A0D;
+      --surface: #141418;
+      --surface-2: #1D1D23;
+      --surface-hover: #26262F;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F7F7F9;
+      --text-2: #A0A2B0;
+      --text-muted: #6C6E7E;
+
+      --kaf-red: #E53844;
+      --kaf-red-hover: #FF4A57;
+      --kaf-red-soft: rgba(229, 56, 68, 0.16);
+
+      --gold: #E8C99B;
+      --gold-dark: #F3DCBA;
+      --gold-soft: rgba(232, 201, 155, 0.12);
+      --gold-border: rgba(232, 201, 155, 0.30);
+
+      --green: #32D583;
+      --green-bg: rgba(50, 213, 131, 0.14);
+      --danger: #F97066;
+      --danger-bg: rgba(249, 112, 102, 0.15);
+
+      --cta-bg: #FFFFFF;
+      --cta-text: #0A0A0D;
+      --cta-hover: #E5E6EB;
+
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.72);
+
+      --header-bg: rgba(10, 10, 13, 0.86);
+      --tabbar-bg: rgba(20, 20, 24, 0.94);
+      --glass-bg: rgba(20, 20, 24, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      font-feature-settings: "tnum" 1;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; }
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { background: none; border: none; padding: 0; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    /* ==========================================================================
+       2. STICKY HEADER & PROMINENT THEME SWITCHER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--header-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--kaf-red);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(225, 45, 57, 0.32);
+    }
+
+    .brand-meta { display: flex; flex-direction: column; text-align: left; line-height: 1.1; }
+    .brand-name { font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em; }
+    .brand-tag { font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface-2); }
+    .nav-link.active { color: var(--text); background: var(--gold-soft); border: 1px solid var(--gold-border); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Tactile Pill Theme Switcher */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+      transition: all 0.18s ease;
+    }
+    .theme-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .theme-btn .t-text { display: none; }
+
+    .icon-circle {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      position: relative;
+      transition: all 0.16s ease;
+    }
+    .icon-circle:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+
+    .cart-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--kaf-red);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--surface);
+    }
+
+    .desktop-cta { display: none; }
+
+    /* ==========================================================================
+       3. MOBILE BOTTOM TAB BAR (KAF NATIVE APP FEEL)
+       ========================================================================== */
+    .mobile-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: var(--tabbar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .m-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 46px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .m-tab.active { color: var(--kaf-red); }
+
+    .m-tab-create { position: relative; top: -10px; color: var(--text); }
+    .m-create-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--kaf-red);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(225, 45, 57, 0.42);
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       4. MAIN CONTAINER, SHARED BUTTONS, CARDS & TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 16px 100px;
+      min-height: calc(100vh - 66px);
+    }
+
+    .view { display: none; animation: fadeUp 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 14px;
+    }
+    .sec-title { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
+    .sec-title.editorial { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 29px; font-weight: 700; letter-spacing: -0.01em; }
+    .sec-more { font-size: 13px; font-weight: 700; color: var(--kaf-red); white-space: nowrap; }
+    .sec-more:hover { text-decoration: underline; }
+
+    .page-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pill { border-radius: 99px; }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 12.5px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    .btn-primary { background: var(--cta-bg); color: var(--cta-text); }
+    .btn-primary:hover:not(:disabled) { background: var(--cta-hover); }
+    .btn-red { background: var(--kaf-red); color: #FFFFFF; box-shadow: 0 6px 18px rgba(225, 45, 57, 0.25); }
+    .btn-red:hover:not(:disabled) { background: var(--kaf-red-hover); transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #FFFFFF; }
+    [data-theme="dark"] .btn-gold { color: #0A0A0D; }
+    .btn-gold-soft { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid var(--gold-border); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.26); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--kaf-red); color: #FFFFFF; }
+    .badge-red-soft { background: var(--kaf-red-soft); color: var(--kaf-red); }
+    .badge-green { background: #159A5A; color: #FFFFFF; }
+    .badge-green-soft { background: var(--green-bg); color: var(--green); }
+    .badge-gold { background: #F5E1BE; color: #2B1F0E; }
+    .badge-gold-soft { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid var(--gold-border); }
+    .badge-glass { background: rgba(17, 19, 24, 0.62); color: #FFFFFF; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.16); }
+    .badge-neutral { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+
+    /* ==========================================================================
+       5. HOME VIEW — EDITORIAL CONSUMER-FIRST GALLERY & KAF STORIES
+       ========================================================================== */
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      background: #141418;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-banner img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .hero-banner:hover img { transform: scale(1.03); }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,13,0.10) 0%, rgba(10,10,13,0.38) 45%, rgba(10,10,13,0.88) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; color: #FFFFFF; max-width: 580px; }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 12px 0 10px;
+    }
+    .hero-p { font-size: 14.5px; color: rgba(255,255,255,0.88); margin: 0 0 20px; max-width: 480px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-spotlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .spotlight-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 195px;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      cursor: pointer;
+      background: #141418;
+      box-shadow: var(--shadow-md);
+    }
+    .spotlight-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .spotlight-card:hover img { transform: scale(1.05); }
+    .spotlight-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,13,0.14) 0%, rgba(10,10,13,0.86) 100%);
+    }
+    .spotlight-body { position: relative; z-index: 2; color: #FFFFFF; width: 100%; }
+
+    /* KAF-Style Circular Quick-Action Stories Bar */
+    .stories-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+
+    .story-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 78px;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+    .story-btn:hover { transform: translateY(-2px); }
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .story-btn.accent .story-ring {
+      border-color: var(--kaf-red);
+      background: var(--kaf-red-soft);
+      color: var(--kaf-red);
+    }
+    .story-lbl { font-size: 12px; font-weight: 600; color: var(--text-2); text-align: center; line-height: 1.2; }
+
+    /* Photographic Exhibition Cards */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+    .exh-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .exh-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gold-border); }
+
+    .exh-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2B2825, #4B4136);
+    }
+    .exh-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .exh-card:hover .exh-media img { transform: scale(1.04); }
+
+    .media-badges {
+      position: absolute; top: 12px; left: 12px; right: 50px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .heart-btn {
+      position: absolute; top: 12px; right: 12px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(17, 19, 24, 0.55); color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: all 0.16s ease;
+    }
+    .heart-btn.active { background: var(--kaf-red); transform: scale(1.06); }
+
+    .exh-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+    .exh-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .exh-sub { font-size: 13px; color: var(--text-2); margin-bottom: 14px; }
+    .exh-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; color: var(--text-2);
+    }
+
+    .author-chip { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+    .avatar-img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold-border); background: var(--surface-2); }
+
+    /* Magazine Artwork Cards */
+    .art-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .art-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .art-frame-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .art-frame-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .art-card:hover .art-frame-wrap img { transform: scale(1.04); }
+
+    /* Room Showcase Cards */
+    .room-showcase-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      background: #141418;
+      box-shadow: var(--shadow-sm);
+    }
+    .room-showcase-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .room-showcase-card:hover img { transform: scale(1.06); }
+
+    /* ==========================================================================
+       6. FORMS, CONSTRUCTOR, 4-CELL UPLOADER, DETAIL VIEWS
+       ========================================================================== */
+    .pills-bar {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .pills-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 8px 16px; border-radius: 99px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pill.active { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+
+    .field { margin-bottom: 14px; }
+    .field-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .field-label { font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+    .req { color: var(--kaf-red); }
+    .counter { font-size: 11px; color: var(--text-muted); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); background: var(--surface); }
+    .textarea { resize: vertical; min-height: 86px; }
+
+    .segmented { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .segmented.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      min-height: 42px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active { background: var(--gold-soft); color: var(--text); border-color: var(--gold); }
+
+    .info-note {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+    }
+    .switch-row:first-child { padding-top: 0; }
+    .switch-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider { position: absolute; inset: 0; background: var(--border-strong); border-radius: 99px; transition: 0.2s; cursor: pointer; }
+    .switch-slider:before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .switch-slider { background: var(--gold); }
+    .switch input:checked + .switch-slider:before { transform: translateX(20px); }
+
+    /* Stepper */
+    .stepper {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px 8px; margin-bottom: 18px;
+    }
+    .step-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 800; color: var(--text-2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-item.active .step-num, .step-item.done .step-num { background: var(--gold); border-color: var(--gold); color: #fff; }
+    [data-theme="dark"] .step-item.active .step-num, [data-theme="dark"] .step-item.done .step-num { color: #0A0A0D; }
+    .step-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+    .step-item.active .step-lbl { color: var(--text); }
+
+    /* Strictly 4 equal square cells in one row */
+    .upload-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 24px) / 4);
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .upload-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .upload-cell.trigger {
+      border: 1.5px dashed var(--gold);
+      background: var(--gold-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; text-align: center; padding: 8px; cursor: pointer;
+      font-size: 11.5px; font-weight: 700; color: var(--gold-dark);
+    }
+    .upload-cell img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+    .primary-pill {
+      position: absolute; bottom: 5px; left: 5px; right: 5px;
+      background: rgba(17, 19, 24, 0.82); color: #fff;
+      font-size: 10px; font-weight: 700; text-align: center; padding: 2px; border-radius: 6px;
+    }
+    .remove-x {
+      position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(17, 19, 24, 0.82); color: #fff; font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .work-row {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .work-row img { width: 64px; height: 50px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+
+    .split-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+
+    .art-stage {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 16px; aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+      cursor: zoom-in; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .art-stage img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 10px; }
+
+    .thumbs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .thumb-btn { aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: var(--surface-2); }
+    .thumb-btn.active { border-color: var(--gold); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    .sticky-cta {
+      position: sticky; bottom: 62px;
+      background: var(--header-bg); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 0; margin-top: 16px;
+      display: flex; gap: 10px; z-index: 40;
+    }
+
+    /* ==========================================================================
+       7. THREE.JS 3D GALLERY OVERLAY + LITE 2D PERSPECTIVE MODE
+       ========================================================================== */
+    .gallery3d-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: #141418; display: none; flex-direction: column;
+      user-select: none; touch-action: none;
+    }
+    .gallery3d-overlay.open { display: flex; }
+    #threeContainer { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+    #threeContainer:active { cursor: grabbing; }
+
+    .lite-gallery-stage {
+      position: absolute; inset: 0; z-index: 5; display: none;
+      overflow-x: auto; align-items: center; gap: 28px;
+      padding: 86px 40px 80px;
+      background: radial-gradient(circle at 50% 20%, rgba(255,255,255,0.08), transparent 60%), var(--bg);
+    }
+    .lite-gallery-stage.active { display: flex; }
+    .lite-painting {
+      flex: 0 0 320px; max-width: 82vw;
+      background: var(--surface); border: 6px solid var(--gold);
+      border-radius: 14px; overflow: hidden; cursor: pointer;
+      box-shadow: var(--shadow-lg); transition: transform 0.2s ease;
+    }
+    .lite-painting:hover { transform: translateY(-6px); }
+    .lite-painting img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+    .hud-top {
+      position: absolute; top: 14px; left: 14px; right: 14px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none; flex-wrap: wrap;
+    }
+    .hud-chip {
+      pointer-events: auto;
+      background: var(--glass-bg); color: var(--text);
+      backdrop-filter: blur(14px); border: 1px solid var(--border-strong);
+      border-radius: 99px; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+      box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hud-hint {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 20;
+      background: var(--glass-bg); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 99px;
+      padding: 8px 16px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; white-space: nowrap; max-width: 92vw;
+    }
+    .hud-tooltip {
+      position: absolute; z-index: 24; pointer-events: none;
+      background: rgba(17, 19, 24, 0.92); color: #fff;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      display: none; transform: translate(-50%, -135%); white-space: nowrap;
+    }
+    .joystick-zone {
+      position: absolute; bottom: 76px; left: 18px; z-index: 20;
+      width: 96px; height: 96px; border-radius: 50%;
+      background: rgba(255,255,255,0.20); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.34);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .joystick-knob { width: 40px; height: 40px; border-radius: 50%; background: var(--kaf-red); box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+    .drawer-3d {
+      position: absolute; top: 66px; right: 14px; bottom: 74px;
+      width: 280px; max-width: calc(100vw - 28px);
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 14px; z-index: 25; overflow-y: auto;
+      display: none; box-shadow: var(--shadow-lg);
+    }
+    .drawer-3d.open { display: block; }
+
+    /* ==========================================================================
+       8. MODALS & TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 800;
+      background: rgba(10, 10, 13, 0.65); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 24px; width: 100%; max-width: 480px; max-height: 90vh;
+      overflow-y: auto; padding: 22px; box-shadow: var(--shadow-lg);
+    }
+    .modal-box.wide { max-width: 860px; }
+
+    .toasts {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      z-index: 1000; display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .toast {
+      background: var(--cta-bg); color: var(--cta-text);
+      padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700;
+      box-shadow: var(--shadow-md); animation: fadeUp 0.18s ease;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE DESKTOP BREAKPOINTS
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .mobile-tabbar { display: none; }
+      .container { padding: 24px 24px 60px; }
+      .sticky-cta { position: static; background: transparent; border-top: none; padding: 14px 0 0; }
+      .toasts { bottom: 26px; }
+      .theme-btn .t-text { display: inline; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .hero-banner { min-height: 440px; padding: 36px; }
+      .hero-h1 { font-size: 52px; }
+      .stories-strip { justify-content: flex-start; gap: 18px; }
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner { padding: 0 28px; }
+      .desktop-nav { display: flex; }
+      .desktop-cta { display: inline-flex; }
+      .hero-showcase { grid-template-columns: 1.65fr 1fr; }
+      .hero-banner { min-height: 470px; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .split-layout { grid-template-columns: 1.25fr 0.95fr; gap: 26px; }
+      .split-layout.even { grid-template-columns: 1fr 1fr; }
+      .joystick-zone { opacity: 0.42; }
+      .joystick-zone:hover { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       10. MODERN LAYER — refined tokens, floating header, motion, footer
+       ========================================================================== */
+    :root:not([data-theme="dark"]),
+    [data-theme="light"] {
+      --bg: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-2: #EFEEEA;
+      --surface-hover: #E6E5E0;
+      --border: rgba(20, 18, 14, 0.07);
+      --border-strong: rgba(20, 18, 14, 0.14);
+      --text: #121316;
+      --text-2: #555A6A;
+      --text-muted: #8A8E9C;
+      --r-md: 18px; --r-lg: 26px; --r-xl: 34px;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+      --shadow-sm: 0 1px 2px rgba(20,18,14,.04), 0 4px 14px rgba(20,18,14,.04);
+      --shadow-md: 0 2px 4px rgba(20,18,14,.04), 0 16px 40px rgba(20,18,14,.09);
+      --shadow-lg: 0 4px 8px rgba(20,18,14,.05), 0 30px 70px rgba(20,18,14,.16);
+      --header-bg: rgba(255, 255, 255, 0.72);
+      --tabbar-bg: rgba(255, 255, 255, 0.82);
+      --ambient-1: rgba(225, 45, 57, 0.10);
+      --ambient-2: rgba(184, 138, 68, 0.16);
+    }
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --header-bg: rgba(20, 20, 24, 0.66);
+      --tabbar-bg: rgba(20, 20, 24, 0.80);
+      --ambient-1: rgba(229, 56, 68, 0.15);
+      --ambient-2: rgba(232, 201, 155, 0.08);
+      --r-md: 18px; --r-lg: 26px; --r-xl: 34px;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+    }
+
+    html { overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      overflow-x: clip;
+      background: transparent;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    /* soft ambient glow behind everything */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(720px 480px at 8% -4%, var(--ambient-1), transparent 70%),
+        radial-gradient(820px 560px at 100% 8%, var(--ambient-2), transparent 70%);
+    }
+    ::selection { background: var(--kaf-red); color: #fff; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 2px solid var(--bg); }
+
+    /* ---- Floating glass header ---- */
+    .site-header {
+      background: transparent; border: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 0;
+    }
+    .header-inner {
+      max-width: 1368px; height: 62px; padding: 0 10px 0 14px;
+      background: var(--header-bg);
+      backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow-sm);
+    }
+    .brand-emblem {
+      background: linear-gradient(145deg, #F04652, #C8212C);
+      box-shadow: 0 6px 16px rgba(225,45,57,.34), inset 0 1px 0 rgba(255,255,255,.3);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700;
+    }
+    .brand-tag { color: var(--gold); }
+    .nav-link { transition: all .2s var(--ease); }
+    .nav-link.active { background: var(--cta-bg); color: var(--cta-text); border: 1px solid transparent; }
+    .theme-switcher { background: var(--surface-2); border-color: var(--border); }
+    .icon-circle { transition: all .2s var(--ease); }
+    .icon-circle:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+    .serif, .hero-h1, .sec-title.editorial, .footer-cta h2, .hero-stat b {
+      font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1;
+    }
+    [data-theme="dark"] .site-header { --header-bg: rgba(20, 20, 24, 0.66); }
+    [data-theme="dark"] .hero-stat { background: rgba(255,255,255,.08); }
+    [data-theme="dark"] body::before {
+      background:
+        radial-gradient(720px 460px at 6% -6%, rgba(229,56,68,.10), transparent 70%),
+        radial-gradient(820px 520px at 100% 6%, rgba(232,201,155,.06), transparent 70%);
+    }
+
+    /* ---- Buttons ---- */
+    .btn { border-radius: 16px; min-height: 46px; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s, filter .2s; }
+    .btn:active:not(:disabled) { transform: scale(.97); }
+    .btn-sm { border-radius: 12px; }
+    .btn-pill { border-radius: 99px; }
+    .btn-red, .btn-red:hover:not(:disabled) {
+      background: linear-gradient(180deg, #EE3B47, #D6232D);
+      box-shadow: 0 8px 22px rgba(225,45,57,.30), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .btn-red:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(225,45,57,.38), inset 0 1px 0 rgba(255,255,255,.28); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-glass { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+    .badge { letter-spacing: .01em; }
+
+    /* ---- Typography & sections ---- */
+    .sec-head { margin: 52px 0 20px; }
+    .sec-title { font-size: 24px; }
+    .sec-title.editorial { font-size: clamp(30px, 4vw, 42px); line-height: 1.05; }
+    .sec-more {
+      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 15px; border-radius: 99px; font-size: 12.5px;
+      transition: all .2s var(--ease);
+    }
+    .sec-more:hover { text-decoration: none; background: var(--cta-bg); color: var(--cta-text); transform: translateX(3px); }
+
+    /* ---- Hero ---- */
+    .hero-showcase { gap: 18px; margin-bottom: 26px; }
+    .hero-banner {
+      border-radius: var(--r-xl); min-height: 440px;
+      box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .hero-banner::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(640px 320px at 0% 100%, rgba(225,45,57,.38), transparent 70%);
+    }
+    .hero-scrim { background: linear-gradient(180deg, rgba(9,9,11,.08) 0%, rgba(9,9,11,.36) 42%, rgba(9,9,11,.90) 100%); }
+    .hero-h1 { font-size: clamp(44px, 7.4vw, 78px); line-height: .98; letter-spacing: -.02em; margin: 16px 0 14px; }
+    .hero-h1 em { font-style: italic; font-weight: 600; color: #F5E1BE; }
+    .hero-p { font-size: 15.5px; line-height: 1.55; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-stat {
+      padding: 10px 16px; border-radius: 16px;
+      background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-stat b { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1; font-weight: 700; }
+    .hero-stat span { font-size: 11px; color: rgba(255,255,255,.75); font-weight: 600; letter-spacing: .02em; }
+    .spotlight-card {
+      border-radius: 28px; box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255,255,255,.08);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .spotlight-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .spotlight-scrim { background: linear-gradient(180deg, rgba(9,9,11,.10) 0%, rgba(9,9,11,.88) 100%); }
+
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; animation: livePulse 1.6s ease-in-out infinite; }
+    @keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 50% { box-shadow: 0 0 0 6px rgba(255,255,255,0); } }
+
+    /* ---- Quick actions ---- */
+    .stories-strip { padding: 6px 2px 12px; }
+    .story-ring { width: 68px; height: 68px; transition: all .25s var(--ease); }
+    .story-btn:hover .story-ring { border-color: var(--gold); box-shadow: 0 10px 26px rgba(184,138,68,.22); transform: translateY(-3px); }
+    .story-btn.accent:hover .story-ring { border-color: var(--kaf-red); box-shadow: 0 10px 26px rgba(225,45,57,.28); }
+
+    /* ---- Cards ---- */
+    .surface-card { border-radius: var(--r-lg); }
+    .exh-card, .art-card {
+      border-radius: var(--r-lg);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+    }
+    .art-card { border-radius: 22px; }
+    .exh-card:hover, .art-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--gold-border); }
+    .exh-media::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,.18) 0%, transparent 35%, rgba(0,0,0,.26) 100%);
+    }
+    .media-badges, .heart-btn { z-index: 2; }
+    .exh-media img, .art-frame-wrap img, .room-showcase-card img, .spotlight-card img { transition: transform .8s var(--ease); }
+    .exh-title { font-size: 19px; letter-spacing: -.02em; }
+    .room-showcase-card {
+      border-radius: var(--r-lg); box-shadow: var(--shadow-sm), inset 0 0 0 1px rgba(255,255,255,.06);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .room-showcase-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .pill { transition: all .2s var(--ease); }
+    .pill:hover:not(.active) { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    /* ---- Forms / modals ---- */
+    .input:focus, .select:focus, .textarea:focus { box-shadow: 0 0 0 4px var(--gold-soft); }
+    .modal-backdrop { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .modal-box { border-radius: 28px; animation: popIn .32s var(--ease); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+    .toast { backdrop-filter: blur(10px); box-shadow: var(--shadow-lg); }
+
+    /* ---- Floating mobile tab bar ---- */
+    .mobile-tabbar {
+      left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 4px; border: 1px solid var(--border); border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+    .m-create-fab { background: linear-gradient(145deg, #F04652, #CF2530); border-radius: 18px; }
+    .toasts { bottom: 100px; }
+    .sticky-cta { bottom: 84px; }
+
+    /* ---- Scroll reveal ---- */
+    .js-rv .rv {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+      transition-delay: var(--rv-d, 0ms);
+    }
+    .js-rv .rv.rv-in { opacity: 1; transform: none; }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .container { padding-bottom: 24px; }
+    .site-footer {
+      --f-text: #F4F4F6; --f-muted: #9A9CAB; --f-line: rgba(255,255,255,.09); --f-gold: #E8C99B;
+      position: relative; margin-top: 56px; color: var(--f-text);
+      background:
+        radial-gradient(700px 360px at 85% -10%, rgba(225,45,57,.20), transparent 70%),
+        radial-gradient(600px 320px at 0% 0%, rgba(232,201,155,.10), transparent 70%),
+        #0B0B0F;
+      border-radius: 36px 36px 0 0;
+      padding: 0 16px calc(120px + env(safe-area-inset-bottom, 0px));
+      overflow: hidden;
+    }
+    .footer-wrap { max-width: 1352px; margin: 0 auto; }
+
+    .footer-cta {
+      display: flex; flex-direction: column; gap: 22px;
+      padding: 44px 0 40px; border-bottom: 1px solid var(--f-line);
+    }
+    .f-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px;
+      background: rgba(232,201,155,.10); border: 1px solid rgba(232,201,155,.28);
+      color: var(--f-gold); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .footer-cta h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+      font-size: clamp(36px, 6vw, 62px); line-height: 1; letter-spacing: -.02em; margin: 14px 0 12px;
+    }
+    .footer-cta h2 em { font-style: italic; font-weight: 600; color: var(--f-gold); }
+    .footer-cta p { margin: 0; color: var(--f-muted); max-width: 520px; font-size: 15px; }
+    .footer-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; padding: 44px 0 36px; }
+    .f-brand { grid-column: 1 / -1; max-width: 420px; }
+    .f-brand .brand-name { color: var(--f-text); }
+    .f-brand p { color: var(--f-muted); margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
+    .f-col h4 { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--f-gold); margin-bottom: 14px; }
+    .f-col { display: flex; flex-direction: column; align-items: flex-start; }
+    .f-link {
+      color: var(--f-muted); font-size: 14px; font-weight: 500; padding: 6px 0; text-align: left;
+      transition: color .18s, transform .18s var(--ease);
+    }
+    .f-link:hover { color: #fff; transform: translateX(4px); }
+
+    .f-news { display: flex; gap: 6px; padding: 5px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--f-line); transition: border-color .2s; }
+    .f-news:focus-within { border-color: var(--f-gold); }
+    .f-news input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font-size: 14px; padding: 0 12px; }
+    .f-news input::placeholder { color: #707285; }
+    .f-news .btn { min-height: 42px; border-radius: 12px; padding: 0 16px; }
+    .f-news-note { font-size: 11.5px; color: #707285; margin: 8px 2px 0; }
+
+    .f-socials { display: flex; gap: 8px; margin-top: 18px; }
+    .f-social {
+      width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.06); border: 1px solid var(--f-line); color: var(--f-text);
+      transition: all .2s var(--ease);
+    }
+    .f-social:hover { background: var(--f-gold); color: #0B0B0F; border-color: var(--f-gold); transform: translateY(-3px); }
+
+    .footer-bottom {
+      display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+      padding-top: 24px; border-top: 1px solid var(--f-line);
+      color: var(--f-muted); font-size: 12.5px;
+    }
+    .footer-bottom-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .footer-bottom .f-link { font-size: 12.5px; padding: 2px 0; }
+    .to-top {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px;
+      border: 1px solid var(--f-line); color: var(--f-text); font-size: 12.5px; font-weight: 700;
+      transition: all .2s var(--ease);
+    }
+    .to-top:hover { background: #fff; color: #0B0B0F; transform: translateY(-2px); }
+
+    @media (min-width: 768px) {
+      .site-header { padding-left: 24px; padding-right: 24px; }
+      .header-inner { max-width: 1352px; }
+      .container { padding-bottom: 24px; }
+      .toasts { bottom: 26px; }
+      .sticky-cta { bottom: auto; }
+      .site-footer { padding: 0 24px 28px; margin-top: 72px; }
+      .footer-cta { flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 64px 0 56px; }
+      .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+      .f-brand { grid-column: auto; }
+      .footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; }
+      .hero-banner { min-height: 480px; }
+    }
+    @media (min-width: 1024px) {
+      .hero-banner { min-height: 520px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .js-rv .rv { opacity: 1; transform: none; }
+    }
+
+    /* ==========================================================================
+       12. FULL-SCREEN HERO
+       ========================================================================== */
+    .hero-showcase {
+      --hdr-h: calc(72px + env(safe-area-inset-top, 0px));
+      --cpad: 16px;
+      --gutter: 16px;
+      display: block; position: relative;
+      width: 100vw; margin-left: calc(50% - 50vw);
+      margin-top: calc(-1 * (var(--hdr-h) + var(--cpad)));
+      margin-bottom: 36px;
+    }
+    .hero-banner {
+      width: 100%; min-height: min(100svh, 1100px);
+      border-radius: 0 0 var(--r-xl) var(--r-xl);
+      padding: calc(var(--hdr-h) + 40px) var(--gutter) 56px;
+      align-items: flex-end;
+    }
+
+    .hero-scrim {
+      background:
+        linear-gradient(90deg, rgba(9,9,11,.74) 0%, rgba(9,9,11,.30) 55%, rgba(9,9,11,.05) 100%),
+        linear-gradient(180deg, rgba(9,9,11,.35) 0%, rgba(9,9,11,0) 22%, rgba(9,9,11,.20) 55%, rgba(9,9,11,.88) 100%);
+    }
+    .hero-inner { max-width: 760px; width: 100%; margin: 0 auto 0 0; }
+    .hero-h1 { font-size: clamp(48px, 9vw, 112px); line-height: .94; }
+    .hero-p { font-size: clamp(15px, 1.4vw, 18px); max-width: 540px; }
+    .hero-ctas .btn { min-height: 52px; padding: 0 26px; font-size: 15px; }
+
+    /* spotlights: under the hero on small screens */
+    .hero-spotlights {
+      width: min(calc(100% - 32px), 1352px); margin: 16px auto 0;
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    @media (min-width: 640px) { .hero-spotlights { grid-template-columns: 1fr 1fr; } }
+
+    @media (min-width: 768px) {
+      .hero-showcase { --cpad: 24px; --gutter: max(24px, calc((100vw - 1352px) / 2)); }
+      .hero-banner { padding-bottom: 72px; }
+      .hero-spotlights { width: min(calc(100% - 48px), 1352px); }
+    }
+    /* spotlights float over the photo on wide screens */
+    @media (min-width: 1200px) {
+      .hero-spotlights {
+        position: absolute; right: var(--gutter); bottom: 72px; z-index: 3;
+        width: 380px; margin: 0; grid-template-columns: 1fr; gap: 14px;
+      }
+      .spotlight-card {
+        min-height: 158px;
+        box-shadow: 0 24px 60px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.16);
+      }
+    }
+    @media (max-height: 700px) { .hero-banner { min-height: 640px; } }
+
+    /* ==========================================================================
+       13. HERO POLISH + QUICK-ACTION CARDS
+       ========================================================================== */
+    .hero-banner {
+      min-height: min(100svh, 1300px);
+      box-shadow: none;                       /* no grey halo under the full-bleed photo */
+    }
+    .hero-banner::after { display: none; }    /* removes the red smudge in the corner */
+
+    /* keep the photo vivid: darken only under the text and behind the header */
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(9,9,11,.50) 0%, rgba(9,9,11,0) 20%),
+        radial-gradient(1100px 720px at 12% 100%, rgba(9,9,11,.88) 0%, rgba(9,9,11,.55) 45%, rgba(9,9,11,0) 75%),
+        linear-gradient(180deg, rgba(9,9,11,0) 55%, rgba(9,9,11,.55) 100%);
+    }
+    .hero-stat { min-width: 96px; text-align: left; }
+    .hero-stat b { margin-bottom: 4px; }
+
+    @media (min-width: 768px) {
+      .stories-strip {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+        overflow: visible; padding: 6px 0 4px;
+      }
+      .story-btn {
+        flex-direction: row; justify-content: flex-start; gap: 14px; min-width: 0;
+        padding: 12px 16px; border-radius: 20px;
+        background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+        transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+      }
+      .story-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--gold-border); }
+      .story-ring { width: 46px; height: 46px; border-radius: 14px; box-shadow: none; flex-shrink: 0; background: var(--surface-2); border-width: 1px; }
+      .story-btn:hover .story-ring { transform: none; box-shadow: none; }
+      .story-btn.accent { border-color: rgba(225,45,57,.35); }
+      .story-lbl { text-align: left; font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
+    }
+
+    /* ==========================================================================
+       14. HERO v3 — seamless bottom, centered composition, transparent header
+       ========================================================================== */
+    .hero-banner {
+      border-radius: 0;                         /* no white corners */
+      align-items: center;
+      padding: calc(var(--hdr-h) + 24px) var(--gutter) 128px;
+    }
+    /* soft fade into the page colour instead of a hard edge */
+    .hero-banner::after {
+      display: block; content: ""; position: absolute; left: 0; right: 0; bottom: -1px; top: auto;
+      height: 26%; pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
+    }
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(9,9,11,.55) 0%, rgba(9,9,11,0) 22%),
+        radial-gradient(1000px 760px at 14% 52%, rgba(9,9,11,.74) 0%, rgba(9,9,11,.42) 48%, rgba(9,9,11,0) 78%),
+        linear-gradient(180deg, rgba(9,9,11,0) 60%, rgba(9,9,11,.25) 100%);
+    }
+    .hero-showcase { margin-bottom: 20px; }
+    .hero-h1 { font-size: clamp(46px, 7vw, 96px); margin: 18px 0 16px; }
+    .hero-stats { margin-top: 28px; }
+
+    @media (min-width: 1200px) {
+      .hero-spotlights {
+        top: calc(50% + var(--hdr-h) / 2 - 64px);
+        bottom: auto; transform: translateY(-50%);
+        width: 360px;
+      }
+    }
+    /* on small screens the cards come after the photo — keep them overlapping its fade */
+    @media (max-width: 1199px) { .hero-spotlights { margin-top: -40px; position: relative; z-index: 3; } }
+
+    /* ---- Header: transparent over the hero, glass pill once scrolled / on other pages ---- */
+    .header-inner { transition: background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), backdrop-filter .3s; }
+    .site-header.over-hero .header-inner {
+      background: transparent; border-color: transparent; box-shadow: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .site-header.over-hero .brand-name { color: #fff; }
+    .site-header.over-hero .brand-tag { color: #F5E1BE; }
+    .site-header.over-hero .nav-link { color: rgba(255,255,255,.84); }
+    .site-header.over-hero .nav-link:hover { color: #fff; background: rgba(255,255,255,.14); }
+    .site-header.over-hero .nav-link.active { background: #fff; color: #111318; }
+    .site-header.over-hero .theme-switcher {
+      background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .site-header.over-hero .theme-btn { color: rgba(255,255,255,.88); }
+    .site-header.over-hero .theme-btn.active { background: #fff; color: #111318; box-shadow: none; }
+    .site-header.over-hero .icon-circle {
+      background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .site-header.over-hero .icon-circle:hover { background: rgba(255,255,255,.24); }
+
+    /* ==========================================================================
+       15. HERO — WebGL GPU Sub-Pixel Ken Burns (zero pixel-snapping / zero stutter)
+       ========================================================================== */
+    .hero-spotlights { display: none; }
+    .hero-banner {
+      isolation: isolate;
+      contain: layout paint style;
+    }
+    .hero-banner img,
+    .hero-banner:hover img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      animation: none; transition: none;
+      transform: scale(1.02); transform-origin: 50% 50%;
+      z-index: 0; pointer-events: none;
+    }
+    .hero-gl-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; z-index: 0; pointer-events: none;
+      opacity: 0; transition: opacity 0.45s ease;
+      transform: translateZ(0);
+    }
+    .hero-banner.hero-gl-ready .hero-gl-canvas { opacity: 1; }
+    .hero-banner.hero-gl-instant .hero-gl-canvas { transition: none; opacity: 1; }
+    .hero-banner .hero-scrim { z-index: 1; pointer-events: none; }
+    .hero-banner::after { z-index: 1; }
+    .hero-banner .hero-inner { z-index: 2; }
+
+    /* Anti-pixel-snapping CSS fallback (only activates if WebGL/CORS is unavailable) */
+    .hero-banner.hero-css-fallback img {
+      animation: heroFallbackGlide 28s ease-in-out infinite alternate;
+      will-change: transform;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    @keyframes heroFallbackGlide {
+      from { transform: translate3d(0, 0, 0) scale(1.02) rotate(0.03deg); }
+      to   { transform: translate3d(-1.4%, -0.8%, 0) scale(1.10) rotate(0.07deg); }
+    }
+
+    /* Keep hero UI badges crisp without per-frame backdrop-filter repaints */
+    .hero-banner .hero-stat,
+    .hero-banner .btn-glass,
+    .site-header.over-hero .theme-switcher,
+    .site-header.over-hero .icon-circle {
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .hero-banner .btn-glass { background: rgba(255,255,255,.20); }
+    .hero-banner .hero-stat { background: rgba(255,255,255,.12); }
+    .site-header.over-hero .theme-switcher,
+    .site-header.over-hero .icon-circle { background: rgba(255,255,255,.18); }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-banner.hero-css-fallback img { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" onclick="navigate('home')" aria-label="KAF 3D Gallery">
+        <span class="brand-emblem">K</span>
+        <span class="brand-meta">
+          <span class="brand-name">KAF 3D Gallery</span>
+          <span class="brand-tag">Виртуальные выставки</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-nav="home" onclick="navigate('home')">Главная</button>
+        <button class="nav-link" data-nav="catalog" onclick="navigate('catalog')">Каталог</button>
+        <button class="nav-link" data-nav="auctions" onclick="navigate('auctions')">Аукционы</button>
+        <button class="nav-link" data-nav="my-exhibitions" onclick="navigate('my-exhibitions')">Мои выставки</button>
+        <button class="nav-link" data-nav="stats" onclick="navigate('stats')">Статистика</button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- PROMINENT LIGHT / DARK THEME SWITCHER -->
+        <div class="theme-switcher" role="group" aria-label="Переключение темы">
+          <button class="theme-btn active" id="themeBtnLight" onclick="setTheme('light')" title="Светлая тема">
+            <span>☀️</span><span class="t-text">Светлая</span>
+          </button>
+          <button class="theme-btn" id="themeBtnDark" onclick="setTheme('dark')" title="Тёмная тема">
+            <span>🌙</span><span class="t-text">Тёмная</span>
+          </button>
+        </div>
+
+        <button class="icon-circle" onclick="openCartModal()" title="Корзина" aria-label="Корзина">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+        </button>
+
+        <button class="icon-circle" onclick="openProfileOrdersModal()" title="Заказы и профиль" aria-label="Профиль">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Профиль" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.textContent='АС';" />
+        </button>
+
+        <button class="btn btn-red btn-sm btn-pill desktop-cta" onclick="startConstructor()">Создать выставку</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWS ==================== -->
+  <main class="container">
+    <section class="view active" id="view-home"></section>
+    <section class="view" id="view-catalog"></section>
+    <section class="view" id="view-exhibition"></section>
+    <section class="view" id="view-artwork"></section>
+    <section class="view" id="view-constructor"></section>
+    <section class="view" id="view-artwork-form"></section>
+    <section class="view" id="view-auctions"></section>
+    <section class="view" id="view-my-exhibitions"></section>
+    <section class="view" id="view-stats"></section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <section class="footer-cta">
+        <div>
+          <span class="f-eyebrow">Создание и публикация · 0 ₸</span>
+          <h2>Готовы открыть<br>свою <em>выставку</em>?</h2>
+          <p>Выберите зал, загрузите работы и поделитесь ссылкой со зрителями — всё за несколько минут.</p>
+        </div>
+        <div class="footer-cta-actions">
+          <button class="btn btn-red btn-pill" onclick="startConstructor()">Создать выставку →</button>
+          <button class="btn btn-glass btn-pill" onclick="navigate('catalog')">Смотреть каталог</button>
+        </div>
+      </section>
+
+      <div class="footer-grid">
+        <div class="f-brand">
+          <button class="brand" onclick="navigate('home')" aria-label="KAF 3D Gallery">
+            <span class="brand-emblem">K</span>
+            <span class="brand-meta">
+              <span class="brand-name">KAF 3D Gallery</span>
+              <span class="brand-tag">Виртуальные выставки</span>
+            </span>
+          </button>
+          <p>Виртуальные 3D-выставки и арт-маркетплейс для художников, фотографов и творческих проектов.</p>
+          <form class="f-news" onsubmit="return subscribeNewsletter(event)" novalidate>
+            <input type="email" id="newsEmail" placeholder="Ваш e-mail" aria-label="E-mail для подписки" autocomplete="email" />
+            <button class="btn btn-gold btn-sm" type="submit">Подписаться</button>
+          </form>
+          <div class="f-news-note">Новые выставки и аукционы — без спама.</div>
+          <div class="f-socials">
+            <button class="f-social" aria-label="Instagram" onclick="footerSoon()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></button>
+            <button class="f-social" aria-label="Telegram" onclick="footerSoon()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4L3 11l6 2.5L11.5 20l3-4.5L19 19z"/><path d="M9 13.5L21 4"/></svg></button>
+            <button class="f-social" aria-label="YouTube" onclick="footerSoon()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></button>
+          </div>
+        </div>
+
+        <nav class="f-col" aria-label="Платформа">
+          <h4>Платформа</h4>
+          <button class="f-link" onclick="navigate('home')">Главная</button>
+          <button class="f-link" onclick="navigate('catalog')">Каталог выставок</button>
+          <button class="f-link" onclick="navigate('auctions')">Живые аукционы</button>
+          <button class="f-link" onclick="launchDemoHall()">3D-демо зал</button>
+        </nav>
+
+        <nav class="f-col" aria-label="Авторам">
+          <h4>Авторам</h4>
+          <button class="f-link" onclick="startConstructor()">Создать выставку</button>
+          <button class="f-link" onclick="navigate('my-exhibitions')">Мои выставки</button>
+          <button class="f-link" onclick="navigate('stats')">Статистика</button>
+          <button class="f-link" onclick="openProfileOrdersModal()">Заказы и профиль</button>
+        </nav>
+
+        <nav class="f-col" aria-label="Поддержка">
+          <h4>Поддержка</h4>
+          <button class="f-link" onclick="footerSoon()">Помощь и FAQ</button>
+          <button class="f-link" onclick="footerSoon()">Условия использования</button>
+          <button class="f-link" onclick="footerSoon()">Конфиденциальность</button>
+          <button class="f-link" onclick="footerSoon()">Связаться с нами</button>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> KAF 3D Gallery. Все права защищены.</span>
+        <div class="footer-bottom-links">
+          <button class="f-link" onclick="footerSoon()">Оферта</button>
+          <button class="f-link" onclick="footerSoon()">Cookies</button>
+        </div>
+        <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Наверх ↑</button>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
+  <nav class="mobile-tabbar" aria-label="Мобильная навигация">
+    <button class="m-tab active" data-nav="home" onclick="navigate('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Главная</span>
+    </button>
+    <button class="m-tab" data-nav="catalog" onclick="navigate('catalog')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Каталог</span>
+    </button>
+    <button class="m-tab m-tab-create" onclick="startConstructor()">
+      <span class="m-create-fab">+</span>
+      <span>Создать</span>
+    </button>
+    <button class="m-tab" data-nav="auctions" onclick="navigate('auctions')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/></svg>
+      <span>Аукционы</span>
+    </button>
+    <button class="m-tab" data-nav="my-exhibitions" onclick="navigate('my-exhibitions')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Мои</span>
+    </button>
+  </nav>
+
+  <!-- ==================== THREE.JS 3D GALLERY OVERLAY ==================== -->
+  <div class="gallery3d-overlay" id="gallery3dOverlay">
+    <div id="threeContainer"></div>
+    <div class="lite-gallery-stage" id="liteGalleryStage"></div>
+    <div class="hud-top">
+      <button class="hud-chip" onclick="exit3DGallery()">← Выйти</button>
+      <span class="hud-chip" id="hud3DTitle">3D-зал</span>
+      <div style="display:flex; gap:6px; pointer-events:auto;">
+        <button class="hud-chip" id="liteModeBtn" onclick="toggle3DLiteMode()">⚡ Облегчённый режим</button>
+        <button class="hud-chip" onclick="toggle3DDrawer()">Работы</button>
+      </div>
+    </div>
+    <div class="hud-tooltip" id="hudTooltip"></div>
+    <div class="drawer-3d" id="drawer3D"></div>
+    <div class="joystick-zone" id="joystickZone"><div class="joystick-knob" id="joystickKnob"></div></div>
+    <div class="hud-hint" id="hudHint">
+      <span>WASD / джойстик — шаг • Перетащите для обзора • Клик по картине</span>
+      <button style="font-weight:800; color:var(--kaf-red);" onclick="this.parentElement.style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL & TOASTS ==================== -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+  <div class="toasts" id="toastBox"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CURATED HIGH-RESOLUTION UNSPLASH MUSEUM & FINE-ART PHOTOGRAPHY
+       ========================================================================== */
+    const PHOTOS = {
+      rooms: {
+        hero: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=2600&q=85',
+        small: 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=1200&q=85',
+        medium: 'https://images.unsplash.com/photo-1577720643272-265f09367456?auto=format&fit=crop&w=1200&q=85',
+        large: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85',
+        xlarge: 'https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=1200&q=85',
+        contemporary: 'https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=1200&q=85'
+      },
+      art: {
+        floral: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85',
+        landscape: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1000&q=85',
+        abstract: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1000&q=85',
+        expressive: 'https://images.unsplash.com/photo-1549887534-1541e9326642?auto=format&fit=crop&w=1000&q=85',
+        botanical: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=85',
+        impasto: 'https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=1000&q=85',
+        cinematic: 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1000&q=85',
+        city: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85',
+        golden: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=85',
+        portrait: 'https://images.unsplash.com/photo-1582201942988-13e60e4556ee?auto=format&fit=crop&w=1000&q=85',
+        canvas: 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=85',
+        modern: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=1000&q=85'
+      },
+      avatars: {
+        alina: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+        rustem: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+        madina: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+        artem: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
+      }
+    };
+
+    const ROOM_TEMPLATES = [
+      { id: 'small', name: 'Маленькая', limit: 10, dims: [12, 5.2, 14], desc: 'Камерный зал для персональной серии', img: PHOTOS.rooms.small },
+      { id: 'medium', name: 'Средняя', limit: 20, dims: [16, 5.6, 20], desc: 'Классическая галерея со световым фонарём', img: PHOTOS.rooms.medium },
+      { id: 'large', name: 'Большая', limit: 40, dims: [20, 6.2, 28], desc: 'Просторный зал для большой экспозиции', img: PHOTOS.rooms.large },
+      { id: 'xlarge', name: 'Очень большая', limit: 100, dims: [24, 6.8, 38], desc: 'Музейный ансамбль для фестивалей', img: PHOTOS.rooms.xlarge }
+    ];
+
+    /* ==========================================================================
+       2. THEME ENGINE (LIGHT DEFAULT + LUXURY DARK + 3D SYNC)
+       ========================================================================== */
+    const THEME_KEY = 'kaf_3d_flagship_theme_v1';
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      document.getElementById('themeBtnLight').classList.toggle('active', theme === 'light');
+      document.getElementById('themeBtnDark').classList.toggle('active', theme === 'dark');
+      if (three3D.active && three3D.exh && !three3D.lite) {
+        launch3DGallery(three3D.exh, true);
+      }
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+      setTheme(saved);
+    }
+
+    /* ==========================================================================
+       3. STATE & SEED DATA (PERSISTED IN LOCALSTORAGE)
+       ========================================================================== */
+    const DB_KEY = 'kaf_3d_flagship_db_v1';
+
+    function createSeedDB() {
+      const now = Date.now();
+      return {
+        exhibitions: [
+          {
+            id: 'exh-color-form',
+            title: 'Цвет и форма',
+            subtitle: 'Выставка современной живописи',
+            desc: 'Коллекция произведений, посвящённая поиску баланса между цветом, формой и живой эмоцией. В зале представлены оригиналы на холсте, активный аукционный лот и музейный экспонат.',
+            category: 'Живопись',
+            author: 'Алина С.',
+            authorRole: 'Художник',
+            authorAvatar: PHOTOS.avatars.alina,
+            authorBio: 'Современный художник из Алматы. Участник международных выставок и арт-резиденций.',
+            cover: PHOTOS.rooms.contemporary,
+            roomId: 'large',
+            access: 'free',
+            entryPrice: 0,
+            views: 2480,
+            favs: 326,
+            status: 'active',
+            isMine: false,
+            artworks: [
+              {
+                id: 'art-portrait', title: 'Портрет в цвете',
+                desc: 'Яркий портрет, в котором цвет становится языком эмоций. Сочетание насыщенных контрастов и выразительных мазков передаёт внутреннюю силу современного человека.',
+                category: 'Живопись', style: 'Современное искусство', year: 2026,
+                type: 'physical', material: 'Холст, акрил', size: '90 × 120 см', frame: 'В раме',
+                saleMode: 'fixed', price: 450000, status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка по Казахстану транспортной компанией или самовывоз из галереи.',
+                images: [PHOTOS.art.portrait, PHOTOS.art.impasto, PHOTOS.rooms.small]
+              },
+              {
+                id: 'art-city-rhythm', title: 'Городской ритм',
+                desc: 'Атмосферный вечерний мегаполис в отражениях дождя и тёплых огнях проспекта.',
+                category: 'Фотография', style: 'Уличная фотография', year: 2026,
+                type: 'physical', material: 'Архивная печать, дибонд', size: '100 × 80 см', frame: 'В раме',
+                saleMode: 'auction', price: 185000, step: 15000, endTime: now + 3600000 * 6 + 1440000,
+                bids: [
+                  { user: 'Аскар М.', amount: 185000, time: '14:22' },
+                  { user: 'Динара К.', amount: 170000, time: '11:40' },
+                  { user: 'Тимур Б.', amount: 155000, time: '09:15' }
+                ],
+                status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка по Казахстану или самовывоз из галереи.',
+                images: [PHOTOS.art.city, PHOTOS.rooms.medium]
+              },
+              {
+                id: 'art-quiet-light', title: 'Тихий свет',
+                desc: 'Золотой час над горным озером, выполненный в технике многослойной лессировки.',
+                category: 'Живопись', style: 'Импрессионизм', year: 2026,
+                type: 'physical', material: 'Холст, масло', size: '80 × 60 см', frame: 'В раме',
+                saleMode: 'fixed', price: 140000, status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка по Казахстану или самовывоз из галереи.',
+                images: [PHOTOS.art.landscape, PHOTOS.art.golden]
+              },
+              {
+                id: 'art-form-color', title: 'Форма и цвет',
+                desc: 'Экспонат из частного собрания. Демонстрируется в 3D-галерее без продажи.',
+                category: 'Живопись', style: 'Абстракционизм', year: 2025,
+                type: 'physical', material: 'Холст, смешанная техника', size: '110 × 110 см', frame: 'Без рамы',
+                saleMode: 'none', price: 0, status: 'available', shipping: false, pickup: false, deliveryNote: '',
+                images: [PHOTOS.art.abstract]
+              },
+              {
+                id: 'art-sold-floral', title: 'Классический натюрморт',
+                desc: 'Работа из весенней серии. Приобретена коллекционером.',
+                category: 'Живопись', style: 'Классика', year: 2025,
+                type: 'physical', material: 'Холст, масло', size: '60 × 80 см', frame: 'В раме',
+                saleMode: 'fixed', price: 210000, status: 'sold', shipping: true, pickup: true, deliveryNote: '',
+                images: [PHOTOS.art.floral]
+              }
+            ]
+          },
+          {
+            id: 'exh-city-details',
+            title: 'Город в деталях',
+            subtitle: 'Фотографическая серия о жизни мегаполиса',
+            desc: 'Авторская художественная фотография архитектуры, света и тихих моментов современного города.',
+            category: 'Фотография',
+            author: 'Рустем К.',
+            authorRole: 'Фотограф',
+            authorAvatar: PHOTOS.avatars.rustem,
+            authorBio: 'Архитектурный и документальный фотограф из Астаны.',
+            cover: PHOTOS.rooms.medium,
+            roomId: 'medium',
+            access: 'paid',
+            entryPrice: 1000,
+            views: 1320,
+            favs: 184,
+            status: 'active',
+            isMine: false,
+            artworks: [
+              {
+                id: 'art-cinematic-1', title: 'Над облаками',
+                desc: 'Лимитированный отпечаток на баритовой бумаге с подписью автора.',
+                category: 'Фотография', style: 'Арт-фотография', year: 2026,
+                type: 'physical', material: 'Баритовая бумага', size: '70 × 100 см', frame: 'В раме',
+                saleMode: 'fixed', price: 125000, status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка в тубусе или самовывоз из галереи.',
+                images: [PHOTOS.art.cinematic]
+              },
+              {
+                id: 'art-golden-1', title: 'Отражение рассвета',
+                desc: 'Аукционный отпечаток из серии «Тишина».',
+                category: 'Фотография', style: 'Пейзаж', year: 2026,
+                type: 'physical', material: 'Фотобумага Hahnemühle', size: '90 × 60 см', frame: 'Без рамы',
+                saleMode: 'auction', price: 95000, step: 10000, endTime: now + 3600000 * 14,
+                bids: [{ user: 'Ерлан Т.', amount: 95000, time: '12:10' }],
+                status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка по Казахстану или самовывоз из галереи.',
+                images: [PHOTOS.art.golden]
+              }
+            ]
+          },
+          {
+            id: 'exh-modern-portraits',
+            title: 'Современные образы',
+            subtitle: 'Аукционная выставка цифрового искусства',
+            desc: 'Цифровые произведения высокого разрешения с мгновенной защищённой выдачей файла после оплаты.',
+            category: 'Цифровое искусство',
+            author: 'ART Collective',
+            authorRole: 'Объединение',
+            authorAvatar: PHOTOS.avatars.artem,
+            authorBio: 'Независимое объединение художников и цифровых дизайнеров.',
+            cover: PHOTOS.rooms.xlarge,
+            roomId: 'xlarge',
+            access: 'free',
+            entryPrice: 0,
+            views: 3940,
+            favs: 512,
+            status: 'active',
+            isMine: false,
+            artworks: [
+              {
+                id: 'art-dig-1', title: 'Экспрессия #04',
+                desc: 'Цифровой оригинал в максимальном разрешении для коллекционирования и арт-печати.',
+                category: 'Цифровое искусство', style: 'Digital Art', year: 2026,
+                type: 'digital', resolution: '4096 × 5120 px',
+                saleMode: 'fixed', price: 75000, status: 'available', shipping: false, pickup: false,
+                deliveryNote: 'Защищённая выдача файла сразу после оплаты.',
+                images: [PHOTOS.art.expressive]
+              },
+              {
+                id: 'art-dig-2', title: 'Импульс формы',
+                desc: 'Уникальный цифровой лот для открытого аукциона.',
+                category: 'Цифровое искусство', style: 'Генеративное искусство', year: 2026,
+                type: 'digital', resolution: '3840 × 4800 px',
+                saleMode: 'auction', price: 110000, step: 10000, endTime: now + 3600000 * 4 + 900000,
+                bids: [{ user: 'Сауле Н.', amount: 110000, time: '15:05' }],
+                status: 'available', shipping: false, pickup: false,
+                deliveryNote: 'Защищённая выдача файла сразу после оплаты.',
+                images: [PHOTOS.art.modern]
+              }
+            ]
+          },
+          {
+            id: 'exh-my-first',
+            title: 'Моя первая выставка',
+            subtitle: 'Авторская ретроспектива 2025–2026',
+            desc: 'Персональная 3D-галерея с платным входом и продажей оригинальных полотен.',
+            category: 'Живопись',
+            author: 'Алина С.',
+            authorRole: 'Художник',
+            authorAvatar: PHOTOS.avatars.alina,
+            authorBio: 'Ваша персональная галерея в KAF 3D Gallery.',
+            cover: PHOTOS.rooms.small,
+            roomId: 'small',
+            access: 'paid',
+            entryPrice: 1000,
+            views: 1248,
+            favs: 142,
+            status: 'active',
+            isMine: true,
+            artworks: [
+              {
+                id: 'art-my-1', title: 'Ботаническая поэзия',
+                desc: 'Нежный цветочный этюд, написанный маслом на льняном холсте.',
+                category: 'Живопись', style: 'Ботаника', year: 2026,
+                type: 'physical', material: 'Холст, масло', size: '70 × 90 см', frame: 'В раме',
+                saleMode: 'fixed', price: 165000, status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка по Казахстану или самовывоз из галереи.',
+                images: [PHOTOS.art.botanical]
+              },
+              {
+                id: 'art-my-2', title: 'Диалог фактур',
+                desc: 'Работа в технике пастозной живописи.',
+                category: 'Живопись', style: 'Абстракция', year: 2026,
+                type: 'physical', material: 'Холст, акрил', size: '80 × 100 см', frame: 'Без рамы',
+                saleMode: 'fixed', price: 190000, status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка по Казахстану или самовывоз из галереи.',
+                images: [PHOTOS.art.canvas]
+              }
+            ]
+          },
+          {
+            id: 'exh-draft',
+            title: 'Весенние этюды',
+            subtitle: 'Черновик новой экспозиции',
+            desc: 'Подготовка камерной выставки акварельных и масляных этюдов.',
+            category: 'Иллюстрация',
+            author: 'Алина С.',
+            authorRole: 'Художник',
+            authorAvatar: PHOTOS.avatars.alina,
+            authorBio: 'Ваша персональная галерея в KAF 3D Gallery.',
+            cover: PHOTOS.rooms.large,
+            roomId: 'small',
+            access: 'free',
+            entryPrice: 0,
+            views: 0,
+            favs: 0,
+            status: 'draft',
+            isMine: true,
+            artworks: [
+              {
+                id: 'art-dr-1', title: 'Утренний сад',
+                desc: 'Лёгкий пленэрный этюд.',
+                category: 'Иллюстрация', style: 'Ботаника', year: 2026,
+                type: 'physical', material: 'Бумага, акварель', size: '40 × 50 см', frame: 'Без рамы',
+                saleMode: 'fixed', price: 55000, status: 'available', shipping: true, pickup: true,
+                deliveryNote: 'Доставка или самовывоз из галереи.',
+                images: [PHOTOS.art.floral]
+              }
+            ]
+          }
+        ],
+        unlockedIds: ['exh-color-form', 'exh-modern-portraits', 'exh-my-first'],
+        favoriteIds: ['exh-color-form'],
+        cart: [],
+        orders: [
+          {
+            id: 'ORD-2612-01', date: '12 дек 2026', status: 'Оплачен', total: 75000,
+            items: [{ title: 'Экспрессия #04', type: 'digital', price: 75000, img: PHOTOS.art.expressive }]
+          }
+        ]
+      };
+    }
+
+    let db = null;
+    let ui = {
+      view: 'home', catalogQuery: '', catalogCat: 'Все', catalogAccess: 'all', catalogSort: 'popular',
+      myFilter: 'all', statsPeriod: '7d', activeExhId: null, activeArtId: null, openedFrom3D: false
+    };
+    let constructorState = null;
+    let artFormState = null;
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return createSeedDB();
+    }
+
+    function saveDB() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+      updateCartBadge();
+    }
+
+    function fmtKZT(n) { return Number(n || 0).toLocaleString('ru-RU') + ' ₸'; }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'toast'; el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 200); }, 2600);
+    }
+
+    function openModal(html, wide = false) {
+      const box = document.getElementById('modalBox');
+      box.className = 'modal-box' + (wide ? ' wide' : '');
+      box.innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    function copyText(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      showToast('Ссылка скопирована');
+    }
+
+    function updateCartBadge() {
+      const b = document.getElementById('cartBadge');
+      b.style.display = db.cart.length ? 'flex' : 'none';
+      b.textContent = db.cart.length;
+    }
+
+    function navigate(viewId) {
+      ui.view = viewId;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === viewId));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (viewId === 'home') renderHome();
+      if (viewId === 'catalog') renderCatalog();
+      if (viewId === 'auctions') renderAuctions();
+      if (viewId === 'my-exhibitions') renderMyExhibitions();
+      if (viewId === 'stats') renderStats();
+    }
+
+    /* ==========================================================================
+       4. HOME VIEW — EDITORIAL CONSUMER-FIRST GALLERY (ZERO ADMIN WIDGETS!)
+       ========================================================================== */
+    function renderHome() {
+      const mine = db.exhibitions.filter(e => e.isMine);
+      const published = db.exhibitions.filter(e => e.status === 'active');
+      const dayExh = published[0];
+      const liveLots = [];
+      published.forEach(e => e.artworks.forEach(a => {
+        if (a.saleMode === 'auction' && a.status === 'available') liveLots.push({ exh: e, art: a });
+      }));
+      const hotLot = liveLots[0];
+      const allWorks = [];
+      published.forEach(e => e.artworks.forEach(a => allWorks.push({ exh: e, art: a })));
+
+      document.getElementById('view-home').innerHTML = `
+        <!-- 1. FULL-BLEED PHOTOGRAPHIC HERO + 2 EDITORIAL SPOTLIGHTS -->
+        <div class="hero-showcase">
+          <div class="hero-banner" id="heroBanner">
+            <img class="hero-fallback-img" src="${PHOTOS.rooms.hero}" alt="KAF 3D Gallery" />
+            <canvas class="hero-gl-canvas" id="heroGlCanvas" aria-hidden="true"></canvas>
+            <div class="hero-scrim"></div>
+            <div class="hero-inner">
+              <span class="badge badge-red">Создание и публикация бесплатны · 0 ₸</span>
+              <h1 class="hero-h1">Создайте свою<br><em>3D-выставку</em></h1>
+              <p class="hero-p">Виртуальное пространство для художников, фотографов и творческих проектов. Выберите готовый зал, загрузите работы и откройте двери зрителям.</p>
+              <div class="hero-ctas">
+                <button class="btn btn-red btn-pill" onclick="startConstructor()">Создать выставку →</button>
+                <button class="btn btn-glass btn-pill" onclick="launch3DById('${dayExh.id}')">Открыть 3D-зал</button>
+              </div>
+              <div class="hero-stats">
+                <div class="hero-stat"><b>${published.length}</b><span>выставок</span></div>
+                <div class="hero-stat"><b>${allWorks.length}</b><span>работ</span></div>
+                <div class="hero-stat"><b>${liveLots.length}</b><span>лотов в эфире</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 2. KAF-STYLE CIRCULAR QUICK ACTIONS -->
+        <div class="stories-strip">
+          <button class="story-btn" onclick="navigate('my-exhibitions')">
+            <span class="story-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+            <span class="story-lbl">Мои<br>выставки</span>
+          </button>
+          <button class="story-btn" onclick="navigate('catalog')">
+            <span class="story-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+            <span class="story-lbl">Каталог<br>выставок</span>
+          </button>
+          <button class="story-btn accent" onclick="navigate('auctions')">
+            <span class="story-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/></svg></span>
+            <span class="story-lbl">Живые<br>аукционы</span>
+          </button>
+          <button class="story-btn" onclick="navigate('stats')">
+            <span class="story-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            <span class="story-lbl">Статистика<br>автора</span>
+          </button>
+          <button class="story-btn" onclick="launch3DById('${dayExh.id}')">
+            <span class="story-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="story-lbl">3D-демо<br>зал</span>
+          </button>
+        </div>
+
+        <!-- 3. MY EXHIBITIONS STRIP -->
+        <div class="sec-head">
+          <h2 class="sec-title">Мои выставки</h2>
+          <button class="sec-more" onclick="navigate('my-exhibitions')">Все (${mine.length}) ›</button>
+        </div>
+        <div class="grid-2">
+          ${mine.slice(0, 2).map(e => `
+            <div class="surface-card" style="display:flex; gap:14px; align-items:center; padding:14px;">
+              <img src="${e.cover}" alt="${e.title}" style="width:104px; height:84px; border-radius:14px; object-fit:cover; flex-shrink:0; cursor:pointer;" onclick="openExhibition('${e.id}')" />
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:800; font-size:15.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px;">${e.title}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                  <span class="badge ${e.status==='active'?'badge-green-soft':'badge-neutral'}">${e.status==='active'?'Активна':'Черновик'}</span>
+                  <span class="badge badge-gold-soft">${e.access==='paid'?'Платный вход • '+fmtKZT(e.entryPrice):'Бесплатный вход'}</span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span style="font-size:12px; color:var(--text-2);">${e.views.toLocaleString('ru-RU')} просм. • ${e.artworks.length} работ</span>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-sm btn-primary" onclick="launch3DById('${e.id}')">3D</button>
+                    <button class="btn btn-sm btn-outline" onclick="editExhibition('${e.id}')">Ред.</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- 4. CURATED EDITORIAL GRID: NOW IN 3D GALLERIES -->
+        <div class="sec-head">
+          <h2 class="sec-title editorial">Сейчас в 3D-галереях</h2>
+          <button class="sec-more" onclick="navigate('catalog')">Весь каталог ›</button>
+        </div>
+        <div class="grid-3">
+          ${published.slice(0, 3).map(renderExhCard).join('')}
+        </div>
+
+        <!-- 5. LIVE AUCTIONS SHOWCASE -->
+        <div class="sec-head">
+          <h2 class="sec-title editorial">Живые аукционы</h2>
+          <button class="sec-more" onclick="navigate('auctions')">Все лоты ›</button>
+        </div>
+        <div class="grid-3">
+          ${liveLots.slice(0, 3).map(({ exh, art }) => `
+            <article class="exh-card" onclick="openArtworkDetail('${exh.id}','${art.id}',false)">
+              <div class="exh-media">
+                <img src="${art.images[0]}" alt="${art.title}" />
+                <div class="media-badges">
+                  <span class="badge badge-red"><span class="live-dot"></span>LIVE</span>
+                  <span class="badge badge-glass" data-countdown="${art.endTime}">--:--:--</span>
+                </div>
+              </div>
+              <div class="exh-body">
+                <div class="exh-title">${art.title}</div>
+                <div class="exh-sub">${exh.author} • «${exh.title}»</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:12px; border-top:1px solid var(--border);">
+                  <div>
+                    <div style="font-size:11px; color:var(--text-muted);">Текущая ставка (${(art.bids||[]).length})</div>
+                    <div style="font-size:17px; font-weight:800;">${fmtKZT(art.price)}</div>
+                  </div>
+                  <button class="btn btn-sm btn-red btn-pill">Сделать ставку</button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <!-- 6. ART MAGAZINE COLLECTION GRID -->
+        <div class="sec-head">
+          <h2 class="sec-title editorial">Коллекция работ</h2>
+          <button class="sec-more" onclick="navigate('catalog')">Смотреть все ›</button>
+        </div>
+        <div class="grid-4">
+          ${allWorks.slice(0, 4).map(({ exh, art }) => `
+            <article class="art-card" onclick="openArtworkDetail('${exh.id}','${art.id}',false)">
+              <div class="art-frame-wrap">
+                <img src="${art.images[0]}" alt="${art.title}" />
+                <div class="media-badges">
+                  ${art.status==='sold' ? '<span class="badge badge-glass">Продана</span>'
+                    : art.saleMode==='auction' ? '<span class="badge badge-red">Аукцион</span>'
+                    : art.saleMode==='none' ? '<span class="badge badge-glass">Экспонат</span>'
+                    : '<span class="badge badge-green">В наличии</span>'}
+                </div>
+              </div>
+              <div style="padding:13px 14px 15px;">
+                <div style="font-weight:800; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${art.title}</div>
+                <div style="font-size:12px; color:var(--text-2); margin:2px 0 8px;">${exh.author} • ${art.type==='digital'?'Цифровое':art.material}</div>
+                <div style="font-weight:800; font-size:14.5px; color:var(--gold-dark);">
+                  ${art.saleMode==='none' ? 'Только просмотр' : fmtKZT(art.price)}
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <!-- 7. FOUR READY 3D ROOM TEMPLATES -->
+        <div class="sec-head">
+          <h2 class="sec-title editorial">Четыре готовых 3D-пространства</h2>
+          <button class="sec-more" onclick="startConstructor()">Создать бесплатно ›</button>
+        </div>
+        <div class="grid-4">
+          ${ROOM_TEMPLATES.map(r => `
+            <div class="room-showcase-card" onclick="startConstructor(null, '${r.id}')">
+              <img src="${r.img}" alt="${r.name}" />
+              <div class="spotlight-scrim"></div>
+              <div style="position:relative; z-index:2; color:#FFFFFF;">
+                <span class="badge badge-gold" style="margin-bottom:6px;">до ${r.limit} работ</span>
+                <div style="font-weight:800; font-size:17px;">${r.name}</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.82);">${r.desc}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      initHeroCanvas();
+    }
+
+    function renderExhCard(e) {
+      const hasAuc = e.artworks.some(a => a.saleMode === 'auction' && a.status === 'available');
+      const isFav = db.favoriteIds.includes(e.id);
+      return `
+        <article class="exh-card" onclick="openExhibition('${e.id}')">
+          <div class="exh-media">
+            <img src="${e.cover}" alt="${e.title}" />
+            <div class="media-badges">
+              ${e.access === 'paid'
+                ? `<span class="badge badge-gold">Платный вход · ${fmtKZT(e.entryPrice)}</span>`
+                : `<span class="badge badge-green">Бесплатный вход</span>`}
+              ${hasAuc ? `<span class="badge badge-glass">Аукцион</span>` : ''}
+            </div>
+            <button class="heart-btn ${isFav?'active':''}" onclick="event.stopPropagation(); toggleFavorite('${e.id}')" aria-label="В избранное">${isFav?'♥':'♡'}</button>
+          </div>
+          <div class="exh-body">
+            <div class="exh-title">${e.title}</div>
+            <div class="exh-sub">${e.subtitle || e.category}</div>
+            <div class="exh-meta">
+              <span class="author-chip">
+                <img class="avatar-img" src="${e.authorAvatar || PHOTOS.avatars.alina}" alt="${e.author}" />
+                <span>${e.author}</span>
+              </span>
+              <span>${e.views.toLocaleString('ru-RU')} просм. • ${e.artworks.length} работ</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleFavorite(id) {
+      const i = db.favoriteIds.indexOf(id);
+      if (i >= 0) db.favoriteIds.splice(i, 1); else db.favoriteIds.push(id);
+      saveDB();
+      if (ui.view === 'home') renderHome();
+      if (ui.view === 'catalog') renderCatalog();
+      if (ui.view === 'exhibition') openExhibition(id);
+    }
+
+    /* ==========================================================================
+       5. CATALOG & EXHIBITION DETAIL
+       ========================================================================== */
+    function renderCatalog() {
+      const cats = ['Все', 'Живопись', 'Фотография', 'Иллюстрация', 'Цифровое искусство'];
+      let list = db.exhibitions.filter(e => e.status === 'active');
+      if (ui.catalogCat !== 'Все') list = list.filter(e => e.category === ui.catalogCat);
+      if (ui.catalogAccess === 'free') list = list.filter(e => e.access === 'free');
+      if (ui.catalogAccess === 'paid') list = list.filter(e => e.access === 'paid');
+      if (ui.catalogAccess === 'auction') list = list.filter(e => e.artworks.some(a => a.saleMode === 'auction' && a.status === 'available'));
+      if (ui.catalogQuery.trim()) {
+        const q = ui.catalogQuery.toLowerCase();
+        list = list.filter(e => e.title.toLowerCase().includes(q) || e.author.toLowerCase().includes(q));
+      }
+      if (ui.catalogSort === 'popular') list.sort((a, b) => b.views - a.views);
+      if (ui.catalogSort === 'works') list.sort((a, b) => b.artworks.length - a.artworks.length);
+
+      document.getElementById('view-catalog').innerHTML = `
+        <div class="page-bar">
+          <h1 class="sec-title editorial" style="font-size:34px;">Каталог 3D-выставок</h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input class="input" style="width:220px;" placeholder="Поиск выставок и авторов..." value="${ui.catalogQuery}" oninput="ui.catalogQuery=this.value; renderCatalog();" />
+            <select class="select" style="width:165px;" onchange="ui.catalogAccess=this.value; renderCatalog();">
+              <option value="all" ${ui.catalogAccess==='all'?'selected':''}>Любой доступ</option>
+              <option value="free" ${ui.catalogAccess==='free'?'selected':''}>Бесплатный вход</option>
+              <option value="paid" ${ui.catalogAccess==='paid'?'selected':''}>Платный вход</option>
+              <option value="auction" ${ui.catalogAccess==='auction'?'selected':''}>Есть аукцион</option>
+            </select>
+            <select class="select" style="width:165px;" onchange="ui.catalogSort=this.value; renderCatalog();">
+              <option value="popular" ${ui.catalogSort==='popular'?'selected':''}>По популярности</option>
+              <option value="works" ${ui.catalogSort==='works'?'selected':''}>По числу работ</option>
+            </select>
+          </div>
+        </div>
+        <div class="pills-bar">
+          ${cats.map(c => `<button class="pill ${ui.catalogCat===c?'active':''}" onclick="ui.catalogCat='${c}'; renderCatalog();">${c}</button>`).join('')}
+        </div>
+        <div class="grid-3">
+          ${list.length ? list.map(renderExhCard).join('') : `<div class="surface-card" style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-2);">Выставки по вашему запросу не найдены.</div>`}
+        </div>
+      `;
+    }
+
+    function openExhibition(id) {
+      ui.activeExhId = id;
+      const e = db.exhibitions.find(x => x.id === id);
+      if (!e) return;
+      const unlocked = e.access === 'free' || db.unlockedIds.includes(e.id);
+      const isFav = db.favoriteIds.includes(e.id);
+
+      document.getElementById('view-exhibition').innerHTML = `
+        <div class="page-bar">
+          <button class="btn btn-sm btn-outline btn-pill" onclick="navigate('catalog')">← Каталог</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm btn-outline btn-pill" onclick="toggleFavorite('${e.id}')">${isFav?'♥ В избранном':'♡ В избранное'}</button>
+            <button class="btn btn-sm btn-outline btn-pill" onclick="openShareQRModal('${e.id}')">Поделиться / QR</button>
+          </div>
+        </div>
+
+        <div class="split-layout even">
+          <div class="exh-media" style="border-radius:24px; border:1px solid var(--border); aspect-ratio:16/11;">
+            <img src="${e.cover}" alt="${e.title}" />
+            <div class="media-badges">
+              ${e.access==='paid' ? `<span class="badge badge-gold">Платный вход · ${fmtKZT(e.entryPrice)}</span>` : `<span class="badge badge-green">Бесплатный вход</span>`}
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h1 class="serif" style="font-size:36px; line-height:1.1; margin-bottom:6px;">${e.title}</h1>
+            <p style="margin:0 0 14px; color:var(--text-2); font-size:14.5px;">${e.subtitle || e.category}</p>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-2); padding:10px 14px; border-radius:14px; margin-bottom:14px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img class="avatar-img" style="width:38px; height:38px;" src="${e.authorAvatar || PHOTOS.avatars.alina}" alt="${e.author}" />
+                <div><div style="font-weight:800;">${e.author}</div><div style="font-size:12px; color:var(--text-2);">${e.authorRole}</div></div>
+              </div>
+              <button class="btn btn-sm btn-outline btn-pill" onclick="openAuthorModal('${e.id}')">О авторе ›</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; text-align:center;">
+              <div style="background:var(--surface-2); padding:10px; border-radius:14px;"><div style="font-weight:800; font-size:18px;">${e.artworks.length}</div><div style="font-size:11.5px; color:var(--text-2);">работ</div></div>
+              <div style="background:var(--surface-2); padding:10px; border-radius:14px;"><div style="font-weight:800; font-size:18px;">${e.views.toLocaleString('ru-RU')}</div><div style="font-size:11.5px; color:var(--text-2);">посещений</div></div>
+              <div style="background:var(--surface-2); padding:10px; border-radius:14px;"><div style="font-weight:800; font-size:18px;">${e.favs}</div><div style="font-size:11.5px; color:var(--text-2);">в избранном</div></div>
+            </div>
+
+            <p style="font-size:14px; color:var(--text-2); margin:0 0 18px;">${e.desc}</p>
+            ${unlocked
+              ? `<button class="btn btn-red btn-pill btn-full" onclick="launch3DById('${e.id}')">Войти в 3D-выставку →</button>`
+              : `<button class="btn btn-gold btn-pill btn-full" onclick="openPayEntryModal('${e.id}')">Оплатить вход • ${fmtKZT(e.entryPrice)} →</button>`}
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 class="sec-title editorial">Работы выставки</h2>
+          <span style="font-size:12.5px; color:var(--text-2);">${unlocked ? 'Нажмите на произведение для просмотра' : 'Полный просмотр откроется после оплаты входа'}</span>
+        </div>
+        <div class="grid-4">
+          ${e.artworks.map(a => `
+            <article class="art-card" onclick="${unlocked ? `openArtworkDetail('${e.id}','${a.id}',false)` : `openPayEntryModal('${e.id}')`}">
+              <div class="art-frame-wrap">
+                <img src="${a.images[0]}" alt="${a.title}" style="${unlocked?'':'filter:blur(8px); transform:scale(1.08);'}" />
+                ${!unlocked ? `<div style="position:absolute; inset:0; background:rgba(10,10,13,0.42); display:flex; align-items:center; justify-content:center; padding:12px; text-align:center; color:#fff; font-size:12px; font-weight:700;">Доступно после оплаты входа</div>` : ''}
+              </div>
+              <div style="padding:12px 14px;">
+                <div style="font-weight:800; font-size:14.5px;">${a.title}</div>
+                <div style="font-size:13px; color:var(--gold-dark); font-weight:700; margin-top:4px;">${a.saleMode==='none'?'Без продажи':fmtKZT(a.price)}</div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+      navigate('exhibition');
+    }
+
+    function openPayEntryModal(exhId) {
+      const e = db.exhibitions.find(x => x.id === exhId);
+      const fee = Math.round(e.entryPrice * 0.2);
+      openModal(`
+        <h3 class="serif" style="font-size:28px; margin-bottom:6px;">Оплата входа</h3>
+        <p style="font-size:13.5px; color:var(--text-2); margin:0 0 14px;">«${e.title}» • Один оплаченный доступ на аккаунт KAF с бесплатным повторным входом.</p>
+        <div class="surface-card" style="background:var(--surface-2); margin-bottom:16px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:17px; margin-bottom:6px;"><span>К оплате</span><span>${fmtKZT(e.entryPrice)}</span></div>
+          <div style="font-size:12px; color:var(--text-2);">Автору (80%): ${fmtKZT(e.entryPrice - fee)} • Комиссия KAF (20%): ${fmtKZT(fee)}</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-pill" style="flex:1;" onclick="closeModal()">Отмена</button>
+          <button class="btn btn-red btn-pill" style="flex:1.4;" onclick="db.unlockedIds.push('${e.id}'); saveDB(); closeModal(); showToast('Доступ к 3D-выставке открыт!'); openExhibition('${e.id}');">Оплатить</button>
+        </div>
+      `);
+    }
+
+    function openAuthorModal(exhId) {
+      const e = db.exhibitions.find(x => x.id === exhId);
+      openModal(`
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <img class="avatar-img" style="width:52px; height:52px;" src="${e.authorAvatar || PHOTOS.avatars.alina}" alt="${e.author}" />
+          <div><h3 style="font-size:19px;">${e.author}</h3><div style="font-size:12.5px; color:var(--text-2);">${e.authorRole}</div></div>
+        </div>
+        <p style="font-size:14px; color:var(--text-2); margin:0 0 16px;">${e.authorBio}</p>
+        <div class="info-note" style="margin-bottom:16px;">Все вопросы по приобретению работ, доставке и аукционам обрабатываются через поддержку KAF 3D Gallery.</div>
+        <button class="btn btn-primary btn-pill btn-full" onclick="closeModal()">Закрыть</button>
+      `);
+    }
+
+    /* ==========================================================================
+       6. ARTWORK DETAIL ("О РАБОТЕ") — ALL 5 TZ STATES + SUPPORT + LIGHTBOX
+       ========================================================================== */
+    function openArtworkDetail(exhId, artId, from3D = false) {
+      ui.activeExhId = exhId; ui.activeArtId = artId; ui.openedFrom3D = from3D;
+      const exh = exhId === '__preview__' ? three3D.exh : db.exhibitions.find(x => x.id === exhId);
+      const art = exh && exh.artworks.find(a => a.id === artId);
+      if (!art) return;
+      if (from3D) document.getElementById('gallery3dOverlay').classList.remove('open');
+
+      const backFn = from3D ? 'returnTo3DGallery()' : `openExhibition('${exh.id}')`;
+      const ownedDigital = art.type === 'digital' && db.orders.some(o => o.items.some(i => i.title === art.title));
+
+      let priceCard = '', buyBtn = '';
+      if (art.status === 'sold') {
+        priceCard = `<div class="surface-card" style="margin-bottom:14px;"><span class="badge badge-neutral">Продана / Зарезервирована</span><p style="margin:8px 0 0; font-size:13.5px; color:var(--text-2);">Физический оригинал приобретён коллекционером. Покупка недоступна.</p></div>`;
+        buyBtn = `<button class="btn btn-outline btn-pill" style="flex:1.2;" disabled>Продана</button>`;
+      } else if (art.saleMode === 'none') {
+        priceCard = `<div class="surface-card" style="margin-bottom:14px;"><span class="badge badge-neutral">Только просмотр • Без продажи</span></div>`;
+      } else if (art.saleMode === 'auction') {
+        const minNext = art.price + (art.step || 10000);
+        priceCard = `
+          <div class="surface-card" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="badge badge-red-soft">● Активный аукцион</span>
+              <span style="font-weight:800; font-size:13px; color:var(--kaf-red);" data-countdown="${art.endTime}">--:--:--</span>
+            </div>
+            <div style="font-size:28px; font-weight:800;">${fmtKZT(art.price)}</div>
+            <div style="font-size:12.5px; color:var(--text-2); margin-bottom:12px;">Шаг: ${fmtKZT(art.step || 10000)} • Мин. ставка: ${fmtKZT(minNext)}</div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input type="number" class="input" id="bidInput" value="${minNext}" min="${minNext}" step="${art.step || 10000}" />
+              <button class="btn btn-red btn-pill" onclick="submitBid('${exh.id}','${art.id}',document.getElementById('bidInput').value)">Сделать ставку</button>
+            </div>
+            ${(art.bids || []).slice(0, 3).map(b => `<div style="display:flex; justify-content:space-between; font-size:12.5px; padding:6px 0; border-top:1px solid var(--border);"><span>${b.user} <span style="color:var(--text-muted);">• ${b.time}</span></span><b>${fmtKZT(b.amount)}</b></div>`).join('')}
+          </div>`;
+      } else if (art.type === 'digital') {
+        priceCard = `<div class="surface-card" style="margin-bottom:14px;"><span class="badge badge-gold-soft">Цифровое произведение</span><div style="font-size:28px; font-weight:800; margin:6px 0;">${fmtKZT(art.price)}</div><div style="font-size:12.5px; color:var(--green); font-weight:700;">● Защищённая выдача файла после оплаты</div></div>`;
+        buyBtn = ownedDigital
+          ? `<button class="btn btn-gold btn-pill" style="flex:1.2;" onclick="downloadDigital('${art.title}','${art.images[0]}')">Скачать файл</button>`
+          : `<button class="btn btn-red btn-pill" style="flex:1.2;" onclick="addToCart('${exh.id}','${art.id}')">Купить файл</button>`;
+      } else {
+        priceCard = `<div class="surface-card" style="margin-bottom:14px;"><span class="badge badge-gold-soft">Фиксированная цена</span><div style="font-size:28px; font-weight:800; margin:6px 0;">${fmtKZT(art.price)}</div><div style="font-size:12.5px; color:var(--text-2);"><span style="color:var(--green); font-weight:700;">● В наличии</span> • ${art.shipping && art.pickup ? 'Доставка / Самовывоз' : (art.shipping ? 'Доставка' : 'Самовывоз')}</div></div>`;
+        buyBtn = `<button class="btn btn-red btn-pill" style="flex:1.2;" onclick="addToCart('${exh.id}','${art.id}')">Добавить в корзину</button>`;
+      }
+
+      document.getElementById('view-artwork').innerHTML = `
+        <div class="page-bar">
+          <button class="btn btn-sm btn-outline btn-pill" onclick="${backFn}">${from3D ? '← Вернуться в 3D-зал' : '← К выставке'}</button>
+          <button class="btn btn-sm btn-outline btn-pill" onclick="copyText('https://kaf.gallery/artwork/${art.id}')">Поделиться</button>
+        </div>
+
+        <div class="split-layout even">
+          <div>
+            <div class="art-stage" onclick="openLightbox(document.getElementById('mainArtImg').src)">
+              <img id="mainArtImg" src="${art.images[0]}" alt="${art.title}" />
+            </div>
+            ${art.images.length > 1 ? `
+              <div class="thumbs-row">
+                ${art.images.map((s, i) => `<button class="thumb-btn ${i===0?'active':''}" onclick="document.getElementById('mainArtImg').src='${s}'; document.querySelectorAll('.thumb-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');"><img src="${s}" alt="Ракурс ${i+1}" /></button>`).join('')}
+              </div>` : ''}
+          </div>
+
+          <div>
+            <h1 class="serif" style="font-size:36px; line-height:1.1; margin-bottom:10px;">${art.title}</h1>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+              <img class="avatar-img" style="width:34px; height:34px;" src="${exh.authorAvatar || PHOTOS.avatars.alina}" alt="${exh.author}" />
+              <div><div style="font-weight:700;">${exh.author}</div><div style="font-size:12px; color:var(--text-2);">${exh.authorRole || 'Художник'}</div></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+              <span class="badge badge-neutral">${art.type==='digital'?'Цифровое произведение':'Физическая картина'}</span>
+              <span class="badge badge-neutral">${art.category}</span>
+              ${art.material ? `<span class="badge badge-neutral">${art.material}</span>` : ''}
+              <span class="badge badge-neutral">${art.type==='digital' ? (art.resolution||'3840×5120 px') : art.size}</span>
+              ${art.frame && art.type==='physical' ? `<span class="badge badge-neutral">${art.frame}</span>` : ''}
+              <span class="badge badge-neutral">${art.year}</span>
+            </div>
+
+            ${priceCard}
+
+            <div class="surface-card" style="margin-bottom:14px;">
+              <div style="font-weight:800; margin-bottom:6px;">Описание</div>
+              <p style="margin:0; font-size:14px; color:var(--text-2);">${art.desc || 'Авторское произведение.'}</p>
+              ${art.deliveryNote && art.saleMode!=='none' ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); font-size:13px; color:var(--text-2);"><b>Условия получения:</b> ${art.deliveryNote}</div>` : ''}
+            </div>
+
+            <div class="sticky-cta">
+              <button class="btn btn-outline btn-pill" style="flex:1;" onclick="openSupportModal('${exh.id}','${art.id}','${art.title}')">Связаться с поддержкой</button>
+              ${buyBtn}
+            </div>
+          </div>
+        </div>
+      `;
+      navigate('artwork');
+    }
+
+    function openLightbox(src) {
+      openModal(`
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+          <button class="btn btn-sm btn-outline btn-pill" onclick="const i=document.getElementById('lbImg'); i.style.transform=i.style.transform==='scale(1.8)'?'scale(1)':'scale(1.8)';">Увеличить 2×</button>
+          <button class="btn btn-sm btn-outline btn-pill" onclick="closeModal()">Закрыть ✕</button>
+        </div>
+        <div style="overflow:auto; max-height:75vh; text-align:center;"><img id="lbImg" src="${src}" style="margin:0 auto; max-height:70vh; border-radius:10px; transition:transform 0.2s;" /></div>
+      `, true);
+    }
+
+    function openSupportModal(exhId, artId, title) {
+      openModal(`
+        <h3 class="serif" style="font-size:28px; margin-bottom:6px;">Поддержка KAF 3D Gallery</h3>
+        <p style="font-size:13px; color:var(--text-2); margin:0 0 14px;">Автоматически прикреплено: Выставка <b>#${exhId}</b> • Работа <b>#${artId}</b> («${title}»).</p>
+        <div class="field"><textarea class="textarea" placeholder="Задайте вопрос по покупке, доставке, самовывозу или аукциону..."></textarea></div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-pill" style="flex:1;" onclick="closeModal()">Отмена</button>
+          <button class="btn btn-red btn-pill" style="flex:1.2;" onclick="closeModal(); showToast('Обращение отправлено в поддержку KAF');">Отправить</button>
+        </div>
+      `);
+    }
+
+    function submitBid(exhId, artId, val) {
+      const exh = db.exhibitions.find(x => x.id === exhId);
+      const art = exh && exh.artworks.find(a => a.id === artId);
+      if (!art) return;
+      const n = Number(val), minNext = art.price + (art.step || 10000);
+      if (isNaN(n) || n < minNext) { showToast('Минимальная ставка: ' + fmtKZT(minNext)); return; }
+      art.price = n;
+      art.bids = art.bids || [];
+      art.bids.unshift({ user: 'Вы', amount: n, time: 'Только что' });
+      saveDB();
+      showToast('Ставка ' + fmtKZT(n) + ' принята!');
+      if (ui.view === 'artwork') openArtworkDetail(exhId, artId, ui.openedFrom3D);
+      if (ui.view === 'auctions') renderAuctions();
+    }
+
+    /* ==========================================================================
+       7. 4-STEP EXHIBITION CONSTRUCTOR + ADD / EDIT ARTWORK FORM
+       ========================================================================== */
+    function startConstructor(existing = null, preselectedRoom = 'small') {
+      constructorState = existing ? { ...JSON.parse(JSON.stringify(existing)), step: 1, isEdit: true } : {
+        id: 'exh-' + Date.now(), step: 1, isEdit: false, roomId: preselectedRoom,
+        title: 'Цвет и форма', subtitle: 'Выставка современной живописи', desc: 'Виртуальная экспозиция современных работ о балансе цвета и формы.',
+        category: 'Живопись', author: 'Алина С.', authorRole: 'Художник', authorAvatar: PHOTOS.avatars.alina,
+        cover: (ROOM_TEMPLATES.find(r => r.id === preselectedRoom) || ROOM_TEMPLATES[0]).img,
+        access: 'free', entryPrice: 1000, showAuthor: true, allowFav: true, showViews: true,
+        schedule: 'now', promote: true, artworks: []
+      };
+      navigate('constructor');
+      renderConstructor();
+    }
+
+    function editExhibition(id) {
+      const e = db.exhibitions.find(x => x.id === id);
+      if (e) startConstructor(e);
+    }
+
+    function goStep(s) {
+      if (s > 2 && constructorState.artworks.length < 1) { showToast('Добавьте минимум 1 работу'); return; }
+      constructorState.step = s;
+      renderConstructor();
+    }
+
+    function renderConstructor() {
+      const c = constructorState;
+      const room = ROOM_TEMPLATES.find(r => r.id === c.roomId) || ROOM_TEMPLATES[0];
+      let mainCol = '';
+
+      if (c.step === 1) {
+        mainCol = `
+          <h2 style="font-size:20px; margin-bottom:14px;">Выберите шаблон комнаты</h2>
+          <div class="grid-2" style="margin-bottom:14px;">
+            ${ROOM_TEMPLATES.map(r => `
+              <button class="exh-card" style="text-align:left; border:2px solid ${c.roomId===r.id?'var(--gold)':'var(--border)'};" onclick="constructorState.roomId='${r.id}'; constructorState.cover='${r.img}'; renderConstructor();">
+                <div class="exh-media">
+                  <img src="${r.img}" alt="${r.name}" />
+                  ${c.roomId===r.id ? `<span class="badge badge-gold" style="position:absolute; top:10px; right:10px;">✓ Выбрано</span>` : ''}
+                </div>
+                <div style="padding:12px 14px;">
+                  <div style="font-weight:800; font-size:15.5px;">${r.name}</div>
+                  <div style="font-size:12.5px; color:var(--text-2);">до ${r.limit} работ • ${r.dims[0]}×${r.dims[2]} м</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+          <div class="sticky-cta"><button class="btn btn-primary btn-pill btn-full" onclick="goStep(2)">Далее →</button></div>
+        `;
+      } else if (c.step === 2) {
+        const cnt = c.artworks.length, pct = Math.min(100, Math.round((cnt / room.limit) * 100));
+        const biggerRoom = ROOM_TEMPLATES.find(r => r.limit > room.limit);
+        mainCol = `
+          <h2 style="font-size:20px; margin-bottom:10px;">Работы (${cnt} из ${room.limit})</h2>
+          <div style="height:7px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin-bottom:14px;"><div style="height:100%; width:${pct}%; background:var(--gold);"></div></div>
+          ${cnt ? c.artworks.map((a, i) => `
+            <div class="work-row">
+              <img src="${a.images[0]}" alt="${a.title}" />
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a.title}</div>
+                <div style="font-size:12.5px; color:var(--text-2);">
+                  ${a.saleMode==='fixed' ? fmtKZT(a.price)+' • Фикс' : a.saleMode==='auction' ? 'Старт: '+fmtKZT(a.price)+' • Аукцион' : 'Без продажи'}
+                </div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="icon-circle" style="width:32px; height:32px; min-width:32px;" onclick="moveCArt(${i},-1)">↑</button>
+                <button class="icon-circle" style="width:32px; height:32px; min-width:32px;" onclick="moveCArt(${i},1)">↓</button>
+                <button class="icon-circle" style="width:32px; height:32px; min-width:32px;" onclick="openArtworkForm(${i})">✎</button>
+                <button class="icon-circle" style="width:32px; height:32px; min-width:32px; color:var(--kaf-red);" onclick="constructorState.artworks.splice(${i},1); renderConstructor();">✕</button>
+              </div>
+            </div>
+          `).join('') : `<div class="surface-card" style="text-align:center; padding:28px; color:var(--text-2); margin-bottom:12px;">Добавьте минимум 1 работу для публикации выставки.</div>`}
+          ${cnt >= room.limit && biggerRoom ? `<div class="info-note" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>Лимит комнаты (${room.limit}) исчерпан.</span><button class="btn btn-sm btn-gold" onclick="constructorState.roomId='${biggerRoom.id}'; renderConstructor();">Перейти на «${biggerRoom.name}»</button></div>` : ''}
+          <button class="btn btn-gold-soft btn-pill btn-full" ${cnt>=room.limit?'disabled':''} onclick="openArtworkForm(null)" style="margin:6px 0;">+ Добавить работу</button>
+          <div class="sticky-cta">
+            <button class="btn btn-outline btn-pill" style="flex:1;" onclick="goStep(1)">Назад</button>
+            <button class="btn btn-primary btn-pill" style="flex:1.4;" onclick="goStep(3)">Далее →</button>
+          </div>
+        `;
+      } else if (c.step === 3) {
+        const fee = Math.round((c.entryPrice || 0) * 0.2);
+        mainCol = `
+          <h2 style="font-size:20px; margin-bottom:14px;">Настройки выставки</h2>
+          <div class="surface-card" style="margin-bottom:14px;">
+            <div style="display:flex; gap:14px; align-items:center; margin-bottom:14px;">
+              <img src="${c.cover}" style="width:110px; height:82px; border-radius:14px; object-fit:cover;" />
+              <div>
+                <button class="btn btn-sm btn-outline btn-pill" onclick="document.getElementById('coverUploadInput').click()">Сменить обложку</button>
+                <input type="file" id="coverUploadInput" accept="image/*" style="display:none;" onchange="handleCoverUpload(event)" />
+                <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">JPG, PNG или WEBP</div>
+              </div>
+            </div>
+            <div class="field"><label class="field-label">Название выставки</label><input class="input" value="${c.title}" oninput="constructorState.title=this.value" /></div>
+            <div class="field"><div class="field-head"><label class="field-label">Описание</label><span class="counter">${c.desc.length}/300</span></div><textarea class="textarea" maxlength="300" oninput="constructorState.desc=this.value">${c.desc}</textarea></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="field" style="margin:0;"><label class="field-label">Категория</label><select class="select" onchange="constructorState.category=this.value">${['Живопись','Фотография','Иллюстрация','Цифровое искусство'].map(x=>`<option ${c.category===x?'selected':''}>${x}</option>`).join('')}</select></div>
+              <div class="field" style="margin:0;"><label class="field-label">Автор / Организатор</label><input class="input" value="${c.author}" oninput="constructorState.author=this.value" /></div>
+            </div>
+          </div>
+
+          <div class="surface-card" style="margin-bottom:14px;">
+            <div style="font-weight:800; margin-bottom:10px;">Доступ к выставке</div>
+            <div class="segmented" style="margin-bottom:12px;">
+              <button class="seg-btn ${c.access==='free'?'active':''}" onclick="constructorState.access='free'; renderConstructor();">Бесплатный вход</button>
+              <button class="seg-btn ${c.access==='paid'?'active':''}" onclick="constructorState.access='paid'; renderConstructor();">Платный вход</button>
+            </div>
+            ${c.access==='paid' ? `
+              <div class="field"><label class="field-label">Стоимость входа (₸)</label><input type="number" class="input" value="${c.entryPrice}" oninput="constructorState.entryPrice=Number(this.value)||0; renderConstructor();" /></div>
+              <div class="info-note">С каждого платного входа комиссия KAF — 20% (<b>${fmtKZT(fee)}</b>). Автору — <b>${fmtKZT((c.entryPrice||0)-fee)}</b>.</div>
+            ` : `<div class="info-note">Посетители входят свободно. Способ продажи задаётся отдельно для каждой работы.</div>`}
+          </div>
+
+          <div class="surface-card" style="margin-bottom:14px;">
+            <div class="switch-row"><span>Показывать автора</span><label class="switch"><input type="checkbox" ${c.showAuthor?'checked':''} onchange="constructorState.showAuthor=this.checked"><span class="switch-slider"></span></label></div>
+            <div class="switch-row"><span>Разрешить добавление в избранное</span><label class="switch"><input type="checkbox" ${c.allowFav?'checked':''} onchange="constructorState.allowFav=this.checked"><span class="switch-slider"></span></label></div>
+            <div class="switch-row"><span>Отображать количество просмотров</span><label class="switch"><input type="checkbox" ${c.showViews?'checked':''} onchange="constructorState.showViews=this.checked"><span class="switch-slider"></span></label></div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">Все обращения покупателей всегда идут через поддержку KAF 3D Gallery.</div>
+          </div>
+
+          <div class="sticky-cta">
+            <button class="btn btn-outline btn-pill" style="flex:1;" onclick="goStep(2)">Назад</button>
+            <button class="btn btn-primary btn-pill" style="flex:1.4;" onclick="goStep(4)">Далее →</button>
+          </div>
+        `;
+      } else {
+        mainCol = `
+          <h2 style="font-size:20px; margin-bottom:14px;">Публикация выставки</h2>
+          <div class="surface-card" style="margin-bottom:14px;">
+            <div class="switch-row" style="cursor:pointer;" onclick="goStep(1)"><span>3D-комната</span><b>${room.name} (до ${room.limit}) ›</b></div>
+            <div class="switch-row" style="cursor:pointer;" onclick="goStep(2)"><span>Работы</span><b>${c.artworks.length} ›</b></div>
+            <div class="switch-row" style="cursor:pointer;" onclick="goStep(3)"><span>Настройки доступа</span><b>${c.access==='paid'?fmtKZT(c.entryPrice):'Бесплатный вход'} ›</b></div>
+            <div class="switch-row" style="cursor:pointer;" onclick="goStep(3)"><span>Автор / Организатор</span><b>${c.author} ›</b></div>
+          </div>
+          <div class="surface-card" style="margin-bottom:14px;">
+            <div style="font-weight:800; margin-bottom:8px;">Дата и время публикации</div>
+            <div class="segmented" style="margin-bottom:12px;">
+              <button class="seg-btn ${c.schedule==='now'?'active':''}" onclick="constructorState.schedule='now'; renderConstructor();">Опубликовать сейчас</button>
+              <button class="seg-btn ${c.schedule==='later'?'active':''}" onclick="constructorState.schedule='later'; renderConstructor();">Запланировать</button>
+            </div>
+            <div class="switch-row">
+              <div><b>Продвижение в KAF</b><div style="font-size:11.5px; color:var(--text-2);">Рекомендации на главной (не оформляет платную услугу автоматически)</div></div>
+              <label class="switch"><input type="checkbox" ${c.promote?'checked':''} onchange="constructorState.promote=this.checked"><span class="switch-slider"></span></label>
+            </div>
+          </div>
+          <div class="info-note" style="margin-bottom:14px;">Публикация выставки полностью бесплатна (0 ₸). Подписка не требуется.</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-gold-soft btn-pill btn-full" onclick="launch3DPreview()">Предварительный 3D-просмотр</button>
+            <button class="btn btn-red btn-pill btn-full" onclick="finalizePublish('active')">Опубликовать выставку</button>
+            <button class="btn btn-outline btn-pill btn-full" onclick="finalizePublish('draft')">Сохранить как черновик</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('view-constructor').innerHTML = `
+        <div class="page-bar">
+          <button class="btn btn-sm btn-outline btn-pill" onclick="${c.step>1?`goStep(${c.step-1})`:`navigate('home')`}">← Назад</button>
+          <h1 class="sec-title">${c.isEdit?'Редактирование выставки':'Создание 3D-выставки'}</h1>
+          <div></div>
+        </div>
+        <div class="stepper">
+          ${['Комната','Работы','Настройки','Публикация'].map((l,i)=>`<div class="step-item ${i+1===c.step?'active':(i+1<c.step?'done':'')}" onclick="goStep(${i+1})"><div class="step-num">${i+1<c.step?'✓':i+1}</div><div class="step-lbl">${l}</div></div>`).join('')}
+        </div>
+        <div class="split-layout">
+          <div>${mainCol}</div>
+          <div class="surface-card" style="position:sticky; top:84px;">
+            <div style="font-weight:800; margin-bottom:10px;">Превью выставки</div>
+            <div class="exh-media" style="border-radius:16px; margin-bottom:12px;">
+              <img src="${c.cover}" alt="${c.title}" />
+              <div class="media-badges"><span class="badge badge-glass">3D</span></div>
+            </div>
+            <div style="font-weight:800; font-size:17px;">${c.title}</div>
+            <div style="font-size:13px; color:var(--text-2); margin:4px 0 12px;">${c.desc}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-neutral">${room.name}</span>
+              <span class="badge badge-neutral">${c.artworks.length} / ${room.limit} работ</span>
+              <span class="badge ${c.access==='paid'?'badge-gold':'badge-green'}">${c.access==='paid'?fmtKZT(c.entryPrice):'Бесплатный вход'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCoverUpload(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { constructorState.cover = ev.target.result; renderConstructor(); };
+      r.readAsDataURL(f);
+    }
+
+    function moveCArt(i, d) {
+      const t = i + d, arr = constructorState.artworks;
+      if (t < 0 || t >= arr.length) return;
+      [arr[i], arr[t]] = [arr[t], arr[i]];
+      renderConstructor();
+    }
+
+    function finalizePublish(status) {
+      const c = constructorState;
+      const rec = {
+        id: c.id, title: c.title || 'Без названия', subtitle: c.category, desc: c.desc,
+        category: c.category, author: c.author, authorRole: 'Художник', authorAvatar: PHOTOS.avatars.alina,
+        authorBio: 'Автор KAF 3D Gallery.', cover: c.cover, roomId: c.roomId, access: c.access,
+        entryPrice: c.entryPrice, views: c.views || 0, favs: c.favs || 0, status, isMine: true,
+        artworks: JSON.parse(JSON.stringify(c.artworks))
+      };
+      const idx = db.exhibitions.findIndex(x => x.id === rec.id);
+      if (idx >= 0) db.exhibitions[idx] = rec; else db.exhibitions.unshift(rec);
+      if (!db.unlockedIds.includes(rec.id)) db.unlockedIds.push(rec.id);
+      saveDB();
+
+      if (status === 'draft') { showToast('Черновик сохранён'); navigate('my-exhibitions'); return; }
+      openShareQRModal(rec.id, true);
+    }
+
+    function openShareQRModal(exhId, justPublished = false) {
+      const url = `https://kaf.gallery/exhibition/${exhId}`;
+      let rects = '';
+      for (let r = 0; r < 15; r++) {
+        for (let col = 0; col < 15; col++) {
+          const finder = (r < 4 && col < 4) || (r < 4 && col >= 11) || (r >= 11 && col < 4);
+          if (finder || ((r * 19 + col * 31 + url.charCodeAt((r + col) % url.length)) % 3 === 0)) {
+            rects += `<rect x="${col * 10 + 10}" y="${r * 10 + 10}" width="8" height="8" rx="1.5" fill="#111318"/>`;
+          }
+        }
+      }
+      openModal(`
+        <div style="text-align:center;">
+          <h3 class="serif" style="font-size:28px; margin-bottom:6px;">${justPublished ? 'Выставка опубликована!' : 'Поделиться выставкой'}</h3>
+          <p style="font-size:13.5px; color:var(--text-2); margin:0 0 14px;">Отсканируйте QR-код или отправьте прямую ссылку зрителям.</p>
+          <svg viewBox="0 0 170 170" style="width:156px; height:156px; margin:0 auto 14px; background:#fff; border-radius:16px; border:1px solid var(--border);">${rects}</svg>
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <input class="input" value="${url}" readonly style="font-size:12.5px;" />
+            <button class="btn btn-sm btn-outline btn-pill" onclick="copyText('${url}')">Копировать</button>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline btn-pill" style="flex:1;" onclick="closeModal(); navigate('my-exhibitions');">Мои выставки</button>
+            <button class="btn btn-red btn-pill" style="flex:1;" onclick="closeModal(); launch3DById('${exhId}');">Войти в 3D</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openArtworkForm(editIdx) {
+      artFormState = editIdx !== null ? { ...JSON.parse(JSON.stringify(constructorState.artworks[editIdx])), editIdx } : {
+        editIdx: null, id: 'art-' + Date.now(), title: '', desc: '', category: 'Живопись', style: 'Современное искусство',
+        year: 2026, type: 'physical', material: 'Холст, акрил', size: '90 × 120 см', frame: 'В раме', resolution: '3840 × 5120 px',
+        saleMode: 'fixed', price: 250000, step: 10000, endTime: Date.now() + 86400000 * 3,
+        shipping: true, pickup: true, deliveryNote: 'Доставка по Казахстану транспортной компанией или самовывоз из галереи.',
+        images: [PHOTOS.art.portrait, PHOTOS.art.impasto, PHOTOS.rooms.small]
+      };
+      navigate('artwork-form');
+      renderArtworkForm();
+    }
+
+    function renderArtworkForm() {
+      const a = artFormState;
+      const fee = Math.round((a.price || 0) * 0.2);
+
+      document.getElementById('view-artwork-form').innerHTML = `
+        <div class="page-bar">
+          <button class="btn btn-sm btn-outline btn-pill" onclick="navigate('constructor'); renderConstructor();">← Назад</button>
+          <h1 class="sec-title">${a.editIdx!==null?'Редактирование работы':'Добавление работы'}</h1>
+          <div></div>
+        </div>
+
+        <!-- 4 EQUAL SQUARE SLOTS IN ONE ROW -->
+        <div class="upload-strip">
+          <div class="upload-cell trigger" onclick="document.getElementById('artImgInput').click()">
+            <span style="font-size:20px;">+</span><span>Загрузить изображение</span>
+          </div>
+          ${a.images.map((s, i) => `
+            <div class="upload-cell">
+              <img src="${s}" onclick="if(${i}>0){const[x]=artFormState.images.splice(${i},1);artFormState.images.unshift(x);renderArtworkForm();}" />
+              ${i===0?'<span class="primary-pill">Основное</span>':''}
+              <button class="remove-x" onclick="artFormState.images.splice(${i},1); renderArtworkForm();">×</button>
+            </div>
+          `).join('')}
+        </div>
+        <input type="file" id="artImgInput" accept="image/*" multiple style="display:none;" onchange="handleArtUpload(event)" />
+
+        <div class="split-layout even">
+          <div class="surface-card">
+            <div class="field"><div class="field-head"><label class="field-label">Название <span class="req">*</span></label><span class="counter">${a.title.length}/120</span></div><input class="input" maxlength="120" value="${a.title}" placeholder="Например: Внутренний свет" oninput="artFormState.title=this.value" /></div>
+            <div class="field"><div class="field-head"><label class="field-label">Описание</label><span class="counter">${a.desc.length}/1000</span></div><textarea class="textarea" maxlength="1000" oninput="artFormState.desc=this.value">${a.desc}</textarea></div>
+            <div class="field">
+              <label class="field-label">Тип произведения <span class="req">*</span></label>
+              <div class="segmented">
+                <button class="seg-btn ${a.type==='physical'?'active':''}" onclick="artFormState.type='physical'; renderArtworkForm();">Физическое</button>
+                <button class="seg-btn ${a.type==='digital'?'active':''}" onclick="artFormState.type='digital'; renderArtworkForm();">Цифровое</button>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="field"><label class="field-label">Категория <span class="req">*</span></label><select class="select" onchange="artFormState.category=this.value">${['Живопись','Фотография','Рисунок','Иллюстрация','Цифровое искусство','Другое'].map(x=>`<option ${a.category===x?'selected':''}>${x}</option>`).join('')}</select></div>
+              <div class="field"><label class="field-label">Год создания</label><input type="number" class="input" value="${a.year}" oninput="artFormState.year=Number(this.value)||2026" /></div>
+            </div>
+            ${a.type==='physical' ? `
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="field"><label class="field-label">Техника / Материал</label><input class="input" value="${a.material}" oninput="artFormState.material=this.value" /></div>
+                <div class="field"><label class="field-label">Размер (Ш × В, см)</label><input class="input" value="${a.size}" oninput="artFormState.size=this.value" /></div>
+              </div>
+              <div class="field" style="margin:0;"><label class="field-label">Оформление</label><select class="select" onchange="artFormState.frame=this.value"><option ${a.frame==='В раме'?'selected':''}>В раме</option><option ${a.frame==='Без рамы'?'selected':''}>Без рамы</option></select></div>
+            ` : `<div class="field" style="margin:0;"><label class="field-label">Разрешение (px)</label><input class="input" value="${a.resolution}" oninput="artFormState.resolution=this.value" /></div>`}
+          </div>
+
+          <div class="surface-card">
+            <div style="font-weight:800; margin-bottom:10px;">Цена и доступность</div>
+            <div class="segmented cols-3" style="margin-bottom:14px;">
+              <button class="seg-btn ${a.saleMode==='fixed'?'active':''}" onclick="artFormState.saleMode='fixed'; renderArtworkForm();">Фиксированная цена</button>
+              <button class="seg-btn ${a.saleMode==='auction'?'active':''}" onclick="artFormState.saleMode='auction'; renderArtworkForm();">Аукцион</button>
+              <button class="seg-btn ${a.saleMode==='none'?'active':''}" onclick="artFormState.saleMode='none'; renderArtworkForm();">Без продажи</button>
+            </div>
+            ${a.saleMode==='fixed' ? `
+              <div class="field"><label class="field-label">Стоимость (₸) <span class="req">*</span></label><input type="number" class="input" value="${a.price}" oninput="artFormState.price=Number(this.value)||0; renderArtworkForm();" /></div>
+              <div class="info-note" style="margin-bottom:14px;">Комиссия KAF (20%): <b>${fmtKZT(fee)}</b> • Вы получите (80%): <b>${fmtKZT((a.price||0)-fee)}</b></div>
+            ` : a.saleMode==='auction' ? `
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="field"><label class="field-label">Старт (₸) <span class="req">*</span></label><input type="number" class="input" value="${a.price}" oninput="artFormState.price=Number(this.value)||0" /></div>
+                <div class="field"><label class="field-label">Шаг ставки (₸) <span class="req">*</span></label><input type="number" class="input" value="${a.step}" oninput="artFormState.step=Number(this.value)||5000" /></div>
+              </div>
+              <div class="info-note" style="margin-bottom:14px;">Комиссия KAF 20% взимается только с оплаченной сделки по итогам аукциона.</div>
+            ` : `<div class="info-note">Поля цены и получения скрыты для режима «Без продажи».</div>`}
+
+            ${a.saleMode!=='none' ? (a.type==='physical' ? `
+              <div style="font-weight:800; margin:14px 0 8px;">Получение (можно выбрать оба)</div>
+              <div class="segmented" style="margin-bottom:10px;">
+                <button class="seg-btn ${a.shipping?'active':''}" onclick="artFormState.shipping=!artFormState.shipping; renderArtworkForm();">Доставка</button>
+                <button class="seg-btn ${a.pickup?'active':''}" onclick="artFormState.pickup=!artFormState.pickup; renderArtworkForm();">Самовывоз</button>
+              </div>
+              <input class="input" value="${a.deliveryNote}" oninput="artFormState.deliveryNote=this.value" />
+            ` : `<div class="info-note">Защищённая выдача файла сразу после оплаты.</div>`) : ''}
+          </div>
+        </div>
+
+        <div class="sticky-cta">
+          <button class="btn btn-red btn-pill btn-full" onclick="saveArtworkForm()">${a.editIdx!==null?'Сохранить изменения':'Добавить работу'}</button>
+        </div>
+      `;
+    }
+
+    function handleArtUpload(e) {
+      Array.from(e.target.files || []).forEach(f => {
+        const r = new FileReader();
+        r.onload = ev => {
+          const src = ev.target.result;
+          artFormState.images.push(src);
+          if (artFormState.type === 'digital') {
+            const im = new Image();
+            im.onload = () => { artFormState.resolution = `${im.width} × ${im.height} px`; renderArtworkForm(); };
+            im.src = src;
+          } else renderArtworkForm();
+        };
+        r.readAsDataURL(f);
+      });
+    }
+
+    function saveArtworkForm() {
+      const a = artFormState;
+      if (!a.title.trim()) { showToast('Укажите название работы'); return; }
+      if (!a.images.length) { showToast('Загрузите минимум 1 изображение'); return; }
+      const clean = JSON.parse(JSON.stringify(a));
+      const idx = clean.editIdx; delete clean.editIdx; clean.status = clean.status || 'available';
+      if (idx !== null) constructorState.artworks[idx] = clean; else constructorState.artworks.push(clean);
+      showToast('Работа добавлена в выставку');
+      navigate('constructor'); goStep(2);
+    }
+
+    /* ==========================================================================
+       8. REAL THREE.JS 3D GALLERY + LITE 2D PERSPECTIVE MODE
+       ========================================================================== */
+    const three3D = {
+      active: false, lite: false, exh: null, renderer: null, scene: null, camera: null,
+      meshes: [], raycaster: null, rafId: null, yaw: 0, pitch: 0,
+      pos: { x: 0, z: 4 }, bounds: { x: 5, z: 6 },
+      keys: {}, joy: { x: 0, y: 0 }, dragging: false, dragDist: 0, lastPtr: { x: 0, y: 0 }
+    };
+
+    function launch3DById(id) { const e = db.exhibitions.find(x => x.id === id); if (e) launch3DGallery(e, false); }
+    function launch3DPreview() {
+      launch3DGallery({ id: '__preview__', title: (constructorState.title || '3D') + ' (Превью)', author: constructorState.author, authorAvatar: PHOTOS.avatars.alina, roomId: constructorState.roomId, artworks: constructorState.artworks }, false);
+    }
+    function returnTo3DGallery() {
+      document.getElementById('gallery3dOverlay').classList.add('open');
+      three3D.active = true;
+      if (!three3D.lite) animate3D();
+    }
+    function exit3DGallery() {
+      three3D.active = false;
+      if (three3D.rafId) cancelAnimationFrame(three3D.rafId);
+      document.getElementById('gallery3dOverlay').classList.remove('open');
+      document.getElementById('drawer3D').classList.remove('open');
+    }
+    function toggle3DDrawer() { document.getElementById('drawer3D').classList.toggle('open'); }
+    function toggle3DLiteMode() {
+      three3D.lite = !three3D.lite;
+      document.getElementById('liteModeBtn').textContent = three3D.lite ? '⚡ 3D-режим' : '⚡ Облегчённый режим';
+      if (three3D.active && three3D.exh) launch3DGallery(three3D.exh, true);
+    }
+
+    function launch3DGallery(exh, keepCam = false) {
+      three3D.exh = exh;
+      document.getElementById('hud3DTitle').textContent = exh.title;
+      document.getElementById('gallery3dOverlay').classList.add('open');
+      const cont = document.getElementById('threeContainer');
+      const liteStage = document.getElementById('liteGalleryStage');
+      cont.innerHTML = '';
+
+      document.getElementById('drawer3D').innerHTML = `
+        <div style="font-weight:800; margin-bottom:10px;">Работы в зале (${exh.artworks.length})</div>
+        ${exh.artworks.map((a, i) => `
+          <div style="display:flex; gap:10px; align-items:center; padding:8px; border-radius:12px; cursor:pointer; border:1px solid var(--border); margin-bottom:8px; background:var(--surface-2);" onclick="jumpToPainting(${i})">
+            <img src="${a.images[0]}" style="width:46px; height:38px; border-radius:8px; object-fit:cover;" />
+            <div style="min-width:0; flex:1;"><div style="font-weight:700; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a.title}</div><div style="font-size:11px; color:var(--text-2);">${a.saleMode==='none'?'Без продажи':fmtKZT(a.price)}</div></div>
+          </div>
+        `).join('')}
+      `;
+
+      // Lightweight 2D gallery mode for low-performance devices
+      if (three3D.lite) {
+        if (three3D.rafId) cancelAnimationFrame(three3D.rafId);
+        liteStage.classList.add('active');
+        document.getElementById('joystickZone').style.display = 'none';
+        liteStage.innerHTML = exh.artworks.map(a => `
+          <div class="lite-painting" onclick="openArtworkDetail('${exh.id}','${a.id}',true)">
+            <img src="${a.images[0]}" alt="${a.title}" />
+            <div style="padding:12px 14px;">
+              <div style="font-weight:800; font-size:15px;">${a.title}</div>
+              <div style="font-size:12.5px; color:var(--gold-dark); font-weight:700; margin-top:3px;">${a.saleMode==='none'?'Без продажи':fmtKZT(a.price)}</div>
+            </div>
+          </div>
+        `).join('');
+        three3D.active = true;
+        return;
+      }
+
+      liteStage.classList.remove('active');
+      document.getElementById('joystickZone').style.display = 'flex';
+
+      const room = ROOM_TEMPLATES.find(r => r.id === exh.roomId) || ROOM_TEMPLATES[0];
+      const [W, H, D] = room.dims;
+      three3D.bounds = { x: W / 2 - 1.2, z: D / 2 - 1.2 };
+      if (!keepCam) { three3D.pos = { x: 0, z: D / 2 - 2.4 }; three3D.yaw = 0; three3D.pitch = 0; }
+
+      try {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(isDark ? 0x0E0E12 : 0xF3F2EE);
+        scene.fog = new THREE.Fog(isDark ? 0x0E0E12 : 0xF3F2EE, 14, D + 14);
+
+        const camera = new THREE.PerspectiveCamera(62, cont.clientWidth / cont.clientHeight, 0.1, 100);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(cont.clientWidth, cont.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        cont.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(isDark ? 0xE8DCCA : 0xFFFDF8, isDark ? 0.65 : 0.92));
+        const dir = new THREE.DirectionalLight(0xFFF6E5, isDark ? 0.65 : 0.42);
+        dir.position.set(2, H, 4);
+        scene.add(dir);
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color: isDark ? 0x221F1C : 0xD7C8B3, roughness: 0.65 }));
+        floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+        const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color: isDark ? 0x141418 : 0xF8F7F3, roughness: 0.9 }));
+        ceil.rotation.x = Math.PI / 2; ceil.position.y = H; scene.add(ceil);
+
+        const sky = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.42, D * 0.58), new THREE.MeshBasicMaterial({ color: isDark ? 0x2C2E38 : 0xFFFFFF }));
+        sky.rotation.x = Math.PI / 2; sky.position.y = H - 0.02; scene.add(sky);
+
+        const wallMat = new THREE.MeshStandardMaterial({ color: isDark ? 0x1A1B21 : 0xFAF9F6, roughness: 0.88 });
+        const addWall = (w, h, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); };
+        addWall(W, H, 0, H / 2, -D / 2, 0);
+        addWall(W, H, 0, H / 2, D / 2, Math.PI);
+        addWall(D, H, -W / 2, H / 2, 0, Math.PI / 2);
+        addWall(D, H, W / 2, H / 2, 0, -Math.PI / 2);
+
+        const bench = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.14, 0.8), new THREE.MeshStandardMaterial({ color: isDark ? 0x0A0A0D : 0x2F2C28 }));
+        bench.position.set(0, 0.48, 0); scene.add(bench);
+
+        const slots = [];
+        const backCount = Math.min(3, exh.artworks.length);
+        for (let i = 0; i < backCount; i++) {
+          const x = (i - (backCount - 1) / 2) * 3.4;
+          slots.push({ x, z: -D / 2 + 0.06, ry: 0, vx: x, vz: -D / 2 + 3.0, vyaw: 0 });
+        }
+        let sz = -D / 2 + 3.8;
+        while (slots.length < exh.artworks.length && sz < D / 2 - 2) {
+          slots.push({ x: -W / 2 + 0.06, z: sz, ry: Math.PI / 2, vx: -W / 2 + 3.0, vz: sz, vyaw: Math.PI / 2 });
+          if (slots.length < exh.artworks.length) slots.push({ x: W / 2 - 0.06, z: sz, ry: -Math.PI / 2, vx: W / 2 - 3.0, vz: sz, vyaw: -Math.PI / 2 });
+          sz += 3.6;
+        }
+
+        three3D.meshes = [];
+        const loader = new THREE.TextureLoader();
+        loader.setCrossOrigin('anonymous');
+        exh.artworks.forEach((art, idx) => {
+          const s = slots[idx]; if (!s) return;
+          const grp = new THREE.Group(); grp.position.set(s.x, 1.85, s.z); grp.rotation.y = s.ry;
+          const bw = 1.9, bh = 1.45;
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.14, bh + 0.14, 0.06), new THREE.MeshStandardMaterial({ color: 0xB88A44, roughness: 0.4, metalness: 0.28 }));
+          grp.add(frame);
+          const mat = new THREE.MeshBasicMaterial({ color: 0xD8CFC2 });
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat);
+          mesh.position.z = 0.04; mesh.userData = { art, slot: s };
+          grp.add(mesh);
+
+          loader.load(art.images[0], tex => {
+            mat.map = tex; mat.color.setHex(0xFFFFFF); mat.needsUpdate = true;
+            if (tex.image && tex.image.width && tex.image.height) {
+              const asp = tex.image.width / tex.image.height;
+              const nw = asp >= 1 ? 2.0 : 1.7 * asp, nh = asp >= 1 ? 2.0 / asp : 1.7;
+              mesh.scale.set(nw / bw, nh / bh, 1);
+              frame.scale.set((nw + 0.14) / (bw + 0.14), (nh + 0.14) / (bh + 0.14), 1);
+            }
+          });
+          scene.add(grp);
+          three3D.meshes.push(mesh);
+        });
+
+        three3D.scene = scene; three3D.camera = camera; three3D.renderer = renderer;
+        three3D.raycaster = new THREE.Raycaster(); three3D.active = true;
+        animate3D();
+      } catch (err) {
+        three3D.lite = true;
+        launch3DGallery(exh, true);
+      }
+    }
+
+    function jumpToPainting(idx) {
+      if (three3D.lite) {
+        openArtworkDetail(three3D.exh.id, three3D.exh.artworks[idx].id, true);
+        return;
+      }
+      const m = three3D.meshes[idx]; if (!m) return;
+      const s = m.userData.slot;
+      three3D.pos.x = s.vx; three3D.pos.z = s.vz; three3D.yaw = s.vyaw; three3D.pitch = 0;
+      document.getElementById('drawer3D').classList.remove('open');
+    }
+
+    function animate3D() {
+      if (!three3D.active || !three3D.renderer || three3D.lite) return;
+      three3D.rafId = requestAnimationFrame(animate3D);
+      const sp = 0.09;
+      const fwd = (three3D.keys['KeyW'] || three3D.keys['ArrowUp'] ? 1 : 0) - (three3D.keys['KeyS'] || three3D.keys['ArrowDown'] ? 1 : 0) - three3D.joy.y;
+      const str = (three3D.keys['KeyD'] || three3D.keys['ArrowRight'] ? 1 : 0) - (three3D.keys['KeyA'] || three3D.keys['ArrowLeft'] ? 1 : 0) + three3D.joy.x;
+      if (fwd || str) {
+        const s = Math.sin(three3D.yaw), c = Math.cos(three3D.yaw);
+        three3D.pos.x = Math.max(-three3D.bounds.x, Math.min(three3D.bounds.x, three3D.pos.x + (-s * fwd + c * str) * sp));
+        three3D.pos.z = Math.max(-three3D.bounds.z, Math.min(three3D.bounds.z, three3D.pos.z + (-c * fwd - s * str) * sp));
+      }
+      three3D.camera.position.set(three3D.pos.x, 1.72, three3D.pos.z);
+      three3D.camera.rotation.order = 'YXZ';
+      three3D.camera.rotation.y = three3D.yaw;
+      three3D.camera.rotation.x = three3D.pitch;
+      three3D.renderer.render(three3D.scene, three3D.camera);
+    }
+
+    function init3DControls() {
+      const cont = document.getElementById('threeContainer'), tip = document.getElementById('hudTooltip');
+      const down = (x, y) => { three3D.dragging = true; three3D.dragDist = 0; three3D.lastPtr = { x, y }; };
+      const move = (x, y) => {
+        if (!three3D.active || three3D.lite) return;
+        if (three3D.dragging) {
+          const dx = x - three3D.lastPtr.x, dy = y - three3D.lastPtr.y;
+          three3D.lastPtr = { x, y }; three3D.dragDist += Math.hypot(dx, dy);
+          three3D.yaw -= dx * 0.0042; three3D.pitch = Math.max(-0.45, Math.min(0.45, three3D.pitch - dy * 0.0032));
+        } else if (three3D.raycaster && three3D.camera) {
+          const r = cont.getBoundingClientRect();
+          const m = new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+          three3D.raycaster.setFromCamera(m, three3D.camera);
+          const hits = three3D.raycaster.intersectObjects(three3D.meshes);
+          if (hits.length) { tip.style.display = 'block'; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.textContent = hits[0].object.userData.art.title; cont.style.cursor = 'pointer'; }
+          else { tip.style.display = 'none'; cont.style.cursor = 'grab'; }
+        }
+      };
+      const up = (x, y) => {
+        if (!three3D.dragging) return; three3D.dragging = false;
+        if (three3D.dragDist < 8 && three3D.raycaster && three3D.camera) {
+          const r = cont.getBoundingClientRect();
+          const m = new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+          three3D.raycaster.setFromCamera(m, three3D.camera);
+          const hits = three3D.raycaster.intersectObjects(three3D.meshes);
+          if (hits.length) { three3D.active = false; if (three3D.rafId) cancelAnimationFrame(three3D.rafId); openArtworkDetail(three3D.exh.id, hits[0].object.userData.art.id, true); }
+        }
+      };
+      cont.addEventListener('mousedown', e => down(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+      window.addEventListener('mouseup', e => up(e.clientX, e.clientY));
+      cont.addEventListener('touchstart', e => { if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      cont.addEventListener('touchmove', e => { if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      cont.addEventListener('touchend', e => { const t = e.changedTouches[0]; up(t.clientX, t.clientY); });
+      window.addEventListener('keydown', e => { if (three3D.active) three3D.keys[e.code] = true; });
+      window.addEventListener('keyup', e => { three3D.keys[e.code] = false; });
+
+      const zone = document.getElementById('joystickZone'), knob = document.getElementById('joystickKnob');
+      let jOn = false;
+      const updJ = (cx, cy) => {
+        const r = zone.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+        const d = Math.min(30, Math.hypot(dx, dy)), a = Math.atan2(dy, dx);
+        knob.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px)`;
+        three3D.joy = { x: (Math.cos(a) * d) / 30, y: (Math.sin(a) * d) / 30 };
+      };
+      const rstJ = () => { jOn = false; knob.style.transform = 'translate(0,0)'; three3D.joy = { x: 0, y: 0 }; };
+      zone.addEventListener('touchstart', e => { e.stopPropagation(); jOn = true; updJ(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      zone.addEventListener('touchmove', e => { e.stopPropagation(); if (jOn) updJ(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      zone.addEventListener('touchend', e => { e.stopPropagation(); rstJ(); });
+      zone.addEventListener('mousedown', e => { e.stopPropagation(); jOn = true; updJ(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', e => { if (jOn) updJ(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { if (jOn) rstJ(); });
+    }
+
+    /* ==========================================================================
+       9. AUCTIONS, CART, ORDERS, MY EXHIBITIONS, OWNER ANALYTICS
+       ========================================================================== */
+    function renderAuctions() {
+      const lots = [];
+      db.exhibitions.filter(e => e.status === 'active').forEach(e => e.artworks.forEach(a => {
+        if (a.saleMode === 'auction' && a.status === 'available') lots.push({ exh: e, art: a });
+      }));
+      document.getElementById('view-auctions').innerHTML = `
+        <div class="page-bar">
+          <h1 class="sec-title editorial" style="font-size:34px;">Живые аукционы</h1>
+          <span class="badge badge-red-soft">● Активных лотов: ${lots.length}</span>
+        </div>
+        <div class="grid-3">
+          ${lots.map(({ exh, art }) => `
+            <article class="exh-card" onclick="openArtworkDetail('${exh.id}','${art.id}',false)">
+              <div class="exh-media">
+                <img src="${art.images[0]}" alt="${art.title}" />
+                <div class="media-badges"><span class="badge badge-red" data-countdown="${art.endTime}">--:--:--</span></div>
+              </div>
+              <div class="exh-body">
+                <div class="exh-title">${art.title}</div>
+                <div class="exh-sub">${exh.author} • «${exh.title}»</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:12px; border-top:1px solid var(--border);">
+                  <div><div style="font-size:11px; color:var(--text-muted);">Текущая ставка</div><div style="font-size:18px; font-weight:800;">${fmtKZT(art.price)}</div></div>
+                  <button class="btn btn-sm btn-red btn-pill">Сделать ставку</button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function addToCart(exhId, artId) {
+      if (db.cart.some(i => i.artId === artId)) { openCartModal(); return; }
+      const e = db.exhibitions.find(x => x.id === exhId), a = e && e.artworks.find(x => x.id === artId);
+      if (!a) return;
+      db.cart.push({ exhId, artId, title: a.title, price: a.price, type: a.type, img: a.images[0] });
+      saveDB(); showToast('Добавлено в корзину');
+    }
+
+    function openCartModal() {
+      if (!db.cart.length) {
+        openModal(`<div style="text-align:center; padding:14px 0;"><h3 class="serif" style="font-size:28px;">Корзина пуста</h3><p style="font-size:13.5px; color:var(--text-2); margin:8px 0 18px;">Выберите произведения в каталоге или прямо в 3D-зале.</p><button class="btn btn-primary btn-pill btn-full" onclick="closeModal(); navigate('catalog');">Перейти в каталог</button></div>`);
+        return;
+      }
+      const total = db.cart.reduce((s, i) => s + i.price, 0);
+      openModal(`
+        <h3 class="serif" style="font-size:28px; margin-bottom:10px;">Корзина (${db.cart.length})</h3>
+        <div class="info-note" style="margin-bottom:14px;">Физические оригиналы резервируются на время оплаты (защита от двойной продажи).</div>
+        ${db.cart.map((it, i) => `
+          <div style="display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
+            <img src="${it.img}" style="width:56px; height:46px; border-radius:10px; object-fit:cover;" />
+            <div style="flex:1;"><div style="font-weight:700;">${it.title}</div><div style="font-size:12.5px; color:var(--text-2);">${fmtKZT(it.price)}</div></div>
+            <button style="color:var(--kaf-red); font-weight:800; padding:6px;" onclick="db.cart.splice(${i},1); saveDB(); openCartModal();">✕</button>
+          </div>
+        `).join('')}
+        <div class="field" style="margin-top:12px;"><label class="field-label">Способ получения</label><select class="select"><option>Доставка транспортной компанией</option><option>Самовывоз из галереи</option></select></div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:18px; margin:14px 0;"><span>Итого</span><span>${fmtKZT(total)}</span></div>
+        <button class="btn btn-red btn-pill btn-full" onclick="checkoutOrder()">Оплатить заказ</button>
+      `);
+    }
+
+    function checkoutOrder() {
+      const total = db.cart.reduce((s, i) => s + i.price, 0);
+      db.cart.forEach(it => {
+        const e = db.exhibitions.find(x => x.id === it.exhId), a = e && e.artworks.find(x => x.id === it.artId);
+        if (a && a.type === 'physical') a.status = 'sold';
+      });
+      db.orders.unshift({ id: 'ORD-' + String(Date.now()).slice(-6), date: 'Сегодня', status: 'Оплачен', total, items: db.cart.map(i => ({ title: i.title, type: i.type, price: i.price, img: i.img })) });
+      db.cart = []; saveDB(); closeModal(); showToast('Заказ успешно оплачен!'); openProfileOrdersModal();
+    }
+
+    function openProfileOrdersModal() {
+      openModal(`
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 class="serif" style="font-size:28px;">Профиль и заказы</h3>
+          <button class="btn btn-sm btn-outline btn-pill" onclick="localStorage.removeItem(DB_KEY); db=createSeedDB(); saveDB(); closeModal(); navigate('home'); showToast('Демо сброшено');">Сброс демо</button>
+        </div>
+        <div style="font-weight:700; margin-bottom:10px;">Мои заказы (${db.orders.length})</div>
+        ${db.orders.map(o => `
+          <div class="surface-card" style="margin-bottom:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b style="font-size:13px;">${o.id} • ${o.date}</b><span class="badge badge-green-soft">${o.status}</span></div>
+            ${o.items.map(it => `<div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-top:6px;"><span>${it.title} (${fmtKZT(it.price)})</span>${it.type==='digital'?`<button class="btn btn-sm btn-gold-soft btn-pill" onclick="downloadDigital('${it.title}','${it.img}')">Скачать файл</button>`:''}</div>`).join('')}
+          </div>
+        `).join('')}
+        <button class="btn btn-primary btn-pill btn-full" onclick="closeModal()">Закрыть</button>
+      `);
+    }
+
+    function downloadDigital(title, src) {
+      const a = document.createElement('a'); a.href = src; a.target = '_blank'; a.download = title.replace(/\s+/g, '_') + '_KAF.jpg'; a.click();
+      showToast('Открытие цифрового оригинала...');
+    }
+
+    function renderMyExhibitions() {
+      const mine = db.exhibitions.filter(e => e.isMine).filter(e => ui.myFilter === 'all' || e.status === ui.myFilter);
+      document.getElementById('view-my-exhibitions').innerHTML = `
+        <div class="page-bar">
+          <h1 class="sec-title editorial" style="font-size:34px;">Мои выставки</h1>
+          <button class="btn btn-sm btn-red btn-pill" onclick="startConstructor()">+ Создать выставку</button>
+        </div>
+        <div class="pills-bar">
+          ${[['all','Все'],['active','Активные'],['draft','Черновики']].map(([k,l])=>`<button class="pill ${ui.myFilter===k?'active':''}" onclick="ui.myFilter='${k}'; renderMyExhibitions();">${l}</button>`).join('')}
+        </div>
+        <div class="grid-3">
+          ${mine.map(e => `
+            <div class="exh-card" style="cursor:default;">
+              <div class="exh-media" style="cursor:pointer;" onclick="openExhibition('${e.id}')">
+                <img src="${e.cover}" alt="${e.title}" />
+                <div class="media-badges"><span class="badge ${e.status==='active'?'badge-green':'badge-glass'}">${e.status==='active'?'Активна':'Черновик'}</span></div>
+              </div>
+              <div class="exh-body">
+                <div class="exh-title">${e.title}</div>
+                <div class="exh-sub">${e.views} просм. • ${e.artworks.length} работ • ${e.access==='paid'?fmtKZT(e.entryPrice):'Бесплатно'}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:auto;">
+                  <button class="btn btn-sm btn-primary btn-pill" onclick="launch3DById('${e.id}')">3D</button>
+                  <button class="btn btn-sm btn-outline btn-pill" onclick="editExhibition('${e.id}')">Ред.</button>
+                  <button class="btn btn-sm btn-outline btn-pill" onclick="openShareQRModal('${e.id}')">QR</button>
+                  <button class="btn btn-sm btn-outline btn-pill" onclick="const x=db.exhibitions.find(i=>i.id==='${e.id}'); x.status=x.status==='active'?'draft':'active'; saveDB(); renderMyExhibitions();">${e.status==='active'?'В архив':'Опубликовать'}</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const m = ui.statsPeriod === '7d' ? 1 : ui.statsPeriod === '30d' ? 3.6 : 8.5;
+      const visits = Math.round(1248 * m), entryRev = Math.round(186000 * m), artRev = Math.round(570000 * m);
+      const gross = entryRev + artRev, fee = Math.round(gross * 0.2), payout = gross - fee;
+      const days = [42, 68, 54, 88, 76, 112, 98];
+
+      document.getElementById('view-stats').innerHTML = `
+        <div class="page-bar">
+          <h1 class="sec-title editorial" style="font-size:34px;">Статистика владельца</h1>
+          <span class="badge badge-neutral">Тестовые просмотры владельца не учитываются</span>
+        </div>
+        <div class="pills-bar">
+          ${[['7d','7 дней'],['30d','30 дней'],['all','Всё время']].map(([k,l])=>`<button class="pill ${ui.statsPeriod===k?'active':''}" onclick="ui.statsPeriod='${k}'; renderStats();">${l}</button>`).join('')}
+        </div>
+        <div class="grid-4" style="margin-bottom:20px;">
+          <div class="surface-card"><div style="font-size:12px; color:var(--text-2);">Посещения / Уникальные</div><div style="font-size:22px; font-weight:800; margin-top:4px;">${visits.toLocaleString('ru-RU')} / ${Math.round(visits*0.74).toLocaleString('ru-RU')}</div></div>
+          <div class="surface-card"><div style="font-size:12px; color:var(--text-2);">Оплаченные входы</div><div style="font-size:22px; font-weight:800; margin-top:4px;">${fmtKZT(entryRev)}</div></div>
+          <div class="surface-card"><div style="font-size:12px; color:var(--text-2);">Продажи и аукционы</div><div style="font-size:22px; font-weight:800; margin-top:4px;">${fmtKZT(artRev)}</div></div>
+          <div class="surface-card"><div style="font-size:12px; color:var(--text-2);">К выплате автору (80%)</div><div style="font-size:22px; font-weight:800; color:var(--green); margin-top:4px;">${fmtKZT(payout)}</div></div>
+        </div>
+        <div class="split-layout even">
+          <div class="surface-card">
+            <div style="font-weight:800; margin-bottom:14px;">Динамика посещений по дням</div>
+            <svg viewBox="0 0 360 140" style="width:100%; height:160px;">
+              ${days.map((v, i) => {
+                const h = Math.round((v / 120) * 96), x = 16 + i * 48;
+                return `<rect x="${x}" y="${114 - h}" width="28" height="${h}" rx="7" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.6"><title>День ${i+1}: ${Math.round(v*m)}</title></rect><text x="${x+14}" y="132" text-anchor="middle" font-size="11" fill="var(--text-2)">Д${i+1}</text>`;
+              }).join('')}
+            </svg>
+          </div>
+          <div class="surface-card">
+            <div style="font-weight:800; margin-bottom:12px;">Финансовая сводка KAF</div>
+            <div class="switch-row"><span>Валовая выручка (входы)</span><b>${fmtKZT(entryRev)}</b></div>
+            <div class="switch-row"><span>Валовая выручка (работы)</span><b>${fmtKZT(artRev)}</b></div>
+            <div class="switch-row"><span style="color:var(--text-2);">Комиссия KAF (20%)</span><span style="color:var(--kaf-red); font-weight:700;">− ${fmtKZT(fee)}</span></div>
+            <div class="switch-row"><span style="color:var(--text-2);">Возвраты</span><span>0 ₸</span></div>
+            <div class="switch-row" style="font-size:16px;"><b>Итого к выплате</b><b style="color:var(--green);">${fmtKZT(payout)}</b></div>
+          </div>
+        </div>
+      `;
+    }
+
+    setInterval(() => {
+      document.querySelectorAll('[data-countdown]').forEach(el => {
+        const diff = Math.max(0, Number(el.dataset.countdown) - Date.now());
+        const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+        const txt = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = txt; else el.textContent = txt;
+      });
+    }, 1000);
+
+
+    /* ==========================================================================
+       FOOTER HELPERS + SCROLL-REVEAL
+       ========================================================================== */
+    function footerSoon() { showToast('Раздел скоро появится'); }
+
+    function subscribeNewsletter(ev) {
+      ev.preventDefault();
+      const inp = document.getElementById('newsEmail');
+      const v = (inp.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { showToast('Введите корректный e-mail'); inp.focus(); return false; }
+      inp.value = '';
+      showToast('Спасибо! Вы подписаны на новости');
+      return false;
+    }
+
+    function launchDemoHall() {
+      const e = db.exhibitions.find(x => x.status === 'active') || db.exhibitions[0];
+      if (e) launch3DGallery(e, false);
+    }
+
+    (function () {
+      const y = document.getElementById('footerYear');
+      if (y) y.textContent = new Date().getFullYear();
+      if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
+      document.documentElement.classList.add('js-rv');
+
+      const SEL = '.sec-head, .exh-card, .art-card, .room-showcase-card, .surface-card, .spotlight-card, .stories-strip';
+      const io = new IntersectionObserver((entries) => {
+        let i = 0;
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          const el = en.target;
+          io.unobserve(el);
+          el.style.setProperty('--rv-d', Math.min(i++, 5) * 70 + 'ms');
+          el.classList.add('rv-in');
+          setTimeout(() => { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-d'); }, 1000);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+      const mo = new MutationObserver(() => {
+        document.querySelectorAll('.container ' + SEL.split(', ').join(', .container ')).forEach(el => {
+          if (el.dataset.rv) return;
+          el.dataset.rv = '1';
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.92) return;   // already on screen: no animation
+          el.classList.add('rv');
+          io.observe(el);
+        });
+      });
+      mo.observe(document.querySelector('.container'), { childList: true, subtree: true });
+    })();
+
+
+    /* header: transparent over the hero, glass pill elsewhere */
+    function updateHeaderMode() {
+      const home = document.getElementById('view-home');
+      const on = !!home && home.classList.contains('active') && window.scrollY < 60 && !!home.querySelector('.hero-showcase');
+      const h = document.querySelector('.site-header');
+      if (h) h.classList.toggle('over-hero', on);
+    }
+    window.addEventListener('scroll', updateHeaderMode, { passive: true });
+    new MutationObserver(updateHeaderMode).observe(document.getElementById('view-home'), { attributes: true, attributeFilter: ['class'], childList: true });
+
+    /* ==========================================================================
+       GPU WEBGL HERO KEN BURNS ENGINE (trilinear mipmaps + sub-pixel UV zoom)
+       ========================================================================== */
+    const heroGlCtrl = {
+      rafId: null,
+      cleanup: null,
+      imgCache: null,
+      imgLoading: false,
+      elapsed: 0,
+      mouseX: 0,
+      mouseY: 0,
+      targetX: 0,
+      targetY: 0
+    };
+
+    function initHeroCanvas() {
+      if (heroGlCtrl.cleanup) {
+        heroGlCtrl.cleanup();
+        heroGlCtrl.cleanup = null;
+      }
+
+      const banner = document.getElementById('heroBanner');
+      const canvas = document.getElementById('heroGlCanvas');
+      if (!banner || !canvas) return;
+      const fallbackImg = banner.querySelector('.hero-fallback-img');
+
+      const activateCssFallback = () => {
+        if (banner.isConnected) banner.classList.add('hero-css-fallback');
+      };
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      const glOpts = {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        premultipliedAlpha: false,
+        preserveDrawingBuffer: false,
+        powerPreference: 'high-performance'
+      };
+      let isWebGL2 = true;
+      let gl = canvas.getContext('webgl2', glOpts);
+      if (!gl) {
+        isWebGL2 = false;
+        gl = canvas.getContext('webgl', glOpts) || canvas.getContext('experimental-webgl', glOpts);
+      }
+      if (!gl) {
+        activateCssFallback();
+        return;
+      }
+
+      const vsSrc = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+      const fsSrc = `
+        precision highp float;
+        uniform sampler2D u_tex;
+        uniform vec2 u_res;
+        uniform vec2 u_img;
+        uniform float u_zoom;
+        uniform vec2 u_pan;
+        varying vec2 v_uv;
+        void main() {
+          float canvasAspect = u_res.x / max(u_res.y, 1.0);
+          float imgAspect = u_img.x / max(u_img.y, 1.0);
+          vec2 coverScale = canvasAspect > imgAspect
+            ? vec2(1.0, imgAspect / canvasAspect)
+            : vec2(canvasAspect / imgAspect, 1.0);
+          vec2 uv = ((v_uv - 0.5) * coverScale) / u_zoom + 0.5 + u_pan * coverScale;
+          gl_FragColor = texture2D(u_tex, uv);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          gl.deleteShader(sh);
+          return null;
+        }
+        return sh;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) { activateCssFallback(); return; }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        activateCssFallback();
+        return;
+      }
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const posLoc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      const uTex = gl.getUniformLocation(prog, 'u_tex');
+      const uRes = gl.getUniformLocation(prog, 'u_res');
+      const uImg = gl.getUniformLocation(prog, 'u_img');
+      const uZoom = gl.getUniformLocation(prog, 'u_zoom');
+      const uPan = gl.getUniformLocation(prog, 'u_pan');
+
+      let tex = null;
+      let imgW = 1, imgH = 1;
+      let disposed = false;
+      let isVisible = true;
+      let lastTs = 0;
+
+      const resize = () => {
+        if (disposed || !banner.isConnected) return;
+        const rect = banner.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+      };
+
+      const drawFrame = () => {
+        if (disposed || !tex) return;
+        const t = heroGlCtrl.elapsed;
+        // Smooth ease-in-out breathing cycle (~28.5s full cycle), zero-velocity endpoints
+        const progress = 0.5 - 0.5 * Math.cos(t * 0.22);
+        const zoom = 1.02 + 0.08 * progress;
+        const driftX = 0.015 * progress;
+        const driftY = 0.008 * progress;
+        const panX = driftX + heroGlCtrl.mouseX * 0.007;
+        const panY = driftY - heroGlCtrl.mouseY * 0.005;
+
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform2f(uImg, imgW, imgH);
+        gl.uniform1f(uZoom, zoom);
+        gl.uniform2f(uPan, panX, panY);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+
+      const shouldRun = () => {
+        if (disposed || reducedMotion || !tex || !isVisible || document.hidden) return false;
+        const homeEl = document.getElementById('view-home');
+        if (!homeEl || !homeEl.classList.contains('active')) return false;
+        const overlay = document.getElementById('gallery3dOverlay');
+        if (overlay && overlay.classList.contains('open')) return false;
+        return true;
+      };
+
+      const tick = (now) => {
+        heroGlCtrl.rafId = null;
+        if (!shouldRun()) { lastTs = 0; return; }
+        const dt = lastTs ? Math.min((now - lastTs) / 1000, 0.05) : 0;
+        lastTs = now;
+        heroGlCtrl.elapsed += dt;
+
+        // Frame-rate independent smooth damping for subtle pointer parallax
+        const smooth = 1 - Math.exp(-3.2 * dt);
+        heroGlCtrl.mouseX += (heroGlCtrl.targetX - heroGlCtrl.mouseX) * smooth;
+        heroGlCtrl.mouseY += (heroGlCtrl.targetY - heroGlCtrl.mouseY) * smooth;
+
+        drawFrame();
+        heroGlCtrl.rafId = requestAnimationFrame(tick);
+      };
+
+      const ensureRunning = () => {
+        if (!heroGlCtrl.rafId && shouldRun()) {
+          lastTs = 0;
+          heroGlCtrl.rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const uploadAndStart = (img, instant) => {
+        if (disposed || !banner.isConnected) return;
+        imgW = img.naturalWidth || img.width || 1600;
+        imgH = img.naturalHeight || img.height || 1000;
+
+        tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        try {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        } catch (err) {
+          activateCssFallback();
+          return;
+        }
+
+        if (isWebGL2) {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          const aniso = gl.getExtension('EXT_texture_filter_anisotropic')
+            || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')
+            || gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
+          if (aniso) {
+            const maxA = gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 4;
+            gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, maxA));
+          }
+        } else {
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        }
+
+        gl.uniform1i(uTex, 0);
+        resize();
+        drawFrame();
+
+        if (instant) {
+          banner.classList.add('hero-gl-instant', 'hero-gl-ready');
+          if (fallbackImg) fallbackImg.style.visibility = 'hidden';
+        } else {
+          banner.classList.add('hero-gl-ready');
+          setTimeout(() => {
+            if (!disposed && fallbackImg) fallbackImg.style.visibility = 'hidden';
+          }, 480);
+        }
+        ensureRunning();
+      };
+
+      // Pointer parallax listeners (desktop fine pointer only)
+      const onMove = (e) => {
+        if (!finePointer) return;
+        const r = banner.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        heroGlCtrl.targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        heroGlCtrl.targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      };
+      const onLeave = () => {
+        heroGlCtrl.targetX = 0;
+        heroGlCtrl.targetY = 0;
+      };
+      if (finePointer) {
+        banner.addEventListener('pointermove', onMove, { passive: true });
+        banner.addEventListener('pointerleave', onLeave, { passive: true });
+      }
+
+      // Observers to pause GPU work when hero is off-screen or hidden
+      let ro = null;
+      if ('ResizeObserver' in window) {
+        ro = new ResizeObserver(() => { resize(); drawFrame(); });
+        ro.observe(banner);
+      } else {
+        window.addEventListener('resize', resize, { passive: true });
+      }
+
+      let io = null;
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver((entries) => {
+          isVisible = entries[0] ? entries[0].isIntersecting : true;
+          if (isVisible) ensureRunning();
+        }, { threshold: 0.01 });
+        io.observe(banner);
+      }
+
+      const onVis = () => { if (!document.hidden) ensureRunning(); };
+      document.addEventListener('visibilitychange', onVis);
+
+      // Watch overlay/home-view class changes to resume seamlessly when returning
+      const resumeObs = new MutationObserver(() => ensureRunning());
+      const homeEl = document.getElementById('view-home');
+      const overlayEl = document.getElementById('gallery3dOverlay');
+      if (homeEl) resumeObs.observe(homeEl, { attributes: true, attributeFilter: ['class'] });
+      if (overlayEl) resumeObs.observe(overlayEl, { attributes: true, attributeFilter: ['class'] });
+
+      heroGlCtrl.cleanup = () => {
+        disposed = true;
+        if (heroGlCtrl.rafId) { cancelAnimationFrame(heroGlCtrl.rafId); heroGlCtrl.rafId = null; }
+        if (ro) ro.disconnect();
+        else window.removeEventListener('resize', resize);
+        if (io) io.disconnect();
+        resumeObs.disconnect();
+        document.removeEventListener('visibilitychange', onVis);
+        if (finePointer) {
+          banner.removeEventListener('pointermove', onMove);
+          banner.removeEventListener('pointerleave', onLeave);
+        }
+        try {
+          if (tex) gl.deleteTexture(tex);
+          gl.deleteBuffer(buf);
+          gl.deleteProgram(prog);
+          gl.deleteShader(vs);
+          gl.deleteShader(fs);
+          const lose = gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+        } catch (e) {}
+      };
+
+      // Load and cache CORS-enabled hero texture
+      if (heroGlCtrl.imgCache && heroGlCtrl.imgCache.complete && heroGlCtrl.imgCache.naturalWidth > 0) {
+        uploadAndStart(heroGlCtrl.imgCache, true);
+      } else {
+        const loaderImg = new Image();
+        loaderImg.crossOrigin = 'anonymous';
+        loaderImg.decoding = 'async';
+        loaderImg.onload = () => {
+          heroGlCtrl.imgCache = loaderImg;
+          uploadAndStart(loaderImg, false);
+        };
+        loaderImg.onerror = () => activateCssFallback();
+        loaderImg.src = PHOTOS.rooms.hero;
+      }
+    }
+
+    window.onload = function () {
+      initTheme();
+      db = loadDB();
+      updateCartBadge();
+      init3DControls();
+      renderHome();
+    };
+  </script>
+</body>
+</html>
